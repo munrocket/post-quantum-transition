@@ -1,0 +1,64 @@
+{
+  "coins": [
+    {
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "coingeckoId": "quantum-resistant-ledger",
+      "notes": "XMSS from genesis; QRL 2.0 / Zond targeting ML-DSA."
+    },
+    {
+      "symbol": "CELL",
+      "name": "Cellframe",
+      "coingeckoId": "cellframe",
+      "notes": "Claims quantum-resistant networking / post-quantum cryptography support."
+    },
+    {
+      "symbol": "QANX",
+      "name": "QANplatform",
+      "coingeckoId": "qanplatform",
+      "notes": "Claims quantum-resistant hybrid blockchain platform."
+    },
+    {
+      "symbol": "XX",
+      "name": "xx network",
+      "coingeckoId": "xxcoin",
+      "notes": "Quantum-resistant consensus / messaging stack claims (cMix lineage)."
+    },
+    {
+      "symbol": "NXS",
+      "name": "Nexus",
+      "coingeckoId": "nexus",
+      "notes": "Long-standing quantum-resistance migration claims (Argon2 / signature roadmap)."
+    },
+    {
+      "symbol": "ABEL",
+      "name": "Abelian",
+      "coingeckoId": "abelian",
+      "notes": "Privacy L1 marketed as quantum-resistant (lattice-based claims)."
+    },
+    {
+      "symbol": "TDC",
+      "name": "Tidecoin",
+      "coingeckoId": "tidecoin",
+      "notes": "Claims NIST PQC / Falcon-based quantum resistance."
+    },
+    {
+      "symbol": "ILC",
+      "name": "ILCoin",
+      "coingeckoId": "ilcoin",
+      "notes": "Claims quantum-resistant SHA-256 variant / RIFT architecture."
+    },
+    {
+      "symbol": "MCM",
+      "name": "Mochimo",
+      "coingeckoId": "mochimo",
+      "notes": "Claims WOTS+/hash-based quantum-resistant signatures."
+    },
+    {
+      "symbol": "HC",
+      "name": "HyperCash",
+      "coingeckoId": "hshare",
+      "notes": "Historical quantum-resistant signature claims (BLISS / related work)."
+    }
+  ]
+}
