@@ -1,8 +1,20 @@
 name: Deploy Pages
 
 on:
+  # After Daily Data Update finishes (data + logos committed first)
+  workflow_run:
+    workflows: ["Daily Data Update"]
+    types: [completed]
+  # UI-only deploys without waiting for data update
   push:
     branches: ["main"]
+    paths:
+      - "site/index.html"
+      - "site/assets/app.js"
+      - "site/assets/styles.css"
+      - "site/assets/logo.svg"
+      - "site/assets/favicon.svg"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -16,6 +28,10 @@ concurrency:
 
 jobs:
   deploy:
+    # Skip failed/cancelled Daily Data Update runs; allow push + manual
+    if: >
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -23,6 +39,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # After daily-update push, take latest main
+          ref: main
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -33,6 +52,12 @@ jobs:
           cp -R site/. public/
           mkdir -p public/data
           cp -R data/. public/data/
+          # Bust browser/CDN cache for CSS/JS on every deploy
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            SHORT_SHA="$(git rev-parse --short HEAD)"
+          fi
+          sed -i "s/CACHE_BUST/${SHORT_SHA}/g" public/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -41,4 +66,4 @@ jobs:
 
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
