@@ -148,6 +148,7 @@ tr.fully-pq {
   display: inline-block;
   text-align: center;
   letter-spacing: 0.02em;
+  cursor: help;
 }
 
 .status-green {

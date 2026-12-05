@@ -1,6 +1,6 @@
 import { fetchJsonWithRetry } from "../utils/rate-limit.mjs";
 
-const XAI_API = "https://api.x.ai/v1/chat/completions";
+const XAI_API = "https://api.x.ai/v1/responses";
 
 function extractJson(text) {
   const start = text.indexOf("{");
@@ -11,7 +11,41 @@ function extractJson(text) {
   return JSON.parse(text.slice(start, end + 1));
 }
 
-export async function analyzeCoinWithXai(apiKey, coin, todayIso) {
+function extractOutputText(body) {
+  if (typeof body?.output_text === "string" && body.output_text) {
+    return body.output_text;
+  }
+  const parts = [];
+  for (const item of body?.output || []) {
+    if (item?.type !== "message") continue;
+    for (const content of item.content || []) {
+      if (content?.type === "output_text" && content.text) {
+        parts.push(content.text);
+      }
+    }
+  }
+  return parts.join("\n").trim();
+}
+
+function collectCitations(body) {
+  const urls = [];
+  if (Array.isArray(body?.citations)) {
+    for (const url of body.citations) {
+      if (typeof url === "string" && url) urls.push(url);
+    }
+  }
+  for (const item of body?.output || []) {
+    if (item?.type !== "message") continue;
+    for (const content of item.content || []) {
+      for (const ann of content?.annotations || []) {
+        if (ann?.type === "url_citation" && ann.url) urls.push(ann.url);
+      }
+    }
+  }
+  return [...new Set(urls)];
+}
+
+export async function analyzeCoinWithXai(apiKey, coin, todayIso, { logExchange = false } = {}) {
   if (!apiKey) throw new Error("XAI_API_KEY is required");
 
   const prompt = `
@@ -26,13 +60,19 @@ Schema:
 }
 
 Rules:
+- Consider post-quantum ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS etc.
+- Consider not post-quantum SHA, RSA, ECDSA, Ed25519, X25519, AES, ChaCha20 etc.
 - Use recent public information and include source URLs for each field.
 - If you find an announced migration date, set plannedDate.
 - status yes means already post-quantum in production for this field.
 - status no means not post-quantum yet.
 - Keep nore concise and factual.
 - Today is ${todayIso}.
-`;
+`.trim();
+
+  if (logExchange) {
+    console.log(`[ai] ask ${coin.symbol}:\n${prompt}\n`);
+  }
 
   const body = await fetchJsonWithRetry(
     XAI_API,
@@ -43,32 +83,37 @@ Rules:
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: "grok-3-latest",
-        messages: [{ role: "user", content: prompt }],
+        model: "grok-4.7",
+        input: [{ role: "user", content: prompt }],
         temperature: 0.1,
-        search_parameters: {
-          mode: "auto",
-          return_citations: true,
-          max_search_results: 8,
-          sources: [{ type: "web" }, { type: "news" }],
-        },
+        // Keep JSON clean; citations still available on body.citations / annotations.
+        include: ["no_inline_citations"],
+        tools: [{ type: "web_search" }],
       }),
     },
     1
   );
 
-  const content = body?.choices?.[0]?.message?.content;
+  const content = extractOutputText(body);
+  if (logExchange) {
+    console.log(`[ai] reply ${coin.symbol}:\n${content || "(empty)"}\n`);
+  }
   if (!content) throw new Error("Missing xAI message content");
   const parsed = extractJson(content);
   const checkedAt = new Date().toISOString();
+  const fallbackSources = collectCitations(body);
 
-  const shape = (v) => ({
-    status: v?.status === "yes" ? "yes" : "no",
-    plannedDate: v?.plannedDate || undefined,
-    nore: v?.nore || "No clear public claim found.",
-    checkedAt,
-    sources: Array.isArray(v?.sources) ? v.sources.slice(0, 6) : [],
-  });
+  const shape = (v) => {
+    const sources = Array.isArray(v?.sources) ? v.sources.filter(Boolean) : [];
+    const merged = [...new Set([...sources, ...fallbackSources])].slice(0, 6);
+    return {
+      status: v?.status === "yes" ? "yes" : "no",
+      plannedDate: v?.plannedDate || undefined,
+      nore: v?.nore || "No clear public claim found.",
+      checkedAt,
+      sources: merged,
+    };
+  };
 
   return {
     signatures: shape(parsed.signatures),

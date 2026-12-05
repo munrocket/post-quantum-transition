@@ -24,6 +24,32 @@ function statusVisual(statusObj) {
   return { cls: "status-red", text: "vulnerable", kind: "vulnerable" };
 }
 
+function escapeAttr(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function statusHint(label, statusObj) {
+  if (!statusObj) return `${label}: no AI data yet.`;
+  const vis = statusVisual(statusObj);
+  const lines = [`${label}`];
+  if (vis.kind === "post-quantum") {
+    lines.push("Result: post-quantum in production.");
+  } else if (vis.kind === "planned") {
+    lines.push(`Result: not post-quantum yet; planned ${statusObj.plannedDate}.`);
+  } else {
+    lines.push("Result: not post-quantum yet.");
+  }
+  if (statusObj.nore) lines.push(`Why: ${statusObj.nore}`);
+  const sources = (statusObj.sources || []).filter(Boolean);
+  if (sources.length) lines.push(`Sources: ${sources.join(" · ")}`);
+  if (statusObj.checkedAt) lines.push(`Checked: ${formatDate(statusObj.checkedAt)}`);
+  return lines.join("\n");
+}
+
 function rowMatch(coin, search, filterValue) {
   const text = `${coin.name} ${coin.symbol}`.toLowerCase();
   const searchOk = text.includes(search);
@@ -52,9 +78,9 @@ function renderTable(coins, search = "", filter = "all") {
       <td><img class="logo" src="${coin.logoPath || "assets/logo.svg"}" alt="${coin.symbol}" loading="lazy"></td>
       <td>${coin.name} <small>(${coin.symbol})</small></td>
       <td>${formatCap(coin.marketCapUsd)}</td>
-      <td><span class="status ${sig.cls}">${sig.text}</span></td>
-      <td><span class="status ${addr.cls}">${addr.text}</span></td>
-      <td><span class="status ${tx.cls}">${tx.text}</span></td>
+      <td><span class="status ${sig.cls}" title="${escapeAttr(statusHint("Signatures", coin.signatures))}">${sig.text}</span></td>
+      <td><span class="status ${addr.cls}" title="${escapeAttr(statusHint("Addresses", coin.addresses))}">${addr.text}</span></td>
+      <td><span class="status ${tx.cls}" title="${escapeAttr(statusHint("Transactions", coin.transactions))}">${tx.text}</span></td>
       <td>${formatDate(coin.lastCheckedAt)}</td>
     `;
     body.appendChild(tr);
