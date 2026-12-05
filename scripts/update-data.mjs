@@ -1,5 +1,5 @@
 import path from "node:path";
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 import { readJson, writeJson, fileExists } from "./utils/io.mjs";
@@ -86,6 +86,7 @@ async function downloadLogoIfMissing(url, outPath) {
   if (await fileExists(outPath)) return;
   const res = await fetch(url);
   if (!res.ok) return;
+  await mkdir(path.dirname(outPath), { recursive: true });
   const buf = Buffer.from(await res.arrayBuffer());
   await writeFile(outPath, buf);
 }
@@ -105,6 +106,8 @@ async function main() {
   if (!CMC_API_KEY || !XAI_API_KEY) {
     throw new Error("Missing one or more secrets: CMC_API_KEY, XAI_API_KEY");
   }
+
+  await mkdir(LOGO_DIR, { recursive: true });
 
   const previousCoins = await readJson(paths.coins, []);
   const previousSet = new Set(previousCoins.map((c) => c.symbol.toLowerCase()));
