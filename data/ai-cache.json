@@ -13320,45 +13320,45 @@
   "minima": {
     "signatures": {
       "status": "yes",
-      "nore": "Production since March 2023 mainnet: Winternitz OTS (w=8) over SHA3-256, many-time via a Merkle tree of one-time keys (TreeKey/MSS), the same hash-based family as XMSS/LMS. No ECC or RSA spend signatures.",
-      "checkedAt": "2026-12-05T10:25:12.202Z",
+      "nore": "Production since mainnet (March 2023) uses Winternitz one-time signatures (WOTS, w=8 over SHA3-256), a hash-based scheme in the same family as XMSS/LMS, not ECDSA or RSA. No migration date; already deployed.",
+      "checkedAt": "2026-12-05T10:46:49.714Z",
       "sources": [
         "https://docs.minima.global/docs/learn/quantum-security",
         "https://github.com/minima-global/Minima/blob/master/src/org/minima/objects/keys/Winternitz.java",
-        "https://github.com/minima-global/Minima/blob/master/src/org/minima/objects/keys/TreeKey.java",
-        "https://github.com/sea212/winternitz-one-time-signature",
-        "https://docs.minima.global/docs/development/layer1/coinflip",
-        "https://docs.vite.org/vite-basics/cryptography/signing/"
+        "https://minima.global/post/future-proofing-the-blockchain",
+        "https://docs.minima.global/docs/development/contracts-basics",
+        "https://web.archive.org/web/20241209164823id_/https:/conduition.io/cryptography/quantum-hbs/",
+        "https://hardyindex.com/guides/moving-to-a-quantum-ready-chain"
       ]
     },
     "addresses": {
       "status": "yes",
-      "nore": "Addresses are hashes of scripts that lock to a 32-byte WOTS Merkle-root public key (SIGNEDBY), not an ECC or RSA key. No migration date announced.",
-      "checkedAt": "2026-12-05T10:25:12.202Z",
+      "nore": "Addresses are hashes of scripts that lock coins to WOTS public keys (SIGNEDBY), not elliptic-curve or RSA keys. No separate address migration announced.",
+      "checkedAt": "2026-12-05T10:46:49.714Z",
       "sources": [
-        "https://docs.minima.global/docs/core/minimawhitepaper/smartcontractstokensandtransactions",
-        "https://github.com/minima-global/Minima/blob/master/src/org/minima/objects/keys/TreeKeyNode.java",
-        "https://github.com/sea212/winternitz-one-time-signature",
-        "https://docs.minima.global/docs/development/layer1/coinflip",
-        "https://docs.vite.org/vite-basics/cryptography/signing/",
-        "https://www.cs.cmu.edu/afs/cs/project/cmcl/link.nectar/member/hzhang/afs/rfc/authors/rfc8391-auth48diff.html"
+        "https://docs.minima.global/docs/development/txnbasics",
+        "https://docs.minima.global/docs/learn/glossary",
+        "https://minima.global/post/future-proofing-the-blockchain",
+        "https://docs.minima.global/docs/development/contracts-basics",
+        "https://web.archive.org/web/20241209164823id_/https:/conduition.io/cryptography/quantum-hbs/",
+        "https://hardyindex.com/guides/moving-to-a-quantum-ready-chain"
       ]
     },
     "transactions": {
       "status": "yes",
-      "nore": "Transaction spends are authorized by WOTS/TreeKey signatures in production; tx hashes use SHA3-256. No discrete-log signature on chain authorization. Maxima messaging is out of scope and not claimed PQ.",
-      "checkedAt": "2026-12-05T10:25:12.202Z",
+      "nore": "On-chain spends are authorized by WOTS signatures; consensus is Tx-PoW with no validator EC signatures. Off-chain Maxima messaging still uses RSA and is out of this claim.",
+      "checkedAt": "2026-12-05T10:46:49.714Z",
       "sources": [
         "https://docs.minima.global/docs/core/minimawhitepaper/quantumsecure",
-        "https://minimaglobal.substack.com/p/the-quantum-reckoning-has-a-deadline",
-        "https://github.com/sea212/winternitz-one-time-signature",
-        "https://docs.minima.global/docs/development/layer1/coinflip",
-        "https://docs.vite.org/vite-basics/cryptography/signing/",
-        "https://www.cs.cmu.edu/afs/cs/project/cmcl/link.nectar/member/hzhang/afs/rfc/authors/rfc8391-auth48diff.html"
+        "https://quantumalliance.foundation/registry/blockchains/minima/",
+        "https://minima.global/post/future-proofing-the-blockchain",
+        "https://docs.minima.global/docs/development/contracts-basics",
+        "https://web.archive.org/web/20241209164823id_/https:/conduition.io/cryptography/quantum-hbs/",
+        "https://hardyindex.com/guides/moving-to-a-quantum-ready-chain"
       ]
     },
-    "lastCheckedAt": "2026-12-05T10:25:12.202Z",
-    "lastForcedAt": "2026-12-05T10:25:12.203Z"
+    "lastCheckedAt": "2026-12-05T10:46:49.714Z",
+    "lastForcedAt": "2026-12-05T10:46:49.714Z"
   },
   "mova": {
     "signatures": {

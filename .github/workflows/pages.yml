@@ -54,6 +54,7 @@ jobs:
           cp index.html public/
           cp -R assets public/assets
           cp -R data public/data
+          cp favicon.ico public/favicon.ico
           # Keep custom domain pinned for GitHub Pages (Actions publish)
           cp CNAME public/CNAME
           # Bust browser/CDN cache for CSS/JS on every deploy
