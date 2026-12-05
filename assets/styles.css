@@ -37,7 +37,9 @@ main,
   display: flex;
   justify-content: space-between;
   gap: 1.25rem;
-  padding: 1.2rem 0 1rem;
+  /* Keep shared horizontal padding; only adjust vertical. */
+  padding-top: 1.2rem;
+  padding-bottom: 1rem;
   align-items: center;
   border-bottom: 1px solid var(--line);
 }
@@ -47,21 +49,33 @@ main,
   gap: 0.8rem;
   align-items: center;
   min-width: 0;
+  flex: 1 1 auto;
+}
+
+.brand > div {
+  min-width: 0;
 }
 
 .brand-logo {
   width: 56px;
   height: 56px;
+  flex-shrink: 0;
 }
 
 h1 {
   margin: 0;
   font-size: 1.35rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .subtitle {
   margin: 0.2rem 0 0;
   color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .github-link {
@@ -74,7 +88,7 @@ h1 {
   border-radius: 8px;
   font-weight: 600;
   white-space: nowrap;
-  flex-shrink: 0;
+  flex: 0 0 auto;
 }
 
 .footer-row {
