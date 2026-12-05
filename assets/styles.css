@@ -124,6 +124,16 @@ th {
   color: var(--muted);
 }
 
+th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+th.sortable:hover,
+th.sortable.sorted {
+  color: var(--text);
+}
+
 tr:hover td {
   background: #111111;
 }
@@ -132,11 +142,46 @@ tr.fully-pq {
   background: var(--green-row);
 }
 
+.coin-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
 .logo {
   width: 24px;
   height: 24px;
   border-radius: 999px;
   background: #1a1a1a;
+  flex-shrink: 0;
+}
+
+.pager {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0.85rem 0 0;
+}
+
+.pager button {
+  background: var(--bg-soft);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.pager button:hover:not(:disabled) {
+  border-color: #444;
+  background: #181818;
+}
+
+.pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .status {
@@ -149,6 +194,22 @@ tr.fully-pq {
   text-align: center;
   letter-spacing: 0.02em;
   cursor: help;
+}
+
+.tip {
+  position: fixed;
+  z-index: 1000;
+  max-width: min(28rem, 90vw);
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #161616;
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 .status-green {
@@ -164,6 +225,48 @@ tr.fully-pq {
 .status-red {
   background: rgba(239, 68, 68, 0.18);
   color: #fca5a5;
+}
+
+.status-gray {
+  background: rgba(148, 163, 184, 0.16);
+  color: #94a3b8;
+}
+
+.github-cell {
+  text-align: center;
+}
+
+.market-buy {
+  color: var(--text);
+  text-decoration: none;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23e5e7eb' stroke='%23111111' stroke-width='1' d='M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM7.2 14h9.5c.8 0 1.5-.5 1.7-1.3L20.5 6H5.2L4.3 3H1v2h2l3.6 7.6L5.2 15c-.2.4-.2.8 0 1.2.3.5.8.8 1.4.8H19v-2H7.4l.6-1.2z'/%3E%3C/svg%3E") 2 2, pointer;
+}
+
+.market-buy:hover {
+  color: #bfdbfe;
+}
+
+.checked-link {
+  color: var(--muted);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.checked-link:hover {
+  color: var(--text);
+}
+
+.repo-star {
+  color: #6b7280;
+  text-decoration: none;
+  font-size: 1.15rem;
+  line-height: 1;
+  font-weight: 700;
+  transition: color 0.15s ease;
+}
+
+.repo-star:hover {
+  color: #fbbf24;
 }
 
 .empty-state {

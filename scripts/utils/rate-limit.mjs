@@ -13,7 +13,9 @@ export async function fetchJsonWithRetry(url, options = {}, retries = 3) {
       const text = await res.text();
       throw new Error(`HTTP ${res.status} for ${url}: ${text}`);
     }
-    await sleep(delayMs);
+    // CoinGecko free tier: back off harder on rate limits.
+    const wait = res.status === 429 ? Math.max(delayMs, 30000) : delayMs;
+    await sleep(wait);
     delayMs *= 2;
   }
   throw new Error(`Failed to fetch ${url}`);

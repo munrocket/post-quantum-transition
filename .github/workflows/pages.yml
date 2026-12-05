@@ -9,11 +9,12 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "site/index.html"
-      - "site/assets/app.js"
-      - "site/assets/styles.css"
-      - "site/assets/logo.svg"
-      - "site/assets/favicon.svg"
+      - "index.html"
+      - "assets/app.js"
+      - "assets/styles.css"
+      - "assets/logo.svg"
+      - "assets/favicon.svg"
+      - "data/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -49,9 +50,9 @@ jobs:
       - name: Build static bundle
         run: |
           mkdir -p public
-          cp -R site/. public/
-          mkdir -p public/data
-          cp -R data/. public/data/
+          cp index.html public/
+          cp -R assets public/assets
+          cp -R data public/data
           # Bust browser/CDN cache for CSS/JS on every deploy
           SHORT_SHA="${GITHUB_SHA:0:7}"
           if [ "${{ github.event_name }}" = "workflow_run" ]; then

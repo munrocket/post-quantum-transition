@@ -6,13 +6,14 @@ import { readJson, writeJson, fileExists } from "./utils/io.mjs";
 import {
   fetchTop300FromCmc,
   fillMissingMarketCapsFromCmc,
+  fillMissingGithubFromCmc,
+  isMissingMarketCap,
 } from "./providers/cmc.mjs";
+import { fillMissingGithubFromCoingecko } from "./providers/coingecko.mjs";
 import {
-  fetchCoingeckoMarkets,
-  fetchCoingeckoByIds,
-  fillMissingMarketCaps,
-  mapMarketData,
-} from "./providers/coingecko.mjs";
+  appendMissingExchanges,
+  fillMissingCoinMarkets,
+} from "./providers/cmc-web.mjs";
 import { analyzeCoinWithXai } from "./providers/xai.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -48,8 +49,7 @@ function isFatalAiAuthError(err) {
 }
 
 const DATA_DIR = path.join(root, "data");
-const SITE_DIR = path.join(root, "site");
-const LOGO_DIR = path.join(SITE_DIR, "assets", "logos", "coins");
+const LOGO_DIR = path.join(root, "assets", "logos", "coins");
 const DEFAULT_CONCURRENCY = 1;
 
 const paths = {
@@ -57,6 +57,7 @@ const paths = {
   cache: path.join(DATA_DIR, "ai-cache.json"),
   sources: path.join(DATA_DIR, "sources.json"),
   forced: path.join(DATA_DIR, "coins-forced.json"),
+  exchanges: path.join(DATA_DIR, "exchanges.json"),
 };
 
 function ttlDays(coin) {
@@ -103,7 +104,6 @@ function mergeCoins(top300, forcedCoins) {
       source: "forced",
       rank: null,
       cmcId: null,
-      coingeckoId: extra.coingeckoId || null,
       symbol: extra.symbol,
       name: extra.name,
       cmcLogoUrl: null,
@@ -182,11 +182,16 @@ function parseCliArgs(argv) {
   let skip = 0;
   let skipMarkets = false;
   let forceTicker = null;
+  let noAi = false;
   let concurrency = DEFAULT_CONCURRENCY;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
+    if (arg === "--no-ai") {
+      noAi = true;
+      continue;
+    }
     if (arg === "--skip") {
-      // Bare --skip / --skip=0: reuse coins.json (no CMC/CoinGecko), run all AI.
+      // Bare --skip / --skip=0: reuse coins.json list (still refresh CMC caps/GitHub).
       // --skip N: also skip AI for the first N coins in aiOrder.
       skipMarkets = true;
       const raw = argv[i + 1];
@@ -242,7 +247,7 @@ function parseCliArgs(argv) {
       concurrency = n;
     }
   }
-  return { skip, skipMarkets, forceTicker, concurrency };
+  return { skip, skipMarkets, forceTicker, noAi, concurrency };
 }
 
 function rowToAiCoin(row, forcedBySymbol) {
@@ -251,7 +256,6 @@ function rowToAiCoin(row, forcedBySymbol) {
     source: row.source || (forced ? "forced" : "top300"),
     rank: row.rank ?? null,
     cmcId: typeof row.id === "number" ? row.id : null,
-    coingeckoId: forced?.coingeckoId || null,
     symbol: row.symbol,
     name: row.name,
     cmcLogoUrl: null,
@@ -260,10 +264,10 @@ function rowToAiCoin(row, forcedBySymbol) {
 
 function sortRows(rows) {
   return [...rows].sort((a, b) => {
-    if (a.rank == null && b.rank == null) return a.symbol.localeCompare(b.symbol);
-    if (a.rank == null) return 1;
-    if (b.rank == null) return -1;
-    return a.rank - b.rank;
+    const aCap = a.marketCapUsd ?? -1;
+    const bCap = b.marketCapUsd ?? -1;
+    if (aCap !== bCap) return bCap - aCap;
+    return String(a.symbol || "").localeCompare(String(b.symbol || ""));
   });
 }
 
@@ -285,71 +289,231 @@ function statusesOrDefault(statuses) {
   };
 }
 
-function buildCoinRow(coin, { cg = null, statuses = null, marketCapUpdatedAt = null } = {}) {
+function buildCoinRow(coin, { statuses = null, marketCapUpdatedAt = null } = {}) {
   const st = statusesOrDefault(statuses);
-  const fromCg = cg?.market_cap;
-  const fromCmc = coin.marketCapUsd;
-  // Prefer CoinGecko; if no CG id / no CG market cap, fall back to CMC.
-  const marketCapUsd = fromCg ?? fromCmc ?? null;
-  const marketCapSource =
-    fromCg != null ? "coingecko" : fromCmc != null ? "cmc" : "coingecko";
-  return {
-    id: coin.cmcId || cg?.id || coin.symbol,
+  const marketCapUsd = !isMissingMarketCap(coin.marketCapUsd)
+    ? coin.marketCapUsd
+    : null;
+  const markets =
+    Array.isArray(coin.markets) && coin.markets.length > 0
+      ? coin.markets.slice(0, 10)
+      : undefined;
+  return orderCoinRow({
+    id: coin.cmcId || coin.symbol,
     source: coin.source,
-    rank: coin.rank,
     symbol: coin.symbol,
     name: coin.name,
     logoPath: `assets/logos/coins/${coin.symbol.toLowerCase()}.png`,
+    githubUrl: coin.githubUrl || undefined,
     marketCapUsd,
-    marketCapSource,
     marketCapUpdatedAt,
     signatures: st.signatures,
     addresses: st.addresses,
     transactions: st.transactions,
+    markets,
     lastCheckedAt: st.lastCheckedAt,
+  });
+}
+
+/** Stable key order: markets always right after transactions. */
+function orderCoinRow(row) {
+  const markets =
+    Array.isArray(row.markets) && row.markets.length > 0
+      ? row.markets.slice(0, 10)
+      : undefined;
+  const out = {
+    id: row.id,
+    source: row.source,
+    symbol: row.symbol,
+    name: row.name,
+    logoPath: row.logoPath,
   };
+  if (row.githubUrl) out.githubUrl = row.githubUrl;
+  out.marketCapUsd = row.marketCapUsd ?? null;
+  if (row.marketCapUpdatedAt != null) out.marketCapUpdatedAt = row.marketCapUpdatedAt;
+  out.signatures = row.signatures;
+  out.addresses = row.addresses;
+  out.transactions = row.transactions;
+  if (markets) out.markets = markets;
+  out.lastCheckedAt = row.lastCheckedAt ?? null;
+  return out;
 }
 
 async function persistCoins(rows, note) {
-  // Keep caller rows in merged order; only the file is rank-sorted.
+  // Normalize key order (markets after transactions); file is rank-sorted.
+  for (let i = 0; i < rows.length; i += 1) {
+    rows[i] = orderCoinRow(rows[i]);
+  }
   const sorted = sortRows(rows);
-  await writeJson(paths.coins, sorted);
-  await writeJson(paths.sources, {
+  const sourcesPayload = {
     generatedAt: new Date().toISOString(),
     totalCoins: sorted.length,
     top300Count: sorted.filter((r) => r.source === "top300").length,
     forcedCount: sorted.filter((r) => r.source === "forced").length,
     notes: `Generated by scripts/update-data.mjs (${note})`,
-  });
+  };
+  await writeJson(paths.coins, sorted);
+  await writeJson(paths.sources, sourcesPayload);
   console.log(`[coins] wrote ${sorted.length} (${note})`);
+}
+
+/** Refresh all market caps from CMC quotes → coins.json (independent of --skip). */
+async function refreshRowMarketCaps(apiKey, rows) {
+  const stubs = rows.map((r) => ({
+    symbol: r.symbol,
+    name: r.name,
+    cmcId: typeof r.id === "number" ? r.id : null,
+    marketCapUsd: null, // force a fresh CMC quote for every coin
+    cmcLogoUrl: null,
+  }));
+
+  console.log(`[market] refreshing market caps from CMC for ${stubs.length} coins`);
+  await fillMissingMarketCapsFromCmc(apiKey, stubs);
+
+  const updatedAt = new Date().toISOString();
+  let filled = 0;
+  for (let i = 0; i < rows.length; i += 1) {
+    const s = stubs[i];
+    const mc = isMissingMarketCap(s.marketCapUsd) ? null : s.marketCapUsd;
+    if (mc != null) filled += 1;
+    rows[i] = {
+      ...rows[i],
+      marketCapUsd: mc,
+      marketCapUpdatedAt: updatedAt,
+      id: s.cmcId ?? rows[i].id,
+    };
+    delete rows[i].rank;
+    delete rows[i].marketCapSource;
+    delete rows[i].marketCapUnverified;
+    delete rows[i].coingeckoId;
+  }
+
+  console.log(
+    `[market] CMC caps written=${filled} missing=${stubs.length - filled}`
+  );
+  await persistCoins(rows, "after marketcap refresh");
+  return filled;
+}
+
+function githubWorkItems(rows, forcedBySymbol) {
+  return rows.map((r) => {
+    const forced = forcedBySymbol?.get(String(r.symbol || "").toLowerCase());
+    return {
+      symbol: r.symbol,
+      name: r.name,
+      cmcId: typeof r.id === "number" ? r.id : null,
+      id: typeof r.id === "number" ? r.id : null,
+      coingeckoId: forced?.coingeckoId || null,
+      githubUrl: r.githubUrl || null,
+    };
+  });
+}
+
+function applyGithubWork(rows, work) {
+  let filled = 0;
+  for (let i = 0; i < rows.length; i += 1) {
+    const gh = work[i]?.githubUrl;
+    if (!gh || rows[i].githubUrl === gh) continue;
+    rows[i] = {
+      ...rows[i],
+      githubUrl: gh,
+      id: work[i].cmcId ?? rows[i].id,
+    };
+    filled += 1;
+  }
+  return filled;
+}
+
+/** Fast CMC GitHub fill (batched). */
+async function backfillGithubFromCmc(apiKey, rows, forcedBySymbol) {
+  const work = githubWorkItems(rows, forcedBySymbol);
+  await fillMissingGithubFromCmc(apiKey, work);
+  const filled = applyGithubWork(rows, work);
+  const withGh = rows.filter((r) => r.githubUrl).length;
+  console.log(
+    `[github] CMC wrote ${filled} new links; ${withGh}/${rows.length} coins have GitHub`
+  );
+  await persistCoins(rows, "after cmc github");
+  return withGh;
+}
+
+/**
+ * Script-generated market data:
+ * - data/exchanges.json — shortname → { name, url } from CMC rankings
+ * - coins[].markets — up to 10 CEX shortnames (append-only when missing)
+ */
+async function appendMissingBuyMarkets(rows) {
+  const existingExchanges = await readJson(paths.exchanges, {});
+  const exchanges = await appendMissingExchanges(existingExchanges);
+  await writeJson(paths.exchanges, exchanges);
+  console.log(
+    `[exchanges] wrote data/exchanges.json (${Object.keys(exchanges).length})`
+  );
+
+  const filled = await fillMissingCoinMarkets(rows);
+  if (filled > 0) {
+    await persistCoins(rows, "after coin markets");
+  }
+  const withMarkets = rows.filter(
+    (r) => Array.isArray(r.markets) && r.markets.length > 0
+  ).length;
+  console.log(
+    `[markets] coins with markets=${withMarkets}/${rows.length} (filled=${filled})`
+  );
+}
+
+/** Slow CoinGecko GitHub fill — run last, after market-cap sort is written. */
+async function backfillGithubFromCoingecko(rows, forcedBySymbol) {
+  const work = githubWorkItems(rows, forcedBySymbol);
+  const missing = work.filter((c) => !c.githubUrl).length;
+  if (missing === 0) {
+    console.log("[github] CoinGecko: nothing left to fill");
+    return 0;
+  }
+  console.log(`[github] CoinGecko fallback for ${missing} coins (after sort)`);
+  await fillMissingGithubFromCoingecko(work);
+  const filled = applyGithubWork(rows, work);
+  const withGh = rows.filter((r) => r.githubUrl).length;
+  console.log(
+    `[github] CoinGecko wrote ${filled} new links; ${withGh}/${rows.length} coins have GitHub`
+  );
+  await persistCoins(rows, "after coingecko github");
+  return filled;
 }
 
 async function main() {
   await loadDotEnv();
-  const { skip, skipMarkets, forceTicker, concurrency } = parseCliArgs(
+  const { skip, skipMarkets, forceTicker, noAi, concurrency } = parseCliArgs(
     process.argv.slice(2)
   );
+  if (noAi && forceTicker) {
+    throw new Error("Cannot combine --no-ai with --force");
+  }
   const CMC_API_KEY = process.env.CMC_API_KEY;
   const XAI_API_KEY = process.env.XAI_API_KEY;
-  if (!XAI_API_KEY) {
-    throw new Error("Missing secret: XAI_API_KEY");
+  if (!noAi && !XAI_API_KEY) {
+    throw new Error("Missing secret: XAI_API_KEY (or pass --no-ai)");
   }
-  if (!skipMarkets && !CMC_API_KEY) {
-    throw new Error("Missing secret: CMC_API_KEY (or pass --skip/--force to reuse coins.json)");
+  if (!CMC_API_KEY) {
+    throw new Error("Missing secret: CMC_API_KEY (needed for market-cap fallback)");
   }
-  console.log(
-    `[env] XAI_API_KEY loaded (${XAI_API_KEY.slice(0, 8)}… len=${XAI_API_KEY.length})`
-  );
-  if (forceTicker) {
-    console.log(`[force] AI-only recheck for ${forceTicker} (no CMC / CoinGecko)`);
+  if (XAI_API_KEY) {
+    console.log(
+      `[env] XAI_API_KEY loaded (${XAI_API_KEY.slice(0, 8)}… len=${XAI_API_KEY.length})`
+    );
+  }
+  if (noAi) {
+    console.log("[ai] --no-ai: skipping all AI checks");
+  } else if (forceTicker) {
+    console.log(`[force] AI-only recheck for ${forceTicker} (reuse coins.json markets)`);
   } else if (skipMarkets) {
     console.log(
       skip > 0
-        ? `[skip] --skip=${skip}: reusing coins.json (no CMC / CoinGecko); AI skip first ${skip}`
-        : `[skip] --skip=0: reusing coins.json (no CMC / CoinGecko); AI for all due coins`
+        ? `[skip] --skip=${skip}: reusing coins.json markets; AI skip first ${skip}`
+        : `[skip] --skip=0: reusing coins.json markets; AI for all due coins`
     );
   }
-  console.log(`[ai] concurrency=${concurrency}`);
+  if (!noAi) console.log(`[ai] concurrency=${concurrency}`);
 
   await mkdir(LOGO_DIR, { recursive: true });
 
@@ -403,7 +567,6 @@ async function main() {
         source: "forced",
         rank: null,
         cmcId: null,
-        coingeckoId: extra.coingeckoId || null,
         symbol: extra.symbol,
         name: extra.name,
         cmcLogoUrl: null,
@@ -422,50 +585,54 @@ async function main() {
     merged = mergeCoins(top300, forcedList.coins || []);
     console.log(`[merge] ${merged.length} coins (${top300.length} top300 + forced)`);
 
-    // Snapshot right after CMC so the site has the coin list even if later steps abort.
-    rows = merged.map((coin) =>
-      buildCoinRow(coin, { statuses: cache[coin.symbol.toLowerCase()] || null })
+    const prevBySymbol = new Map(
+      previousCoins
+        .filter((c) => c?.symbol)
+        .map((c) => [String(c.symbol).toLowerCase(), c])
     );
+    // Snapshot right after CMC so the site has the coin list even if later steps abort.
+    rows = merged.map((coin) => {
+      const prev = prevBySymbol.get(String(coin.symbol).toLowerCase());
+      return buildCoinRow(
+        { ...coin, markets: prev?.markets },
+        { statuses: cache[coin.symbol.toLowerCase()] || null }
+      );
+    });
     await persistCoins(rows, "after cmc");
 
-    // CoinGecko keyless public API (market caps); no API key.
-    const cgTop = await fetchCoingeckoMarkets();
-    const missingIds = merged
-      .filter((c) => c.coingeckoId && !cgTop.some((g) => g.id === c.coingeckoId))
-      .map((c) => c.coingeckoId);
-    const cgForced = await fetchCoingeckoByIds(missingIds);
-    const cgMarkets = await fillMissingMarketCaps(merged, [...cgTop, ...cgForced]);
-
-    // Coins with no CoinGecko id/mc (CET, some forced PQ names, …): pull CMC quotes.
-    for (const coin of merged) {
-      const cg = mapMarketData(coin, cgMarkets);
-      if (cg?.market_cap != null) {
-        coin.marketCapUsd = cg.market_cap;
-      }
-    }
-    await fillMissingMarketCapsFromCmc(CMC_API_KEY, merged);
-
-    const marketCapUpdatedAt = new Date().toISOString();
-    let cmcMcFallback = 0;
     for (let i = 0; i < merged.length; i += 1) {
       const coin = merged[i];
-      const cg = mapMarketData(coin, cgMarkets);
       const key = coin.symbol.toLowerCase();
-      rows[i] = buildCoinRow(coin, {
-        cg,
-        statuses: cache[key] || null,
-        marketCapUpdatedAt,
-      });
-      if (rows[i].marketCapSource === "cmc") cmcMcFallback += 1;
+      const prev = prevBySymbol.get(key);
+      rows[i] = buildCoinRow(
+        { ...coin, markets: rows[i]?.markets || prev?.markets },
+        { statuses: cache[key] || null }
+      );
       await downloadLogoIfMissing(
-        coin.cmcLogoUrl || cg?.image,
+        coin.cmcLogoUrl,
         path.join(LOGO_DIR, `${coin.symbol.toLowerCase()}.png`)
       );
     }
-    if (cmcMcFallback > 0) {
-      console.log(`[cmc] market_cap fallback used for ${cmcMcFallback} coins (no CoinGecko mc)`);
-    }
-    await persistCoins(rows, "after coingecko");
+    await persistCoins(rows, "after logos");
+  }
+
+  // Always: CMC market caps + CMC GitHub — independent of --skip.
+  await refreshRowMarketCaps(CMC_API_KEY, rows);
+  await backfillGithubFromCmc(CMC_API_KEY, rows, forcedBySymbol);
+  // --force is AI-only; do not scrape exchanges / fill coin markets.
+  if (!forceTicker) {
+    await appendMissingBuyMarkets(rows);
+  } else {
+    console.log(`[force] skipping cmc-web exchanges/markets fill`);
+  }
+
+  if (noAi) {
+    await writeJson(paths.cache, cache);
+    await persistCoins(rows, "final (--no-ai)");
+    // Slow CG github last, after coins.json is market-cap sorted.
+    await backfillGithubFromCoingecko(rows, forcedBySymbol);
+    console.log(`[done] ${rows.length} coins (markets only, no AI)`);
+    return;
   }
 
   const todayIso = new Date().toISOString();
@@ -634,6 +801,12 @@ async function main() {
   console.log(`[ai] finished: checked=${aiDone} skipped=${aiSkipped} failed=${aiFailed}`);
   await writeJson(paths.cache, cache);
   await persistCoins(rows, "final");
+  // Slow CG github last — skip on --force (AI-only).
+  if (!forceTicker) {
+    await backfillGithubFromCoingecko(rows, forcedBySymbol);
+  } else {
+    console.log(`[force] skipping CoinGecko github backfill`);
+  }
   console.log(`[done] ${rows.length} coins`);
 }
 

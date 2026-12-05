@@ -1,11 +1,76 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
-  <title>Post-Quantum Transition Tracker</title>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post-Quantum Transition Tracker</title>
+    <meta
+      name="description"
+      content="Daily tracker of blockchain post-quantum transition readiness."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="PQ Tracker logo" class="brand-logo" />
+        <div>
+          <h1>Post-Quantum Transition Tracker</h1>
+          <p class="subtitle">
+            Top 300 coins + claimed PQ candidates. Updated weekly.
+          </p>
+        </div>
+      </div>
+      <a
+        class="github-link"
+        href="https://github.com/munrocket/post-quantum-transition"
+        target="_blank"
+        rel="noreferrer noopener"
+        aria-label="GitHub repository"
+      >
+        GitHub
+      </a>
+    </header>
 
-  <!-- This just for local live development -->
-  <script>window.location.replace("/site/index.html");</script>
-</head>
-<body></body>
+    <main>
+      <section class="controls">
+        <input id="searchInput" type="search" placeholder="Search coin..." />
+        <select id="statusFilter">
+          <option value="all">All statuses</option>
+          <option value="post-quantum">Only post-quantum</option>
+          <option value="planned">Planned / partial post-quantum</option>
+          <option value="vulnerable">Only vulnerable</option>
+        </select>
+      </section>
+
+      <section class="table-wrap">
+        <table id="coinsTable">
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="coin">Coin</th>
+              <th class="sortable" data-sort="marketCap">Market Cap</th>
+              <th class="sortable" data-sort="signatures">Signatures</th>
+              <th class="sortable" data-sort="addresses">Addresses</th>
+              <th class="sortable" data-sort="transactions">Transactions</th>
+              <th class="sortable" data-sort="github">GitHub</th>
+              <th class="sortable" data-sort="lastChecked">Checked</th>
+            </tr>
+          </thead>
+          <tbody id="coinsBody"></tbody>
+        </table>
+      </section>
+      <nav id="pager" class="pager" aria-label="Coin list pages"></nav>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Sources: CoinMarketCap, xAI. This tracker is informational and not
+        investment advice.
+      </p>
+    </footer>
+
+    <div id="tip" class="tip" hidden></div>
+    <script type="module" src="assets/app.js"></script>
+  </body>
 </html>

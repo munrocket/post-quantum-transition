@@ -19,12 +19,12 @@ A daily GitHub Action runs `scripts/update-data.mjs` and updates generated artif
 - `data/coins.json`
 - `data/ai-cache.json`
 - `data/sources.json`
-- `site/assets/logos/coins/*` (only missing logos are downloaded)
+- `assets/logos/coins/*` (only missing logos are downloaded)
 
 Data pipeline:
 1. Fetch top 300 from CoinMarketCap API.
 2. Merge forced PQ list from `data/coins-forced.json` (skip if already in top 300).
-3. Enrich market cap from CoinGecko keyless public API (no key).
+3. Refresh market caps + GitHub links from CoinMarketCap.
 4. Decide which coins need xAI refresh:
    - newly detected by script diff (not AI),
    - stale cache by rank TTL,
@@ -39,7 +39,7 @@ TTL rules:
 
 ## Repository layout
 
-- `site/` - static UI (design stays independent from data updates)
+- `index.html` + `assets/` - static UI
 - `data/` - generated data + `coins-forced.json`
 - `scripts/` - update pipeline
 - `.github/workflows/` - daily update and Pages deployment

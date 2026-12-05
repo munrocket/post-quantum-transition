@@ -14090,5 +14090,134 @@
     },
     "lastCheckedAt": "2026-12-05T03:16:09.543Z",
     "lastForcedAt": "2026-12-05T03:16:09.543Z"
+  },
+  "spk": {
+    "signatures": {
+      "status": "no",
+      "plannedDate": "2029-12-31",
+      "nore": "SPK is an Ethereum ERC-20; production auth is ECDSA secp256k1, not ML-DSA, SLH-DSA, XMSS, or LMS. EF targets hash-based PQ signatures by Dec 2029; not live.",
+      "checkedAt": "2026-12-05T06:49:35.780Z",
+      "sources": [
+        "https://docs.spark.finance/governance/spk-token",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://blog.ethereum.org/2026/09/07/protocol-priorities",
+        "https://docs.rs/signer-spark/0.4.2/aarch64-apple-darwin/src/signer_spark/lib.rs.html",
+        "https://ethlabs.org/writings/pqai27.html",
+        "https://www.spark.money/glossary/hash-based-signatures"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "plannedDate": "2029-12-31",
+      "nore": "SPK uses standard Ethereum 20-byte keccak addresses from secp256k1 keys, not PQ address schemes. No production PQ addresses; account migration is inside Ethereum’s Dec 2029 target.",
+      "checkedAt": "2026-12-05T06:49:35.780Z",
+      "sources": [
+        "https://docs.spark.finance/dev/deployments/",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://blog.ethereum.org/2026/09/07/protocol-priorities",
+        "https://docs.rs/signer-spark/0.4.2/aarch64-apple-darwin/src/signer_spark/lib.rs.html",
+        "https://ethlabs.org/writings/pqai27.html",
+        "https://www.spark.money/glossary/hash-based-signatures"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "plannedDate": "2029-12-31",
+      "nore": "SPK transfers are ordinary Ethereum transactions signed with ECDSA. PQ transaction types are not in production; EF L1 PQ target is Dec 2029.",
+      "checkedAt": "2026-12-05T06:49:35.780Z",
+      "sources": [
+        "https://docs.spark.finance/governance/spk-token",
+        "https://blog.ethereum.org/2026/11/23/pqai-0",
+        "https://blog.ethereum.org/2026/09/07/protocol-priorities",
+        "https://docs.rs/signer-spark/0.4.2/aarch64-apple-darwin/src/signer_spark/lib.rs.html",
+        "https://ethlabs.org/writings/pqai27.html",
+        "https://www.spark.money/glossary/hash-based-signatures"
+      ]
+    },
+    "lastCheckedAt": "2026-12-05T06:49:35.780Z"
+  },
+  "safe": {
+    "signatures": {
+      "status": "no",
+      "nore": "Production Safe verifies secp256k1 ECDSA (and eth_sign), EIP-1271, and approveHash. No ML-DSA, SLH-DSA, LMS, or XMSS in the protocol. Community hash-based owner work (Winterlock) is a Sepolia prototype, not an official production migration.",
+      "checkedAt": "2026-12-05T06:51:26.952Z",
+      "sources": [
+        "https://docs.safe.global/advanced/smart-account-signatures",
+        "https://forum.safefoundation.org/t/post-quantum-owners-for-safe-hash-based-signers-winterlock/7165",
+        "https://qdaycountdown.com/crypto/timeline/",
+        "https://www.certik.com/post-quantum/changelog",
+        "https://forum.safe.global/t/update-on-obra-wave-2/6503",
+        "https://forum.safe.global/t/proposal-retroactive-funding-safe-core-migration-logic-erc-4337-guardrails-kit/6874"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "Safe accounts are standard Ethereum CREATE2 contract addresses. Owners are stored as Ethereum addresses, almost always ECDSA EOAs. No post-quantum address or key-commitment format is in production, and Safe has announced no migration date.",
+      "checkedAt": "2026-12-05T06:51:26.952Z",
+      "sources": [
+        "https://docs.safe.global/advanced/smart-account-overview",
+        "https://forum.safefoundation.org/t/post-quantum-owners-for-safe-hash-based-signers-winterlock/7165",
+        "https://qdaycountdown.com/crypto/timeline/",
+        "https://www.certik.com/post-quantum/changelog",
+        "https://forum.safe.global/t/update-on-obra-wave-2/6503",
+        "https://forum.safe.global/t/proposal-retroactive-funding-safe-core-migration-logic-erc-4337-guardrails-kit/6874"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "nore": "Safe transactions are authorized by ECDSA or contract signatures over the Safe tx hash and executed on Ethereum, which still uses ECDSA. No production PQ transaction type or announced Safe migration date.",
+      "checkedAt": "2026-12-05T06:51:26.952Z",
+      "sources": [
+        "https://docs.safe.global/advanced/smart-account-signatures",
+        "https://safe.global/blog/defending-ethereum-safe-at-devcon-8-in-mumbai",
+        "https://qdaycountdown.com/crypto/timeline/",
+        "https://www.certik.com/post-quantum/changelog",
+        "https://forum.safe.global/t/update-on-obra-wave-2/6503",
+        "https://forum.safe.global/t/proposal-retroactive-funding-safe-core-migration-logic-erc-4337-guardrails-kit/6874"
+      ]
+    },
+    "lastCheckedAt": "2026-12-05T06:51:26.952Z"
+  },
+  "w": {
+    "signatures": {
+      "status": "no",
+      "nore": "Production VAAs and Wormchain use secp256k1 ECDSA (65-byte signatures, 13-of-19 Guardian multisig; KMS keys ECC_SECG_P256K1). No ML-DSA, SLH-DSA, LMS, or XMSS in production and no published migration date.",
+      "checkedAt": "2026-12-05T07:07:55.215Z",
+      "sources": [
+        "https://wormhole.com/docs/protocol/infrastructure/vaas/",
+        "https://github.com/wormhole-foundation/wormhole/blob/main/docs/guardian_signer.md",
+        "https://blockaid.io/blog/blockaids-dashboard-for-the-post-quantum-world",
+        "https://messari.io/report/understanding-wormhole-a-comprehensive-overview",
+        "https://www.techflowpost.com/en-US/article/35920/pink-brains",
+        "https://www.quanchain.ai/guides/post-quantum-cryptography-developer-guide"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "Guardian identities are 20-byte secp256k1 addresses; Wormhole formatted addresses are 32-byte encodings of classical host-chain addresses. W accounts use standard EVM/Solana addresses. No post-quantum address format or migration date.",
+      "checkedAt": "2026-12-05T07:07:55.215Z",
+      "sources": [
+        "https://wormhole.com/docs/reference/wormhole-formatted-addresses/",
+        "https://github.com/wormhole-foundation/wormhole/blob/main/wormchain/design/design.md",
+        "https://messari.io/report/understanding-wormhole-a-comprehensive-overview",
+        "https://www.techflowpost.com/en-US/article/35920/pink-brains",
+        "https://www.quanchain.ai/guides/post-quantum-cryptography-developer-guide",
+        "https://github.com/wormhole-foundation/wormhole/blob/main/whitepapers/0009_guardian_signer.md"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "nore": "Cross-chain messages settle via ECDSA-signed VAAs, and Wormchain transactions use secp256k1. W transfers ride host-chain ECDSA/Ed25519. No post-quantum transaction type is live and no dated plan is published.",
+      "checkedAt": "2026-12-05T07:07:55.215Z",
+      "sources": [
+        "https://wormhole.com/docs/protocol/infrastructure/vaas/",
+        "https://github.com/wormhole-foundation/wormhole/blob/main/wormchain/design/design.md",
+        "https://www.onebullex.com/news/articles/wormhole-guardian-signatures-keep-cross-chain-transfers-quantum-vulnerable",
+        "https://messari.io/report/understanding-wormhole-a-comprehensive-overview",
+        "https://www.techflowpost.com/en-US/article/35920/pink-brains",
+        "https://www.quanchain.ai/guides/post-quantum-cryptography-developer-guide"
+      ]
+    },
+    "lastCheckedAt": "2026-12-05T07:07:55.215Z"
   }
 }
