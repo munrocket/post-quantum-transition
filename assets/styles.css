@@ -732,6 +732,12 @@ tr.fully-pq {
     font-size: 0.78rem;
   }
 
+  /* Center cols 3–8; keep Coin (1) and Market Cap (2) left-aligned. */
+  #coinsTable th:nth-child(n + 3),
+  #coinsTable td:nth-child(n + 3) {
+    text-align: center;
+  }
+
   th:last-child,
   td:last-child,
   .updated-cell {
