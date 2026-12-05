@@ -136,8 +136,24 @@ function forceHint(coin) {
 function formatDate(value) {
   if (!value) return "-";
   const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return String(value).slice(0, 10);
+  if (Number.isNaN(d.getTime())) {
+    const raw = String(value);
+    return raw.length >= 10 ? raw.slice(0, 10) : raw;
+  }
   return d.toISOString().slice(0, 10);
+}
+
+function formatDateShort(value) {
+  const full = formatDate(value);
+  if (!full || full === "-") return "-";
+  // YYYY-MM-DD or YYYY-MM → MM/YY
+  const m = full.match(/^(\d{2})(\d{2})-(\d{2})/);
+  if (m) return `${m[3]}/${m[2]}`;
+  return full;
+}
+
+function dualText(full, short) {
+  return `<span class="txt-full">${full}</span><span class="txt-short">${short}</span>`;
 }
 
 function isUnchecked(statusObj) {
@@ -147,15 +163,36 @@ function isUnchecked(statusObj) {
 
 function statusVisual(statusObj) {
   if (isUnchecked(statusObj)) {
-    return { cls: "status-gray", text: "unchecked", kind: "unchecked" };
+    return {
+      cls: "status-gray",
+      text: "unchecked",
+      short: "—",
+      kind: "unchecked",
+    };
   }
   if (statusObj.status === "yes") {
-    return { cls: "status-green", text: "post-quantum", kind: "post-quantum" };
+    return {
+      cls: "status-green",
+      text: "post-quantum",
+      short: "PQ",
+      kind: "post-quantum",
+    };
   }
   if (statusObj.status === "no" && statusObj.plannedDate) {
-    return { cls: "status-yellow", text: statusObj.plannedDate, kind: "planned" };
+    const full = statusObj.plannedDate;
+    return {
+      cls: "status-yellow",
+      text: full,
+      short: formatDateShort(full),
+      kind: "planned",
+    };
   }
-  return { cls: "status-red", text: "vulnerable", kind: "vulnerable" };
+  return {
+    cls: "status-red",
+    text: "vulnerable",
+    short: "no-PQ",
+    kind: "vulnerable",
+  };
 }
 
 function escapeAttr(value) {
@@ -284,11 +321,15 @@ function updateSortHeaders() {
     const key = th.dataset.sort;
     th.classList.toggle("sorted", key === state.sortKey);
     th.dataset.dir = key === state.sortKey ? state.sortDir : "";
-    const label = th.dataset.label || th.textContent.replace(/\s*[▲▼↕]\s*$/, "").trim();
-    th.dataset.label = label;
     const arrow =
       key === state.sortKey ? (state.sortDir === "asc" ? " ▲" : " ▼") : " ↕";
-    th.textContent = label + arrow;
+    let marker = th.querySelector(".sort-marker");
+    if (!marker) {
+      marker = document.createElement("span");
+      marker.className = "sort-marker";
+      th.appendChild(marker);
+    }
+    marker.textContent = arrow;
   }
 }
 
@@ -352,19 +393,25 @@ function render() {
     const buyAttrs = firstBuyUrl
       ? ` data-buy-url="${escapeAttr(firstBuyUrl)}" data-tip="${escapeAttr(marketsHint(coin))}" role="link" tabindex="0"`
       : ` data-tip="${escapeAttr(marketsHint(coin))}"`;
+    const sym = String(coin.symbol || "").toUpperCase();
+    const checkedFull = formatDate(coin.lastCheckedAt);
+    const checkedShort = formatDateShort(coin.lastCheckedAt);
     tr.innerHTML = `
       <td>
         <span class="coin-cell">
           <img class="logo" src="${logo}" alt="" loading="lazy">
-          <span class="coin-name ${buyCls}"${buyAttrs}>${coin.name} <small>(${coin.symbol})</small></span>
+          <span class="coin-name ${buyCls}"${buyAttrs}>${dualText(
+            `${coin.name} <small>(${sym})</small>`,
+            sym
+          )}</span>
         </span>
       </td>
       <td><span class="market-cap ${buyCls}"${buyAttrs}>${formatCap(coin.marketCapUsd)}</span></td>
-      <td><span class="status tippable ${sig.cls}" data-tip="${escapeAttr(statusHint("Signatures", coin.signatures))}">${sig.text}</span></td>
-      <td><span class="status tippable ${addr.cls}" data-tip="${escapeAttr(statusHint("Addresses", coin.addresses))}">${addr.text}</span></td>
-      <td><span class="status tippable ${tx.cls}" data-tip="${escapeAttr(statusHint("Transactions", coin.transactions))}">${tx.text}</span></td>
+      <td><span class="status tippable ${sig.cls}" data-tip="${escapeAttr(statusHint("Signatures", coin.signatures))}">${dualText(sig.text, sig.short)}</span></td>
+      <td><span class="status tippable ${addr.cls}" data-tip="${escapeAttr(statusHint("Addresses", coin.addresses))}">${dualText(addr.text, addr.short)}</span></td>
+      <td><span class="status tippable ${tx.cls}" data-tip="${escapeAttr(statusHint("Transactions", coin.transactions))}">${dualText(tx.text, tx.short)}</span></td>
       <td class="github-cell">${ghCell}</td>
-      <td><a class="checked-link tippable" href="${escapeAttr(forceIssueUrl(coin))}" target="_blank" rel="noreferrer noopener" data-tip="${escapeAttr(forceHint(coin))}">${formatDate(coin.lastCheckedAt)}</a></td>
+      <td><a class="checked-link tippable" href="${escapeAttr(forceIssueUrl(coin))}" target="_blank" rel="noreferrer noopener" data-tip="${escapeAttr(forceHint(coin))}">${dualText(checkedFull, checkedShort)}</a></td>
     `;
     body.appendChild(tr);
   }

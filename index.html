@@ -37,7 +37,7 @@
 
     <main>
       <section class="controls">
-        <input id="searchInput" type="search" placeholder="Search coin..." />
+        <input id="searchInput" type="search" placeholder="Search coin" />
         <select id="statusFilter">
           <option value="all">All statuses</option>
           <option value="post-quantum">Only post-quantum</option>
@@ -50,13 +50,13 @@
         <table id="coinsTable">
           <thead>
             <tr>
-              <th class="sortable" data-sort="coin">Coin</th>
-              <th class="sortable" data-sort="marketCap">Market Cap</th>
-              <th class="sortable" data-sort="signatures">Signatures</th>
-              <th class="sortable" data-sort="addresses">Addresses</th>
-              <th class="sortable" data-sort="transactions">Transactions</th>
-              <th class="sortable" data-sort="github">GitHub</th>
-              <th class="sortable" data-sort="lastChecked">Checked</th>
+              <th class="sortable" data-sort="coin"><span class="th-full">Coin</span><span class="th-short">Coin</span></th>
+              <th class="sortable" data-sort="marketCap"><span class="th-full">Market Cap</span><span class="th-short">MCap</span></th>
+              <th class="sortable" data-sort="signatures"><span class="th-full">Signatures</span><span class="th-short">Sign</span></th>
+              <th class="sortable" data-sort="addresses"><span class="th-full">Addresses</span><span class="th-short">Addr</span></th>
+              <th class="sortable" data-sort="transactions"><span class="th-full">Transactions</span><span class="th-short">Tx</span></th>
+              <th class="sortable" data-sort="github"><span class="th-full">GitHub</span><span class="th-short">GH</span></th>
+              <th class="sortable" data-sort="lastChecked"><span class="th-full">Checked</span><span class="th-short">Chk</span></th>
             </tr>
           </thead>
           <tbody id="coinsBody"></tbody>
