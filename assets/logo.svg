@@ -1,13 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#1a6ae0"/>
       <stop offset="100%" stop-color="#3ed7c2"/>
     </linearGradient>
   </defs>
   <rect width="128" height="128" rx="24" fill="#000000"/>
-  <circle cx="64" cy="64" r="34" fill="none" stroke="url(#g)" stroke-width="6"/>
-  <ellipse cx="64" cy="64" rx="44" ry="15" fill="none" stroke="#3ed7c2" stroke-opacity="0.75" stroke-width="4"/>
-  <ellipse cx="64" cy="64" rx="15" ry="44" fill="none" stroke="#1a6ae0" stroke-opacity="0.75" stroke-width="4"/>
-  <text x="64" y="70" fill="#e8f0ff" font-family="Arial, sans-serif" font-size="20" text-anchor="middle">PQ</text>
+  <!-- Orbits under the main ring; no transparency blending at crossings -->
+  <ellipse cx="64" cy="64" rx="18" ry="43" fill="none" stroke="#1a6ae0" stroke-opacity="0.7" stroke-width="4"/>
+  <ellipse cx="64" cy="64" rx="43" ry="18" fill="none" stroke="#3ed7c2" stroke-opacity="0.7" stroke-width="4"/>
+  <!-- Main ring dominates every overlap -->
+  <circle cx="64" cy="64" r="34" fill="none" stroke="url(#ring)" stroke-width="6"/>
+  <text
+    x="64"
+    y="74"
+    fill="#e8f0ff"
+    font-family="Arial, sans-serif"
+    font-size="32"
+    font-weight="700"
+    letter-spacing="-1"
+    text-anchor="middle"
+  >PQ</text>
 </svg>

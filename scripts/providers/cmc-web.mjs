@@ -1,4 +1,5 @@
 import { fetchJsonWithRetry, sleep } from "../utils/rate-limit.mjs";
+import { PRICE_BASELINE_DATE } from "./cmc.mjs";
 
 const CMC_DATA = "https://api.coinmarketcap.com/data-api/v3";
 const CMC_EXCHANGES_RANKING = "https://coinmarketcap.com/rankings/exchanges/";
@@ -6,7 +7,35 @@ const HEADERS = {
   Accept: "application/json",
   "User-Agent":
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+  Referer: "https://coinmarketcap.com/",
 };
+/** Chart ranges ≈ site 1w / 1m / 1y / all (1w is exposed as 7d). */
+const CHART_RANGES = ["7d", "1m", "1y", "all"];
+const USD_CONVERT_ID = "2781";
+const STABLE_USD = new Set([
+  "USDT",
+  "USDC",
+  "USD1",
+  "USDS",
+  "USDE",
+  "FDUSD",
+  "TUSD",
+  "USDD",
+  "GUSD",
+  "USDP",
+  "PYUSD",
+  "DAI",
+  "FRAX",
+  "LUSD",
+  "GHO",
+  "EURC",
+  "USDG",
+  "USDY",
+  "OUSD",
+  "USD0",
+  "USDAI",
+  "USDGO",
+]);
 const HTML_HEADERS = {
   Accept: "text/html,application/xhtml+xml",
   "User-Agent": HEADERS["User-Agent"],
@@ -208,6 +237,168 @@ export function shortnamesFromMarketPairs(data, limit = MARKET_LIMIT) {
     if (out.length >= limit) break;
   }
   return out;
+}
+
+function parseChartSeries(points) {
+  return Object.entries(points || {})
+    .map(([t, row]) => {
+      const ts = Number(t);
+      const price = Number(row?.v?.[0] ?? row?.c?.[0]);
+      return { ts, price };
+    })
+    .filter((p) => Number.isFinite(p.ts) && Number.isFinite(p.price) && p.price > 0)
+    .sort((a, b) => a.ts - b.ts);
+}
+
+function dayBoundsSec(date = PRICE_BASELINE_DATE) {
+  const dayStart = Math.floor(Date.parse(`${date}T00:00:00.000Z`) / 1000);
+  return { dayStart, dayEnd: dayStart + 86400 };
+}
+
+/** True when the chart window includes the UTC calendar day. */
+function seriesCoversDate(series, date = PRICE_BASELINE_DATE) {
+  if (!series.length) return false;
+  const { dayStart, dayEnd } = dayBoundsSec(date);
+  return series[0].ts < dayEnd && series.at(-1).ts >= dayStart;
+}
+
+/**
+ * Linear interpolate price at `targetTs` (unix seconds) from chart points.
+ * Exact match wins; otherwise lerp between neighboring samples.
+ */
+function interpolateAt(series, targetTs) {
+  if (!series.length) return null;
+  let lo = null;
+  let hi = null;
+  for (const p of series) {
+    if (p.ts === targetTs) return p.price;
+    if (p.ts < targetTs) lo = p;
+    if (p.ts > targetTs && !hi) hi = p;
+  }
+  if (lo && hi && lo.ts !== hi.ts) {
+    const w = (targetTs - lo.ts) / (hi.ts - lo.ts);
+    return lo.price + (hi.price - lo.price) * w;
+  }
+  // Target lands on/after last sample of the day window — use nearest edge.
+  if (lo && !hi) return lo.price;
+  if (!lo && hi) return hi.price;
+  return null;
+}
+
+/** Day price: interpolate at 00:00 UTC on the baseline date. */
+function dayPriceFromSeries(series, date = PRICE_BASELINE_DATE) {
+  if (!seriesCoversDate(series, date)) return null;
+  const { dayStart } = dayBoundsSec(date);
+  return interpolateAt(series, dayStart);
+}
+
+async function fetchChartPoints(cmcId, range) {
+  const url = new URL(`${CMC_DATA}/cryptocurrency/detail/chart`);
+  url.searchParams.set("id", String(cmcId));
+  url.searchParams.set("range", range);
+  url.searchParams.set("convertId", USD_CONVERT_ID);
+  const body = await fetchJsonWithRetry(url, { headers: HEADERS }, 2);
+  const code = body?.status?.error_code;
+  if (!(code === "0" || code === 0)) {
+    throw new Error(body?.status?.error_message || `chart ${range} failed`);
+  }
+  return parseChartSeries(body?.data?.points);
+}
+
+/**
+ * Fill priceBaselineUsd from CMC charts.
+ * Pick the smallest range among 7d (≈1w) → 1m → 1y → all that covers
+ * the baseline date, then interpolate at 00:00 UTC on that series.
+ */
+export async function fillBaselinePricesFromCmcChart(
+  coins,
+  { date = PRICE_BASELINE_DATE, force = false, gapMs = 120 } = {}
+) {
+  let filled = 0;
+  let skipped = 0;
+  let failed = 0;
+
+  for (const coin of coins) {
+    const sym = String(coin.symbol || "").toUpperCase();
+    if (STABLE_USD.has(sym)) {
+      if (force || !(Number(coin.priceBaselineUsd) > 0)) {
+        coin.priceBaselineUsd = 1;
+        coin.priceBaselineDate = date;
+        filled += 1;
+      }
+    }
+  }
+
+  const todo = coins.filter((c) => {
+    if (!force && Number(c.priceBaselineUsd) > 0) return false;
+    if (STABLE_USD.has(String(c.symbol || "").toUpperCase())) return false;
+    return true;
+  });
+
+  console.log(
+    `[cmc-chart] baseline ${date}: ${todo.length} coins; smallest of ${CHART_RANGES.join("|")} that covers day, then interpolate (force=${force})`
+  );
+
+  for (let i = 0; i < todo.length; i += 1) {
+    const coin = todo[i];
+    const sym = String(coin.symbol || "").toUpperCase();
+    try {
+      if (i > 0) await sleep(gapMs);
+      let cmcId = coin.cmcId ?? (typeof coin.id === "number" ? coin.id : null);
+      if (cmcId == null) {
+        cmcId = await resolveCmcId(coin);
+        await sleep(80);
+      }
+      if (cmcId == null) {
+        skipped += 1;
+        continue;
+      }
+      coin.cmcId = cmcId;
+
+      let price = null;
+      let usedRange = null;
+      for (let r = 0; r < CHART_RANGES.length; r += 1) {
+        const range = CHART_RANGES[r];
+        try {
+          if (r > 0) await sleep(60);
+          const series = await fetchChartPoints(cmcId, range);
+          if (!seriesCoversDate(series, date)) continue;
+          const mid = dayPriceFromSeries(series, date);
+          if (mid == null || !(mid > 0)) continue;
+          // Smallest covering range wins.
+          price = mid;
+          usedRange = range;
+          break;
+        } catch (err) {
+          if (/429|rate/i.test(err.message)) await sleep(4000);
+        }
+      }
+
+      if (price == null || !(price > 0)) {
+        skipped += 1;
+        continue;
+      }
+      coin.priceBaselineUsd = price;
+      coin.priceBaselineDate = date;
+      filled += 1;
+      if (filled <= 5 || filled % 40 === 0) {
+        console.log(
+          `[cmc-chart] baseline ${filled}/${todo.length} ${sym}=${price} (${usedRange})`
+        );
+      }
+    } catch (err) {
+      failed += 1;
+      if (failed <= 8) {
+        console.warn(`[cmc-chart] baseline ${sym} failed: ${err.message}`);
+      }
+      if (/429|rate/i.test(err.message)) await sleep(4000);
+    }
+  }
+
+  console.log(
+    `[cmc-chart] baseline ${date}: filled=${filled} skipped=${skipped} failed=${failed}`
+  );
+  return filled;
 }
 
 /**

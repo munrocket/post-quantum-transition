@@ -5,6 +5,7 @@ const CG_BASE = "https://api.coingecko.com/api/v3";
 const HEADERS = { Accept: "application/json" };
 // Keyless ~5–10/min; be conservative after CMC already covered most coins.
 const DETAIL_GAP_MS = 20000;
+const MARKETS_GAP_MS = 15000;
 
 async function fetchCoingeckoCoinList() {
   console.log("[coingecko] fetching coins/list to resolve ids");

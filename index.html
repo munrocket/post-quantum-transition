@@ -22,7 +22,7 @@
         <div>
           <h1>Post-Quantum Transition Tracker</h1>
           <p class="subtitle">
-            Top 300 coins + claimed PQ candidates.<span class="subtitle-extra"> Updated weekly.</span>
+            Top 300 coins + claimed PQ candidates.<span class="subtitle-extra"> Market data daily.</span>
           </p>
         </div>
       </div>
@@ -38,17 +38,20 @@
     </header>
 
     <main id="main">
-      <section class="controls" aria-label="Filter coins">
-        <label class="sr-only" for="searchInput">Search coin</label>
-        <input id="searchInput" type="search" placeholder="Search coin" autocomplete="off" />
-        <label class="sr-only" for="statusFilter">Filter by status</label>
-        <select id="statusFilter">
-          <option value="all">All statuses</option>
-          <option value="post-quantum">Only post-quantum</option>
-          <option value="planned">Planned / partial post-quantum</option>
-          <option value="vulnerable">Only vulnerable</option>
-        </select>
-      </section>
+      <div class="toolbar">
+        <section class="controls" aria-label="Filter coins">
+          <label class="sr-only" for="searchInput">Search coin</label>
+          <input id="searchInput" type="search" placeholder="Search coin" autocomplete="off" />
+          <label class="sr-only" for="statusFilter">Filter by status</label>
+          <select id="statusFilter">
+            <option value="all">All statuses</option>
+            <option value="post-quantum">Only post-quantum</option>
+            <option value="planned">Planned / partial post-quantum</option>
+            <option value="vulnerable">Only vulnerable</option>
+          </select>
+        </section>
+        <nav id="pagerTop" class="pager" aria-label="Coin list pages (top)"></nav>
+      </div>
 
       <section class="table-wrap" tabindex="0" aria-label="Scrollable coin readiness table">
         <table id="coinsTable">
@@ -63,6 +66,7 @@
               <th scope="col" class="sortable" data-sort="signatures" aria-sort="none"><span class="th-full">Signatures</span><span class="th-short">Sign</span></th>
               <th scope="col" class="sortable" data-sort="addresses" aria-sort="none"><span class="th-full">Addresses</span><span class="th-short">Addr</span></th>
               <th scope="col" class="sortable" data-sort="transactions" aria-sort="none"><span class="th-full">Transactions</span><span class="th-short">Tx</span></th>
+              <th scope="col" class="sortable" data-sort="priceTrend" aria-sort="none"><span class="th-full">Price</span><span class="th-short">$</span></th>
               <th scope="col" class="sortable" data-sort="github" aria-sort="none"><span class="th-full">GitHub</span><span class="th-short">GH</span></th>
               <th scope="col" class="sortable" data-sort="lastChecked" aria-sort="none"><span class="th-full">Updated</span><span class="th-short">Upd</span></th>
             </tr>
@@ -70,11 +74,40 @@
           <tbody id="coinsBody"></tbody>
         </table>
       </section>
-      <nav id="pager" class="pager" aria-label="Coin list pages"></nav>
+      <nav id="pagerBottom" class="pager" aria-label="Coin list pages (bottom)"></nav>
     </main>
 
     <footer class="footer">
-      <p>Sources: CoinMarketCap, xAI.</p>
+      <div class="footer-row">
+        <section class="methodology" aria-labelledby="methodology-title">
+          <h2 id="methodology-title" class="methodology-title">Methodology</h2>
+          <p>
+            This tracker follows how blockchains prepare for quantum computers:
+            whether <strong>signatures</strong>, <strong>addresses</strong>, and <strong>transactions</strong>
+            already use post-quantum schemes, or only plan to.
+          </p>
+          <p>
+            The list covers CoinMarketCap’s top 300 plus a curated set of projects that claim
+            quantum resistance. Market caps, prices since NSA anounce, and updated
+            <strong>once per day</strong>. AI readiness analysis runs
+            <strong>once per week</strong> for the top&nbsp;100 and curated PQ coins
+            (less often for ranks 101–300). Hover or tap a cell for sources and detail.
+            Press star on GitHub and invest safely.
+          </p>
+        </section>
+        <aside class="status-legend" aria-label="Status and price legend">
+          <p class="status-legend-title">Legend</p>
+          <ul class="legend">
+            <li><span class="legend-swatch status-green" aria-hidden="true"></span> Post-quantum</li>
+            <li><span class="legend-swatch status-yellow" aria-hidden="true"></span> Planned date</li>
+            <li><span class="legend-swatch status-red" aria-hidden="true"></span> Vulnerable</li>
+            <li><span class="legend-arrow trend-up" aria-hidden="true">↗</span> Up since Dec&nbsp;3</li>
+            <li><span class="legend-arrow trend-flat" aria-hidden="true">→</span> Flat (±3%) since Dec 3</li>
+            <li><span class="legend-arrow trend-down" aria-hidden="true">↘</span> Down since Dec&nbsp;3</li>
+            <li><span class="legend-arrow trend-na" aria-hidden="true">—</span> No data</li>
+          </ul>
+        </aside>
+      </div>
     </footer>
 
     <div id="tip" class="tip" role="tooltip" hidden></div>

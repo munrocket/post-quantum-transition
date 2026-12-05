@@ -36,8 +36,8 @@ main,
 .header {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1.2rem 0 0.8rem;
+  gap: 1.25rem;
+  padding: 1.2rem 0 1rem;
   align-items: center;
   border-bottom: 1px solid var(--line);
 }
@@ -46,6 +46,7 @@ main,
   display: flex;
   gap: 0.8rem;
   align-items: center;
+  min-width: 0;
 }
 
 .brand-logo {
@@ -72,20 +73,151 @@ h1 {
   padding: 0.5rem 0.8rem;
   border-radius: 8px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
+
+.footer-row {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.status-legend {
+  margin: 0;
+  flex: 0 1 18rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.status-legend-title {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.legend-swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.legend-swatch.status-green {
+  background: #22c55e;
+}
+
+.legend-swatch.status-yellow {
+  background: #eab308;
+}
+
+.legend-swatch.status-red {
+  background: #ef4444;
+}
+
+.legend-swatch.status-gray {
+  background: #94a3b8;
+}
+
+.legend-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  flex-shrink: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.methodology {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.methodology-title {
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.methodology p {
+  margin: 0 0 0.65rem;
+}
+
+.methodology p:last-child {
+  margin-bottom: 0;
+}
+
+.methodology strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
 
 .github-link:hover {
   border-color: #444;
   background: #181818;
 }
 
-.controls {
+.toolbar {
   margin: 1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.controls {
+  margin: 0;
   display: flex;
   gap: 0.8rem;
   align-items: stretch;
   justify-content: flex-start;
   flex-wrap: nowrap;
+  min-width: 0;
 }
 
 input,
@@ -98,7 +230,7 @@ select {
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 0.5rem 0.65rem;
+  padding: 0.5rem 0.75rem;
   font: inherit;
   font-size: 1rem;
   text-align: left;
@@ -107,6 +239,12 @@ select {
 select {
   text-align-last: left;
   direction: ltr;
+  padding-right: 2.1rem;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath stroke='%239a9a9a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M1.5 1.5L6 6l4.5-4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 0.75rem 0.5rem;
 }
 
 #searchInput {
@@ -115,6 +253,10 @@ select {
 
 #statusFilter {
   width: 14rem;
+}
+
+.desktop-only {
+  display: block;
 }
 
 .meta {
@@ -193,7 +335,12 @@ tr.fully-pq {
   gap: 0.8rem;
   align-items: center;
   justify-content: flex-end;
-  margin: 0.85rem 0 0;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+#pagerBottom {
+  margin-top: 0.85rem;
 }
 
 .pager button {
@@ -393,8 +540,43 @@ tr.fully-pq {
   color: #94a3b8;
 }
 
-.github-cell {
+.github-cell,
+.trend-cell {
   text-align: center;
+}
+
+.price-trend {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  margin: 0;
+  padding: 0.15rem 0.2rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: help;
+}
+
+.trend-up {
+  color: #86efac;
+}
+
+.trend-down {
+  color: #fca5a5;
+}
+
+.trend-flat {
+  color: #fde68a;
+}
+
+.trend-na {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .market-buy {
@@ -484,14 +666,39 @@ tr.fully-pq {
     flex: 1 1 12rem;
   }
 
+  .desktop-only {
+    display: none !important;
+  }
+
+  .footer-row {
+    flex-direction: column;
+  }
+
+  .status-legend,
+  .methodology {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
   h1 {
     font-size: clamp(1rem, 4.5vw, 1.15rem);
     line-height: 1.25;
   }
 
+  .toolbar {
+    margin: 0.85rem 0;
+    gap: 0.55rem;
+  }
+
   .controls {
     gap: 0.5rem;
     width: 100%;
+    flex: 1 1 100%;
+  }
+
+  #pagerTop {
+    width: 100%;
+    justify-content: space-between;
   }
 
   input,
@@ -501,6 +708,11 @@ tr.fully-pq {
     min-width: 0;
     min-height: 2.6rem;
     font-size: 1rem;
+  }
+
+  select {
+    padding-right: 2rem;
+    background-position: right 0.75rem center;
   }
 
   #searchInput,

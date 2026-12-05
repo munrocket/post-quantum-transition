@@ -36,6 +36,9 @@ TTL rules:
 - top 1-100 + forced list: 7 days
 - top 101-300: 30 days
 
+AI runner is token hungry and script time consuming:
+- check script on one coin befor full update
+
 ## Repository layout
 
 - `index.html` + `assets/` - static UI

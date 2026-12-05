@@ -6,9 +6,11 @@ const SORT_KEYS = new Set([
   "signatures",
   "addresses",
   "transactions",
+  "priceTrend",
   "github",
   "lastChecked",
 ]);
+const PRICE_FLAT_PCT = 3;
 
 const state = {
   coins: [],
@@ -42,8 +44,81 @@ function defaultSortDir(key) {
   if (key === "signatures" || key === "addresses" || key === "transactions") {
     return "asc";
   }
-  if (key === "github") return "desc";
+  if (key === "github" || key === "priceTrend") return "desc";
   return "desc";
+}
+
+function priceChangePct(coin) {
+  const cur = Number(coin?.priceUsd);
+  const base = Number(coin?.priceBaselineUsd);
+  if (!Number.isFinite(cur) || !Number.isFinite(base) || base <= 0) return null;
+  return ((cur - base) / base) * 100;
+}
+
+function formatUsdPrice(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return "n/a";
+  const abs = Math.abs(n);
+  const digits = abs >= 1000 ? 2 : abs >= 1 ? 4 : abs >= 0.01 ? 6 : 8;
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: digits,
+  }).format(n);
+}
+
+function priceTrend(coin) {
+  const pct = priceChangePct(coin);
+  if (pct == null) {
+    return { kind: "na", arrow: "—", cls: "trend-na", pct: null, label: "No Dec 3 price" };
+  }
+  if (Math.abs(pct) <= PRICE_FLAT_PCT) {
+    return {
+      kind: "flat",
+      arrow: "→",
+      cls: "trend-flat",
+      pct,
+      label: `About unchanged since Dec 3 (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)`,
+    };
+  }
+  if (pct > 0) {
+    return {
+      kind: "up",
+      arrow: "↗",
+      cls: "trend-up",
+      pct,
+      label: `Up since Dec 3 (+${pct.toFixed(1)}%)`,
+    };
+  }
+  return {
+    kind: "down",
+    arrow: "↘",
+    cls: "trend-down",
+    pct,
+    label: `Down since Dec 3 (${pct.toFixed(1)}%)`,
+  };
+}
+
+function priceTrendDetail(coin) {
+  const t = priceTrend(coin);
+  const baseDate = coin?.priceBaselineDate || "2026-12-03";
+  if (t.pct == null) {
+    return {
+      title: "Price Δ",
+      result: "No Dec 3 baseline",
+      why: "Missing a 00:00 UTC Dec 3 price for this coin.",
+      sources: [],
+      checked: "",
+    };
+  }
+  const sign = t.pct >= 0 ? "+" : "";
+  return {
+    title: "Price Δ",
+    result: t.label,
+    why: `${formatUsdPrice(coin.priceUsd)} now vs ${formatUsdPrice(coin.priceBaselineUsd)} at 00:00 UTC ${baseDate} (${sign}${t.pct.toFixed(2)}%).`,
+    sources: [],
+    checked: "",
+  };
 }
 
 function readUrlState() {
@@ -73,7 +148,7 @@ function writeUrlState() {
 }
 
 function formatCap(value) {
-  if (value == null) return "n/a";
+  if (value == null || !Number.isFinite(Number(value))) return "—";
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
@@ -94,25 +169,53 @@ function exchangeUrl(shortname) {
   return state.exchanges[shortname]?.url || null;
 }
 
+function coinSlug(coin) {
+  return String(coin?.name || coin?.symbol || "")
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** CoinMarketCap + CoinGecko profile URLs for tip sources. */
+function coinProfileUrls(coin) {
+  const slug = coinSlug(coin);
+  if (!slug) return [];
+  return [
+    `https://coinmarketcap.com/currencies/${slug}/`,
+    `https://www.coingecko.com/en/coins/${slug}`,
+  ];
+}
+
+function coinNameDetail(coin) {
+  const sym = String(coin?.symbol || "").toUpperCase();
+  return {
+    title: coin?.name || sym || "Coin",
+    result: sym ? `${coin.name} (${sym})` : String(coin?.name || "Coin"),
+    why: "Profiles on CoinMarketCap and CoinGecko.",
+    sources: coinProfileUrls(coin),
+    checked: "",
+  };
+}
+
 function marketsDetail(coin) {
   const list = marketsFor(coin);
   if (!list.length) {
     return {
-      title: "Buy markets",
-      result: "No buy markets listed yet.",
+      title: "Markets",
+      result: "No exchanges listed yet.",
       why: "",
       sources: [],
       checked: "",
     };
   }
+  const labels = list.map((slug) => exchangeLabel(slug));
   return {
-    title: "Buy markets",
-    result: `Open ${exchangeLabel(list[0])}`,
-    why: list.map((slug) => exchangeLabel(slug)).slice(0, 5).join(", "),
-    sources: list
-      .map((slug) => exchangeUrl(slug))
-      .filter(Boolean)
-      .slice(0, 3),
+    title: "Markets",
+    result: labels.join(", "),
+    why: "",
+    sources: list.map((slug) => exchangeUrl(slug)).filter(Boolean),
     checked: "",
   };
 }
@@ -359,6 +462,13 @@ function compareCoins(a, b, sortKey, sortDir) {
       }) * dir;
   } else if (sortKey === "marketCap") {
     cmp = marketCapCmp(a, b) * (sortDir === "asc" ? -1 : 1);
+  } else if (sortKey === "priceTrend") {
+    const ap = priceChangePct(a);
+    const bp = priceChangePct(b);
+    if (ap == null && bp == null) cmp = 0;
+    else if (ap == null) cmp = 1;
+    else if (bp == null) cmp = -1;
+    else cmp = (ap - bp) * dir;
   } else if (sortKey === "github") {
     const aFull = isFullyGreen(a) ? 0 : 1;
     const bFull = isFullyGreen(b) ? 0 : 1;
@@ -415,8 +525,7 @@ function updateSortHeaders() {
   }
 }
 
-function renderPager(total, pageCount) {
-  const pager = document.getElementById("pager");
+function fillPager(pager, total, pageCount, idPrefix) {
   if (!pager) return;
   if (pageCount <= 1) {
     pager.innerHTML = total
@@ -426,19 +535,26 @@ function renderPager(total, pageCount) {
   }
   const from = (state.page - 1) * PAGE_SIZE + 1;
   const to = Math.min(state.page * PAGE_SIZE, total);
+  const prevId = `${idPrefix}Prev`;
+  const nextId = `${idPrefix}Next`;
   pager.innerHTML = `
-    <button type="button" id="prevPage" ${state.page <= 1 ? "disabled" : ""}>Prev</button>
+    <button type="button" id="${prevId}" ${state.page <= 1 ? "disabled" : ""}>Prev</button>
     <span class="meta">${from}–${to} of ${total}</span>
-    <button type="button" id="nextPage" ${state.page >= pageCount ? "disabled" : ""}>Next</button>
+    <button type="button" id="${nextId}" ${state.page >= pageCount ? "disabled" : ""}>Next</button>
   `;
-  document.getElementById("prevPage")?.addEventListener("click", () => {
+  document.getElementById(prevId)?.addEventListener("click", () => {
     state.page -= 1;
     render();
   });
-  document.getElementById("nextPage")?.addEventListener("click", () => {
+  document.getElementById(nextId)?.addEventListener("click", () => {
     state.page += 1;
     render();
   });
+}
+
+function renderPager(total, pageCount) {
+  fillPager(document.getElementById("pagerTop"), total, pageCount, "top");
+  fillPager(document.getElementById("pagerBottom"), total, pageCount, "bottom");
 }
 
 function render() {
@@ -471,7 +587,9 @@ function render() {
       : `<span class="meta" aria-label="No GitHub link">—</span>`;
     const buyMarkets = marketsFor(coin);
     const firstBuyUrl = buyMarkets.length ? exchangeUrl(buyMarkets[0]) : null;
+    const nameDetail = coinNameDetail(coin);
     const marketDetail = marketsDetail(coin);
+    const nameAttrs = ` class="coin-name detail-trigger" data-detail='${escapeAttr(JSON.stringify(nameDetail))}' tabindex="0" aria-label="${escapeAttr(`${nameDetail.result}. ${nameDetail.why}`)}"`;
     const buyCls = buyMarkets.length ? "detail-trigger market-buy" : "detail-trigger";
     const buyAttrs = firstBuyUrl
       ? ` data-buy-url="${escapeAttr(firstBuyUrl)}" data-detail='${escapeAttr(JSON.stringify(marketDetail))}' role="link" tabindex="0" aria-label="${escapeAttr(`${coin.name} market cap. ${marketDetail.result}`)}"`
@@ -487,16 +605,18 @@ function render() {
       <td>
         <span class="coin-cell">
           <img class="logo" src="${logo}" alt="" loading="lazy">
-          <span class="coin-name ${buyCls}"${buyAttrs}>${dualText(
-            `${coin.name} <small>(${sym})</small>`,
-            sym
-          )}</span>
+          <span${nameAttrs}>${dualText(coin.name, sym)}</span>
         </span>
       </td>
       <td><span class="market-cap ${buyCls}"${buyAttrs}>${formatCap(coin.marketCapUsd)}</span></td>
       <td><button type="button" class="status detail-trigger ${sig.cls}" data-detail='${escapeAttr(JSON.stringify(sigDetail))}' aria-label="${escapeAttr(statusAriaLabel("Signatures", coin.signatures))}">${dualText(sig.text, sig.short)}</button></td>
       <td><button type="button" class="status detail-trigger ${addr.cls}" data-detail='${escapeAttr(JSON.stringify(addrDetail))}' aria-label="${escapeAttr(statusAriaLabel("Addresses", coin.addresses))}">${dualText(addr.text, addr.short)}</button></td>
       <td><button type="button" class="status detail-trigger ${tx.cls}" data-detail='${escapeAttr(JSON.stringify(txDetail))}' aria-label="${escapeAttr(statusAriaLabel("Transactions", coin.transactions))}">${dualText(tx.text, tx.short)}</button></td>
+      <td class="trend-cell">${(() => {
+        const t = priceTrend(coin);
+        const detail = priceTrendDetail(coin);
+        return `<button type="button" class="price-trend detail-trigger ${t.cls}" data-detail='${escapeAttr(JSON.stringify(detail))}' aria-label="${escapeAttr(detail.result)}. ${escapeAttr(detail.why || "")}">${t.arrow}</button>`;
+      })()}</td>
       <td class="github-cell">${ghCell}</td>
       <td class="updated-cell"><a class="checked-link detail-trigger" href="${escapeAttr(forceIssueUrl(coin))}" target="_blank" rel="noreferrer noopener" data-detail='${escapeAttr(JSON.stringify(force))}' aria-label="${escapeAttr(`Last updated ${checkedFull}. ${force.result}`)}">${dualText(checkedFull, checkedShort)}</a></td>
     `;
@@ -603,25 +723,43 @@ function bindDetails() {
     hideTip();
   });
 
-  document.addEventListener("click", (e) => {
-    const el = e.target.closest?.(".detail-trigger");
-    if (!el) return;
-    const detail = parseDetail(el);
-    if (!detail) return;
-
-    // Mobile / touch: dialog instead of hover tip
-    if (preferDialog()) {
+  // Mobile: open details on press (pointerdown), not on release/click.
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (!preferDialog()) return;
+      if (e.pointerType && e.pointerType !== "touch" && e.pointerType !== "pen") {
+        return;
+      }
+      const el = e.target.closest?.(".detail-trigger");
+      if (!el) return;
       if (el.classList.contains("market-buy") && el.getAttribute("data-buy-url")) {
-        // Keep market open on explicit buy control; still allow status dialogs.
         return;
       }
       if (el.tagName === "A" && el.classList.contains("checked-link")) {
-        // Updated link still opens issue; details available via status buttons.
         return;
       }
+      const detail = parseDetail(el);
+      if (!detail) return;
       e.preventDefault();
       openDetailDialog(detail);
+    },
+    { passive: false }
+  );
+
+  document.addEventListener("click", (e) => {
+    if (!preferDialog()) return;
+    const el = e.target.closest?.(".detail-trigger");
+    if (!el) return;
+    if (el.classList.contains("market-buy") && el.getAttribute("data-buy-url")) {
+      return;
     }
+    if (el.tagName === "A" && el.classList.contains("checked-link")) {
+      return;
+    }
+    // Suppress click after pointerdown already opened the dialog.
+    e.preventDefault();
+    e.stopPropagation();
   });
 
   closeBtn?.addEventListener("click", closeDetailDialog);
@@ -709,7 +847,7 @@ async function main() {
 }
 
 main().catch((err) => {
-  const pager = document.getElementById("pager");
+  const pager = document.getElementById("pagerBottom") || document.getElementById("pagerTop");
   if (pager) pager.textContent = `Failed to load data: ${err.message}`;
   console.error(err);
 });

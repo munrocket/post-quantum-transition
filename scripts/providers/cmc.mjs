@@ -28,8 +28,19 @@ export async function fetchTop300FromCmc(apiKey) {
     rank: coin.cmc_rank,
     cmcLogoUrl: `https://s2.coinmarketcap.com/static/img/coins/64x64/${coin.id}.png`,
     marketCapUsd: marketCapFromCmcAsset(coin),
+    priceUsd: priceFromCmcAsset(coin),
   }));
 }
+
+/** Spot USD price from a CMC asset/quote payload. */
+export function priceFromCmcAsset(asset) {
+  const p = asset?.quote?.USD?.price;
+  if (p == null) return null;
+  const n = Number(p);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+export const PRICE_BASELINE_DATE = "2026-12-03";
 
 function pickQuoteForCoin(coin, dataBySymbol, dataById) {
   if (coin.cmcId != null && dataById[String(coin.cmcId)]) {
@@ -112,6 +123,8 @@ export async function fillMissingMarketCapsFromCmc(apiKey, coins) {
   for (const coin of missing) {
     const quote = pickQuoteForCoin(coin, dataBySymbol, dataById);
     const value = marketCapFromCmcAsset(quote);
+    const price = priceFromCmcAsset(quote);
+    if (price != null) coin.priceUsd = price;
     if (isMissingMarketCap(value)) continue;
     coin.marketCapUsd = value;
     if (coin.cmcId == null && quote.id != null) coin.cmcId = quote.id;

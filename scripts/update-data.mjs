@@ -7,12 +7,14 @@ import {
   fetchTop300FromCmc,
   fillMissingMarketCapsFromCmc,
   fillMissingGithubFromCmc,
+  PRICE_BASELINE_DATE,
   isMissingMarketCap,
 } from "./providers/cmc.mjs";
 import { fillMissingGithubFromCoingecko } from "./providers/coingecko.mjs";
 import {
   appendMissingExchanges,
   fillMissingCoinMarkets,
+  fillBaselinePricesFromCmcChart,
 } from "./providers/cmc-web.mjs";
 import { analyzeCoinWithXai } from "./providers/xai.mjs";
 
@@ -331,6 +333,9 @@ function orderCoinRow(row) {
   if (row.githubUrl) out.githubUrl = row.githubUrl;
   out.marketCapUsd = row.marketCapUsd ?? null;
   if (row.marketCapUpdatedAt != null) out.marketCapUpdatedAt = row.marketCapUpdatedAt;
+  if (row.priceUsd != null) out.priceUsd = row.priceUsd;
+  if (row.priceBaselineUsd != null) out.priceBaselineUsd = row.priceBaselineUsd;
+  if (row.priceBaselineDate) out.priceBaselineDate = row.priceBaselineDate;
   out.signatures = row.signatures;
   out.addresses = row.addresses;
   out.transactions = row.transactions;
@@ -375,11 +380,13 @@ async function refreshRowMarketCaps(apiKey, rows) {
   for (let i = 0; i < rows.length; i += 1) {
     const s = stubs[i];
     const mc = isMissingMarketCap(s.marketCapUsd) ? null : s.marketCapUsd;
+    const price = Number(s.priceUsd);
     if (mc != null) filled += 1;
     rows[i] = {
       ...rows[i],
       marketCapUsd: mc,
       marketCapUpdatedAt: updatedAt,
+      priceUsd: Number.isFinite(price) && price > 0 ? price : rows[i].priceUsd ?? null,
       id: s.cmcId ?? rows[i].id,
     };
     delete rows[i].rank;
@@ -387,6 +394,35 @@ async function refreshRowMarketCaps(apiKey, rows) {
     delete rows[i].marketCapUnverified;
     delete rows[i].coingeckoId;
   }
+
+  // Baseline day price (00:00 UTC): smallest CMC chart of 7d→1m→1y→all, then lerp.
+  const baselineStubs = rows.map((r) => ({
+    symbol: r.symbol,
+    name: r.name,
+    cmcId: typeof r.id === "number" ? r.id : null,
+    id: r.id,
+    priceBaselineUsd: null,
+    priceBaselineDate: null,
+  }));
+  await fillBaselinePricesFromCmcChart(baselineStubs, {
+    date: PRICE_BASELINE_DATE,
+    force: true,
+  });
+  let baselineFilled = 0;
+  for (let i = 0; i < rows.length; i += 1) {
+    const b = baselineStubs[i];
+    if (b.priceBaselineUsd != null) {
+      rows[i].priceBaselineUsd = b.priceBaselineUsd;
+      rows[i].priceBaselineDate = b.priceBaselineDate || PRICE_BASELINE_DATE;
+      baselineFilled += 1;
+    } else {
+      delete rows[i].priceBaselineUsd;
+      delete rows[i].priceBaselineDate;
+    }
+  }
+  console.log(
+    `[market] baselines ${PRICE_BASELINE_DATE}: ${baselineFilled}/${rows.length}`
+  );
 
   console.log(
     `[market] CMC caps written=${filled} missing=${stubs.length - filled}`
