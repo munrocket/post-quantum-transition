@@ -54,14 +54,14 @@ Return JSON only. No markdown.
 
 Schema:
 {
-  "signatures": { "status": "yes" | "no", "plannedDate": "YYYY-MM-DD or null", "nore": "short reason", "sources": ["url1", "url2"] },
-  "addresses": { "status": "yes" | "no", "plannedDate": "YYYY-MM-DD or null", "nore": "short reason", "sources": ["url1", "url2"] },
-  "transactions": { "status": "yes" | "no", "plannedDate": "YYYY-MM-DD or null", "nore": "short reason", "sources": ["url1", "url2"] }
+  "signatures": { "status": "yes-from-genesis" | "yes" | "no", "plannedDate": "YYYY-MM-DD or null", "nore": "short reason", "sources": ["url1", "url2"] },
+  "addresses": { "status": "yes-from-genesis" | "yes" | "no", "plannedDate": "YYYY-MM-DD or null", "nore": "short reason", "sources": ["url1", "url2"] },
+  "transactions": { "status": "yes-from-genesis" | "yes" | "no", "plannedDate": "YYYY-MM-DD or null", "nore": "short reason", "sources": ["url1", "url2"] }
 }
 
 Rules:
-- Consider post-quantum ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS etc.
-- Consider not post-quantum SHA, RSA, ECDSA, Ed25519, X25519, AES, ChaCha20 etc.
+- Consider post-quantum ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS etc. Smart-contract/PQ-L2 on PQ blockchain. 
+- Consider not post-quantum SHA, RSA, ECDSA, Ed25519, X25519, AES, ChaCha20 etc. Smart-contract/L2 on vulnerable blockchain.
 - Use recent public information and include source URLs for each field.
 - If you find an announced migration date, set plannedDate.
 - status yes means already post-quantum in production for this field.

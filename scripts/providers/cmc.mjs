@@ -5,13 +5,15 @@ const CMC_LISTINGS = "https://pro-api.coinmarketcap.com/v1/cryptocurrency/listin
 const CMC_QUOTES = "https://pro-api.coinmarketcap.com/v1/cryptocurrency/quotes/latest";
 const CMC_INFO = "https://pro-api.coinmarketcap.com/v2/cryptocurrency/info";
 
-export async function fetchTop300FromCmc(apiKey) {
+/** Fetch CMC listings. `limit` defaults to 800 (caller usually passes 800 − nForced + 1). */
+export async function fetchTop300FromCmc(apiKey, { limit = 800 } = {}) {
   if (!apiKey) {
     throw new Error("CMC_API_KEY is required");
   }
+  const n = Math.min(5000, Math.max(1, Math.floor(Number(limit) || 800)));
   const url = new URL(CMC_LISTINGS);
   url.searchParams.set("start", "1");
-  url.searchParams.set("limit", "300");
+  url.searchParams.set("limit", String(n));
   url.searchParams.set("convert", "USD");
   const body = await fetchJsonWithRetry(url, {
     headers: {

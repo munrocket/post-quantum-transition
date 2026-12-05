@@ -63,11 +63,20 @@ const paths = {
   stats: path.join(DATA_DIR, "stats.json"),
 };
 
+/**
+ * AI refresh TTL by CMC rank:
+ *   forced (nForced) → Infinity (never age-stale)
+ *   rank ≤ 50        → 7 days
+ *   rank ≤ 200       → 30 days
+ *   else             → Infinity
+ */
 function ttlDays(coin) {
-  if (coin.source === "forced") return 7;
-  const rank = coin.rank ?? 9999;
-  if (rank <= 100) return 7;
-  return 30;
+  if (coin.source === "forced") return Infinity;
+  const rank = Number(coin.rank);
+  if (!Number.isFinite(rank) || rank <= 0) return Infinity;
+  if (rank <= 50) return 7;
+  if (rank <= 200) return 30;
+  return Infinity;
 }
 
 function normalizeDate(value) {
@@ -91,6 +100,7 @@ function nearPlannedDate(coinStatuses) {
 
 function isStale(lastCheckedAt, days) {
   if (!lastCheckedAt) return true;
+  if (!Number.isFinite(days) || days === Infinity) return false;
   const checked = new Date(lastCheckedAt);
   if (Number.isNaN(checked.getTime())) return true;
   const diffMs = Date.now() - checked.getTime();
@@ -154,13 +164,11 @@ function coinColorBucket(coin) {
     fieldKind(coin.addresses),
     fieldKind(coin.transactions),
   ];
-  if (kinds.every((k) => k === "post-quantum")) return "green";
-  if (
-    kinds.includes("planned") ||
-    kinds.some((k) => k === "post-quantum")
-  ) {
-    return "yellow";
-  }
+  const pqCount = kinds.filter((k) => k === "post-quantum").length;
+  // green = fully PQ; blue = partial PQ; yellow = planned; red = vulnerable
+  if (pqCount === 3) return "green";
+  if (pqCount > 0) return "blue";
+  if (kinds.includes("planned")) return "yellow";
   if (kinds.some((k) => k === "vulnerable")) return "red";
   return "other";
 }
@@ -171,6 +179,7 @@ function coinColorBucket(coin) {
 async function writeCapitalizationDistribution(rows) {
   let total = 0;
   let green = 0;
+  let blue = 0;
   let yellow = 0;
   let red = 0;
   let other = 0;
@@ -183,6 +192,7 @@ async function writeCapitalizationDistribution(rows) {
     total += mcap;
     const bucket = coinColorBucket(coin);
     if (bucket === "green") green += mcap;
+    else if (bucket === "blue") blue += mcap;
     else if (bucket === "yellow") yellow += mcap;
     else if (bucket === "red") red += mcap;
     else other += mcap;
@@ -195,10 +205,12 @@ async function writeCapitalizationDistribution(rows) {
     totalMarketCapUsd: total,
     coinsWithMarketCap: counted,
     greenUsd: green,
+    blueUsd: blue,
     yellowUsd: yellow,
     redUsd: red,
     otherUsd: other,
     greenPct: pct(green),
+    bluePct: pct(blue),
     yellowPct: pct(yellow),
     redPct: pct(red),
     otherPct: pct(other),
@@ -209,6 +221,7 @@ async function writeCapitalizationDistribution(rows) {
     `[stats] capitalization distribution: ` +
       `total=$${Math.round(total).toLocaleString("en-US")} ` +
       `green=${stats.greenPct.toFixed(2)}% ` +
+      `blue=${stats.bluePct.toFixed(2)}% ` +
       `yellow=${stats.yellowPct.toFixed(2)}% ` +
       `red=${stats.redPct.toFixed(2)}% ` +
       `other=${stats.otherPct.toFixed(2)}%`
@@ -262,9 +275,14 @@ function parseCliArgs(argv) {
   let skipMarkets = false;
   let forceTicker = null;
   let noAi = false;
+  let onlyCoingecko = false;
   let concurrency = DEFAULT_CONCURRENCY;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
+    if (arg === "--only-coingecko") {
+      onlyCoingecko = true;
+      continue;
+    }
     if (arg === "--no-ai") {
       noAi = true;
       continue;
@@ -324,9 +342,10 @@ function parseCliArgs(argv) {
         throw new Error(`Invalid ${arg}`);
       }
       concurrency = n;
+      continue;
     }
   }
-  return { skip, skipMarkets, forceTicker, noAi, concurrency };
+  return { skip, skipMarkets, forceTicker, noAi, onlyCoingecko, concurrency };
 }
 
 function rowToAiCoin(row, forcedBySymbol) {
@@ -357,7 +376,6 @@ function statusesOrDefault(statuses) {
       addresses: statuses.addresses,
       transactions: statuses.transactions,
       lastCheckedAt: statuses.lastCheckedAt ?? null,
-      lastForcedAt: statuses.lastForcedAt,
     };
   }
   return {
@@ -439,8 +457,11 @@ async function persistCoins(rows, note) {
   console.log(`[coins] wrote ${sorted.length} (${note})`);
 }
 
-/** Refresh all market caps from CMC quotes → coins.json (independent of --skip). */
-async function refreshRowMarketCaps(apiKey, rows) {
+/**
+ * Refresh all market caps from CMC quotes → coins.json (independent of --skip).
+ * CMC chart baselines are skipped when skipBaseline is true (--skip / --force).
+ */
+async function refreshRowMarketCaps(apiKey, rows, { skipBaseline = false } = {}) {
   const stubs = rows.map((r) => ({
     symbol: r.symbol,
     name: r.name,
@@ -472,34 +493,38 @@ async function refreshRowMarketCaps(apiKey, rows) {
     delete rows[i].coingeckoId;
   }
 
-  // Baseline day price (00:00 UTC): smallest CMC chart of 7d→1m→1y→all, then lerp.
-  const baselineStubs = rows.map((r) => ({
-    symbol: r.symbol,
-    name: r.name,
-    cmcId: typeof r.id === "number" ? r.id : null,
-    id: r.id,
-    priceBaselineUsd: null,
-    priceBaselineDate: null,
-  }));
-  await fillBaselinePricesFromCmcChart(baselineStubs, {
-    date: PRICE_BASELINE_DATE,
-    force: true,
-  });
-  let baselineFilled = 0;
-  for (let i = 0; i < rows.length; i += 1) {
-    const b = baselineStubs[i];
-    if (b.priceBaselineUsd != null) {
-      rows[i].priceBaselineUsd = b.priceBaselineUsd;
-      rows[i].priceBaselineDate = b.priceBaselineDate || PRICE_BASELINE_DATE;
-      baselineFilled += 1;
-    } else {
-      delete rows[i].priceBaselineUsd;
-      delete rows[i].priceBaselineDate;
+  if (skipBaseline) {
+    console.log(`[market] skipping cmc-chart baselines (--skip/--force)`);
+  } else {
+    // Baseline day price (00:00 UTC): smallest CMC chart of 7d→1m→1y→all, then lerp.
+    const baselineStubs = rows.map((r) => ({
+      symbol: r.symbol,
+      name: r.name,
+      cmcId: typeof r.id === "number" ? r.id : null,
+      id: r.id,
+      priceBaselineUsd: null,
+      priceBaselineDate: null,
+    }));
+    await fillBaselinePricesFromCmcChart(baselineStubs, {
+      date: PRICE_BASELINE_DATE,
+      force: true,
+    });
+    let baselineFilled = 0;
+    for (let i = 0; i < rows.length; i += 1) {
+      const b = baselineStubs[i];
+      if (b.priceBaselineUsd != null) {
+        rows[i].priceBaselineUsd = b.priceBaselineUsd;
+        rows[i].priceBaselineDate = b.priceBaselineDate || PRICE_BASELINE_DATE;
+        baselineFilled += 1;
+      } else {
+        delete rows[i].priceBaselineUsd;
+        delete rows[i].priceBaselineDate;
+      }
     }
+    console.log(
+      `[market] baselines ${PRICE_BASELINE_DATE}: ${baselineFilled}/${rows.length}`
+    );
   }
-  console.log(
-    `[market] baselines ${PRICE_BASELINE_DATE}: ${baselineFilled}/${rows.length}`
-  );
 
   console.log(
     `[market] CMC caps written=${filled} missing=${stubs.length - filled}`
@@ -596,12 +621,35 @@ async function backfillGithubFromCoingecko(rows, forcedBySymbol) {
 
 async function main() {
   await loadDotEnv();
-  const { skip, skipMarkets, forceTicker, noAi, concurrency } = parseCliArgs(
-    process.argv.slice(2)
-  );
+  const { skip, skipMarkets, forceTicker, noAi, onlyCoingecko, concurrency } =
+    parseCliArgs(process.argv.slice(2));
+  if (onlyCoingecko && (forceTicker || skipMarkets || noAi)) {
+    throw new Error("Cannot combine --only-coingecko with --force / --skip / --no-ai");
+  }
   if (noAi && forceTicker) {
     throw new Error("Cannot combine --no-ai with --force");
   }
+
+  const forcedList = await readJson(paths.forced, { coins: [] });
+  const forcedBySymbol = new Map(
+    (forcedList.coins || [])
+      .filter((c) => c?.symbol)
+      .map((c) => [String(c.symbol).toLowerCase(), c])
+  );
+
+  if (onlyCoingecko) {
+    const rows = await readJson(paths.coins, []);
+    if (!Array.isArray(rows) || rows.length === 0) {
+      throw new Error("--only-coingecko requires a non-empty data/coins.json");
+    }
+    console.log(
+      `[coingecko] --only-coingecko: GitHub backfill for ${rows.length} coins (no CMC/AI/markets)`
+    );
+    await backfillGithubFromCoingecko(rows, forcedBySymbol);
+    console.log(`[done] ${rows.length} coins (coingecko only)`);
+    return;
+  }
+
   const CMC_API_KEY = process.env.CMC_API_KEY;
   const XAI_API_KEY = process.env.XAI_API_KEY;
   if (!noAi && !XAI_API_KEY) {
@@ -654,12 +702,6 @@ async function main() {
   if (hydrated > 0) {
     console.log(`[ai] hydrated ${hydrated} cache entries from coins.json`);
   }
-  const forcedList = await readJson(paths.forced, { coins: [] });
-  const forcedBySymbol = new Map(
-    (forcedList.coins || [])
-      .filter((c) => c?.symbol)
-      .map((c) => [String(c.symbol).toLowerCase(), c])
-  );
 
   let merged;
   let rows;
@@ -692,11 +734,17 @@ async function main() {
     merged = rows.map((row) => rowToAiCoin(row, forcedBySymbol));
     console.log(`[skip] loaded ${merged.length} coins from coins.json (+ forced gaps)`);
   } else {
-    console.log("[cmc] fetching top 300");
-    const top300 = await fetchTop300FromCmc(CMC_API_KEY);
+    const nForced = (forcedList.coins || []).length;
+    const listingLimit = Math.max(1, 800 - nForced + 1);
+    console.log(
+      `[cmc] fetching top ${listingLimit} (800 − ${nForced} forced + 1)`
+    );
+    const top300 = await fetchTop300FromCmc(CMC_API_KEY, {
+      limit: listingLimit,
+    });
     console.log(`[cmc] got ${top300.length} coins`);
     merged = mergeCoins(top300, forcedList.coins || []);
-    console.log(`[merge] ${merged.length} coins (${top300.length} top300 + forced)`);
+    console.log(`[merge] ${merged.length} coins (${top300.length} listings + forced)`);
 
     const prevBySymbol = new Map(
       previousCoins
@@ -730,13 +778,14 @@ async function main() {
   }
 
   // Always: CMC market caps + CMC GitHub — independent of --skip.
-  await refreshRowMarketCaps(CMC_API_KEY, rows);
+  // CMC chart baselines only on a full run (not --skip / --force).
+  await refreshRowMarketCaps(CMC_API_KEY, rows, { skipBaseline: skipMarkets });
   await backfillGithubFromCmc(CMC_API_KEY, rows, forcedBySymbol);
-  // --force is AI-only; do not scrape exchanges / fill coin markets.
-  if (!forceTicker) {
+  // --skip / --force: reuse coins.json markets; do not scrape exchanges.
+  if (!skipMarkets) {
     await appendMissingBuyMarkets(rows);
   } else {
-    console.log(`[force] skipping cmc-web exchanges/markets fill`);
+    console.log(`[skip] skipping cmc-web exchanges/markets fill`);
   }
 
   if (noAi) {
@@ -782,6 +831,8 @@ async function main() {
   }
 
   const jobs = [];
+  let skippedByFlag = 0;
+  let skippedFresh = 0;
   for (let step = 0; step < aiOrder.length; step += 1) {
     const { coin, index: i } = aiOrder[step];
     const n = `${step + 1}/${aiOrder.length}`;
@@ -790,30 +841,24 @@ async function main() {
     const cached = cache[key];
     const ttl = ttlDays(coin);
 
-    const monthlyDue =
-      (coin.source === "forced" || forcedKeys.has(key)) &&
-      isStale(cached?.lastForcedAt, 30);
-
     const stale = isStale(cached?.lastCheckedAt, ttl);
     const plannedSoon = nearPlannedDate(cached);
     const unchecked =
       needsFirstAiCheck(cached) || needsFirstAiCheck(rows[i]);
     const needAi = forceTicker
       ? true
-      : unchecked || !wasPresentBefore || stale || plannedSoon || monthlyDue;
+      : unchecked || !wasPresentBefore || stale || plannedSoon;
     // --skip never bypasses coins that still say "No AI check yet."
     const skipByFlag = !forceTicker && !unchecked && step < skip;
 
     if (needAi && !skipByFlag) {
-      jobs.push({ coin, i, n, key, monthlyDue });
+      jobs.push({ coin, i, n, key });
       continue;
     }
 
     aiSkipped += 1;
-    const reason = skipByFlag ? `--skip` : "cache fresh";
-    if (aiSkipped <= concurrency || aiSkipped % (concurrency * 10) === 0) {
-      console.log(`[ai] ${n} ${coin.symbol} skip (${reason})`);
-    }
+    if (skipByFlag) skippedByFlag += 1;
+    else skippedFresh += 1;
     const st = statusesOrDefault(cached);
     rows[i] = {
       ...rows[i],
@@ -827,7 +872,8 @@ async function main() {
   const batchSize = concurrency;
   const batchCount = Math.ceil(jobs.length / batchSize) || 0;
   console.log(
-    `[ai] queue=${jobs.length} batchSize=${Math.min(batchSize, jobs.length || 1)} batches=${batchCount}`
+    `[ai] skipped=${aiSkipped} (--skip=${skippedByFlag}, cache fresh=${skippedFresh}); ` +
+      `queue=${jobs.length} batchSize=${batchSize} batches=${batchCount}`
   );
 
   const applyStatuses = (i, key, statuses, saveToCache) => {
@@ -854,18 +900,13 @@ async function main() {
     await Promise.all(
       batch.map(async (job) => {
         if (fatalAiError) return;
-        const { coin, i, n, key, monthlyDue } = job;
+        const { coin, i, n, key } = job;
         console.log(`[ai] ${n} ${coin.symbol} checking…`);
         let statuses = cache[key];
         try {
           statuses = await analyzeCoinWithXai(XAI_API_KEY, coin, todayIso, {
             logExchange: Boolean(forceTicker),
           });
-          if (monthlyDue || forceTicker) {
-            if (coin.source === "forced" || forcedKeys.has(key)) {
-              statuses.lastForcedAt = new Date().toISOString();
-            }
-          }
           applyStatuses(i, key, statuses, true);
           aiDone += 1;
           console.log(

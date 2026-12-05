@@ -84,6 +84,7 @@ function priceTrend(coin) {
   if (pct > 0) {
     return {
       kind: "up",
+      // Same glyph as down (CSS flips it) so stroke weight matches.
       arrow: "↗",
       cls: "trend-up",
       pct,
@@ -92,7 +93,7 @@ function priceTrend(coin) {
   }
   return {
     kind: "down",
-    arrow: "↘",
+    arrow: "↗",
     cls: "trend-down",
     pct,
     label: `Down since Dec 3 (${pct.toFixed(1)}%)`,
@@ -252,7 +253,7 @@ function forceDetail(coin) {
 }
 
 function formatDate(value) {
-  if (!value) return "-";
+  if (!value) return "—";
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) {
     const raw = String(value);
@@ -263,7 +264,7 @@ function formatDate(value) {
 
 function formatDateShort(value) {
   const full = formatDate(value);
-  if (!full || full === "-") return "-";
+  if (!full || full === "—") return "—";
   // YYYY-MM-DD or YYYY-MM → MM/YY
   const m = full.match(/^(\d{2})(\d{2})-(\d{2})/);
   if (m) return `${m[3]}/${m[2]}`;
@@ -290,7 +291,7 @@ function statusVisual(statusObj) {
   }
   if (statusObj.status === "yes") {
     return {
-      cls: "status-green",
+      cls: "status-blue",
       text: "post-quantum",
       short: "PQ",
       kind: "post-quantum",
@@ -407,6 +408,16 @@ function isPartiallyGreen(coin) {
   return pq > 0 && pq < 3;
 }
 
+/** Shared readiness buckets: full / partial / planned / vulnerable / other. */
+function coinReadiness(coin) {
+  if (isFullyGreen(coin)) return "full";
+  if (isPartiallyGreen(coin)) return "partial";
+  const kinds = fieldKinds(coin);
+  if (kinds.includes("planned")) return "planned";
+  if (kinds.some((k) => k === "vulnerable")) return "vulnerable";
+  return "other";
+}
+
 const STATUS_RANK = {
   "post-quantum": 0,
   planned: 1,
@@ -422,22 +433,9 @@ function rowMatch(coin, search, filterValue) {
   const text = `${coin.name} ${coin.symbol}`.toLowerCase();
   if (!text.includes(search)) return false;
   if (filterValue === "all") return true;
-
-  const kinds = fieldKinds(coin);
-  if (filterValue === "post-quantum") {
-    return isFullyGreen(coin);
-  }
-  if (filterValue === "planned") {
-    // Planned dates and/or partially post-quantum (not fully PQ).
-    return (
-      !isFullyGreen(coin) &&
-      (kinds.includes("planned") || isPartiallyGreen(coin))
-    );
-  }
-  if (filterValue === "vulnerable") {
-    return kinds.some((k) => k === "vulnerable");
-  }
-  return kinds.some((k) => k === filterValue);
+  // Legacy URL/state values.
+  if (filterValue === "post-quantum") return coinReadiness(coin) === "full";
+  return coinReadiness(coin) === filterValue;
 }
 
 function marketCapCmp(a, b) {
@@ -525,31 +523,54 @@ function updateSortHeaders() {
   }
 }
 
+function pagerRangeText(from, to, total) {
+  // Pad with NBSP so "1–100 of 800" stays the same width as "101–200 of 800".
+  const raw = `${from}–${to} of ${total}`;
+  const target = Math.max(raw.length, String(total).length * 2 + 8);
+  const pad = Math.max(0, target - raw.length);
+  const left = Math.floor(pad / 2);
+  const right = pad - left;
+  return `${"\u00A0".repeat(left)}${raw}${"\u00A0".repeat(right)}`;
+}
+
 function fillPager(pager, total, pageCount, idPrefix) {
   if (!pager) return;
-  if (pageCount <= 1) {
-    pager.innerHTML = total
-      ? `<span class="meta">${total} coins</span>`
-      : `<span class="meta">No coins match</span>`;
-    return;
-  }
-  const from = (state.page - 1) * PAGE_SIZE + 1;
-  const to = Math.min(state.page * PAGE_SIZE, total);
+  const safeCount = Math.max(1, pageCount);
+  const from = total ? (state.page - 1) * PAGE_SIZE + 1 : 0;
+  const to = total ? Math.min(state.page * PAGE_SIZE, total) : 0;
   const prevId = `${idPrefix}Prev`;
   const nextId = `${idPrefix}Next`;
-  pager.innerHTML = `
-    <button type="button" id="${prevId}" ${state.page <= 1 ? "disabled" : ""}>Prev</button>
-    <span class="meta">${from}–${to} of ${total}</span>
-    <button type="button" id="${nextId}" ${state.page >= pageCount ? "disabled" : ""}>Next</button>
-  `;
-  document.getElementById(prevId)?.addEventListener("click", () => {
-    state.page -= 1;
-    render();
-  });
-  document.getElementById(nextId)?.addEventListener("click", () => {
-    state.page += 1;
-    render();
-  });
+  const rangeId = `${idPrefix}Range`;
+
+  let prev = document.getElementById(prevId);
+  let next = document.getElementById(nextId);
+  let range = document.getElementById(rangeId);
+
+  // Always keep Prev/Next (even when ≤100 coins). Build once; update in place.
+  if (!prev || !next || !range || !pager.contains(prev)) {
+    pager.innerHTML = `
+      <button type="button" id="${prevId}">Prev</button>
+      <span class="meta pager-range" id="${rangeId}"></span>
+      <button type="button" id="${nextId}">Next</button>
+    `;
+    prev = document.getElementById(prevId);
+    next = document.getElementById(nextId);
+    range = document.getElementById(rangeId);
+    prev?.addEventListener("click", () => {
+      state.page -= 1;
+      render();
+    });
+    next?.addEventListener("click", () => {
+      state.page += 1;
+      render();
+    });
+  }
+
+  prev.disabled = state.page <= 1;
+  next.disabled = state.page >= safeCount;
+  range.textContent = total
+    ? pagerRangeText(from, to, total)
+    : "No coins match";
 }
 
 function renderPager(total, pageCount) {
@@ -578,13 +599,18 @@ function render() {
     const sig = statusVisual(coin.signatures);
     const addr = statusVisual(coin.addresses);
     const tx = statusVisual(coin.transactions);
-    if (isFullyGreen(coin)) tr.classList.add("fully-pq");
+    // Fully PQ: green cells (not blue); no special row background.
+    if (isFullyGreen(coin)) {
+      for (const cell of [sig, addr, tx]) {
+        if (cell.kind === "post-quantum") cell.cls = "status-green";
+      }
+    }
 
     const logo = coin.logoPath || "assets/logo.svg";
     const gh = coin.githubUrl;
     const ghCell = gh
       ? `<a class="repo-star" href="${escapeAttr(gh)}" target="_blank" rel="noreferrer noopener" aria-label="GitHub repository for ${escapeAttr(coin.name)} (opens in a new tab)">★</a>`
-      : `<span class="meta" aria-label="No GitHub link">—</span>`;
+      : `<span class="cell-na" aria-label="No GitHub link">—</span>`;
     const buyMarkets = marketsFor(coin);
     const firstBuyUrl = buyMarkets.length ? exchangeUrl(buyMarkets[0]) : null;
     const nameDetail = coinNameDetail(coin);
@@ -601,6 +627,15 @@ function render() {
     const sigDetail = statusDetail("Signatures", coin.signatures);
     const addrDetail = statusDetail("Addresses", coin.addresses);
     const txDetail = statusDetail("Transactions", coin.transactions);
+    const capText = formatCap(coin.marketCapUsd);
+    const capCell =
+      capText === "—"
+        ? `<span class="cell-na" aria-label="No market cap">—</span>`
+        : `<span class="market-cap ${buyCls}"${buyAttrs}>${capText}</span>`;
+    const updatedCell =
+      checkedFull === "—"
+        ? `<span class="cell-na" aria-label="Not updated yet">—</span>`
+        : `<a class="checked-link detail-trigger" href="${escapeAttr(forceIssueUrl(coin))}" target="_blank" rel="noreferrer noopener" data-detail='${escapeAttr(JSON.stringify(force))}' aria-label="${escapeAttr(`Last updated ${checkedFull}. ${force.result}`)}">${dualText(checkedFull, checkedShort)}</a>`;
     tr.innerHTML = `
       <td>
         <span class="coin-cell">
@@ -608,7 +643,7 @@ function render() {
           <span${nameAttrs}>${dualText(coin.name, sym)}</span>
         </span>
       </td>
-      <td><span class="market-cap ${buyCls}"${buyAttrs}>${formatCap(coin.marketCapUsd)}</span></td>
+      <td>${capCell}</td>
       <td><button type="button" class="status detail-trigger ${sig.cls}" data-detail='${escapeAttr(JSON.stringify(sigDetail))}' aria-label="${escapeAttr(statusAriaLabel("Signatures", coin.signatures))}">${dualText(sig.text, sig.short)}</button></td>
       <td><button type="button" class="status detail-trigger ${addr.cls}" data-detail='${escapeAttr(JSON.stringify(addrDetail))}' aria-label="${escapeAttr(statusAriaLabel("Addresses", coin.addresses))}">${dualText(addr.text, addr.short)}</button></td>
       <td><button type="button" class="status detail-trigger ${tx.cls}" data-detail='${escapeAttr(JSON.stringify(txDetail))}' aria-label="${escapeAttr(statusAriaLabel("Transactions", coin.transactions))}">${dualText(tx.text, tx.short)}</button></td>
@@ -618,7 +653,7 @@ function render() {
         return `<button type="button" class="price-trend detail-trigger ${t.cls}" data-detail='${escapeAttr(JSON.stringify(detail))}' aria-label="${escapeAttr(detail.result)}. ${escapeAttr(detail.why || "")}">${t.arrow}</button>`;
       })()}</td>
       <td class="github-cell">${ghCell}</td>
-      <td class="updated-cell"><a class="checked-link detail-trigger" href="${escapeAttr(forceIssueUrl(coin))}" target="_blank" rel="noreferrer noopener" data-detail='${escapeAttr(JSON.stringify(force))}' aria-label="${escapeAttr(`Last updated ${checkedFull}. ${force.result}`)}">${dualText(checkedFull, checkedShort)}</a></td>
+      <td class="updated-cell">${updatedCell}</td>
     `;
     body.appendChild(tr);
   }
@@ -807,19 +842,21 @@ function formatPct(value) {
 }
 
 function renderCapDistribution(stats) {
+  const headerPie = document.getElementById("capPie");
+  const footerPie = document.getElementById("capPieFooter");
   const section = document.querySelector(".cap-dist");
-  const pie = document.getElementById("capPie");
   const list = document.getElementById("capPieLegend");
-  if (!section || !pie || !list || !stats) return;
+  if (!stats) return;
 
   const slices = [
-    { key: "green", label: "Post-quantum", color: "#22c55e", pct: Number(stats.greenPct) || 0 },
-    { key: "yellow", label: "Planned / partial", color: "#eab308", pct: Number(stats.yellowPct) || 0 },
-    { key: "red", label: "Vulnerable", color: "#ef4444", pct: Number(stats.redPct) || 0 },
-  ].filter((s) => s.pct > 0.0001);
+    { key: "green", label: "Fully post-quantum", color: "#22c55e", pct: Number(stats.greenPct) || 0 },
+    { key: "blue", label: "Partially post-quantum", color: "#3b82f6", pct: Number(stats.bluePct) || 0 },
+    { key: "yellow", label: "Planned", color: "#eab308", pct: Number(stats.yellowPct) || 0 },
+    { key: "red", label: "Totally vulnerable", color: "#ef4444", pct: Number(stats.redPct) || 0 },
+  ].filter((s) => s.pct > 0);
 
   if (!slices.length) {
-    section.hidden = true;
+    if (section) section.hidden = true;
     return;
   }
 
@@ -833,21 +870,26 @@ function renderCapDistribution(stats) {
   if (cursor < 99.9) {
     stops.push(`#334155 ${cursor}% 100%`);
   }
-  pie.style.background = `conic-gradient(${stops.join(", ")})`;
-  pie.setAttribute(
-    "aria-label",
-    `Capitalization distribution: ${slices
-      .map((s) => `${s.label} ${formatPct(s.pct)}`)
-      .join(", ")}`
-  );
+  const gradient = `conic-gradient(${stops.join(", ")})`;
+  const label = `Capitalization distribution: ${slices
+    .map((s) => `${s.label} ${formatPct(s.pct)}`)
+    .join(", ")}`;
 
-  list.innerHTML = slices
-    .map(
-      (s) =>
-        `<li><span class="legend-swatch" style="background:${s.color}" aria-hidden="true"></span><span>${escapeHtml(s.label)}</span><span class="cap-pct">${escapeHtml(formatPct(s.pct))}</span></li>`
-    )
-    .join("");
-  section.hidden = false;
+  for (const pie of [headerPie, footerPie]) {
+    if (!pie) continue;
+    pie.style.background = gradient;
+    pie.setAttribute("aria-label", label);
+  }
+
+  if (list) {
+    list.innerHTML = slices
+      .map(
+        (s) =>
+          `<li><span class="legend-swatch" style="background:${s.color}" aria-hidden="true"></span><span>${escapeHtml(s.label)}</span><span class="cap-pct">${escapeHtml(formatPct(s.pct))}</span></li>`
+      )
+      .join("");
+  }
+  if (section) section.hidden = false;
 }
 
 async function main() {
@@ -878,7 +920,7 @@ async function main() {
     state.page = 1;
     render();
   });
-  statusFilter.addEventListener("change", () => {
+  statusFilter?.addEventListener("change", () => {
     state.filter = statusFilter.value;
     state.page = 1;
     render();
@@ -896,6 +938,11 @@ async function main() {
   window.addEventListener("popstate", () => {
     readUrlState();
     render();
+  });
+
+  document.getElementById("brandPieLink")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
   });
 
   bindDetails();

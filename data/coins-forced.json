@@ -3,67 +3,13 @@
     "https://www.coingecko.com/en/categories/quantum-resistant",
     "https://coinmarketcap.com/view/quantum-resistant/"
   ],
-  "notes": "Union of CoinGecko + CoinMarketCap quantum-resistant category lists, plus a few legacy forced entries not currently categorized there. Symbol must be unique (Qubitcoin skipped — same QTC ticker as Quantus).",
+  "notes": "Curated subset of quantum-resistant coins. Symbol must be unique.",
   "coins": [
-    {
-      "symbol": "ZEC",
-      "name": "Zcash",
-      "coingeckoId": "zcash",
-      "notes": "Listed on CG + CMC quantum-resistant categories; Bonsai / Ironwood PQ roadmap."
-    },
-    {
-      "symbol": "NEAR",
-      "name": "NEAR Protocol",
-      "coingeckoId": "near",
-      "notes": "Listed on CoinGecko quantum-resistant category."
-    },
-    {
-      "symbol": "ALGO",
-      "name": "Algorand",
-      "coingeckoId": "algorand",
-      "notes": "Listed on CoinGecko quantum-resistant category (Falcon / PQ research)."
-    },
-    {
-      "symbol": "INJ",
-      "name": "Injective",
-      "coingeckoId": "injective-protocol",
-      "notes": "Listed on CG + CMC quantum-resistant categories."
-    },
-    {
-      "symbol": "STRK",
-      "name": "Starknet",
-      "coingeckoId": "starknet",
-      "notes": "Listed on CG + CMC quantum-resistant categories."
-    },
-    {
-      "symbol": "OZO",
-      "name": "Ozone Chain",
-      "coingeckoId": "ozone-chain",
-      "notes": "Listed on CG + CMC quantum-resistant categories."
-    },
     {
       "symbol": "QRL",
       "name": "Quantum Resistant Ledger",
       "coingeckoId": "quantum-resistant-ledger",
       "notes": "XMSS from genesis; QRL 2.0 / Zond targeting ML-DSA."
-    },
-    {
-      "symbol": "CKB",
-      "name": "Nervos Network",
-      "coingeckoId": "nervos-network",
-      "notes": "Listed on CG + CMC quantum-resistant categories."
-    },
-    {
-      "symbol": "QUBIC",
-      "name": "Qubic",
-      "coingeckoId": "qubic-network",
-      "notes": "Listed on CG + CMC quantum-resistant categories."
-    },
-    {
-      "symbol": "QANX",
-      "name": "QANplatform",
-      "coingeckoId": "qanplatform",
-      "notes": "Claims quantum-resistant hybrid blockchain platform."
     },
     {
       "symbol": "QTC",
@@ -78,30 +24,6 @@
       "notes": "Privacy L1 marketed as quantum-resistant (lattice-based claims)."
     },
     {
-      "symbol": "NAORIS",
-      "name": "NaoX Protocol",
-      "coingeckoId": "naoris",
-      "notes": "Listed on CG + CMC quantum-resistant categories (Dilithium claims)."
-    },
-    {
-      "symbol": "TSC",
-      "name": "TensorCash",
-      "coingeckoId": "tensorcash",
-      "notes": "Listed on CoinGecko quantum-resistant category."
-    },
-    {
-      "symbol": "VERONA",
-      "name": "Verona",
-      "coingeckoId": "verona",
-      "notes": "Listed on CG + CMC quantum-resistant categories."
-    },
-    {
-      "symbol": "FHE",
-      "name": "Mind Network",
-      "coingeckoId": "mind-network",
-      "notes": "Listed on CG + CMC quantum-resistant categories."
-    },
-    {
       "symbol": "MCM",
       "name": "Mochimo",
       "coingeckoId": "mochimo",
@@ -114,34 +36,10 @@
       "notes": "Claims quantum-resistant networking / post-quantum cryptography support."
     },
     {
-      "symbol": "Q",
-      "name": "QuantumCoin",
-      "coingeckoId": "quantumcoin",
-      "notes": "Listed on CG + CMC quantum-resistant categories."
-    },
-    {
-      "symbol": "QST",
-      "name": "QuStream",
-      "coingeckoId": "qustream",
-      "notes": "Listed on CG + CMC quantum-resistant categories."
-    },
-    {
       "symbol": "MINIMA",
       "name": "Minima",
       "coingeckoId": "minima",
       "notes": "Listed on CG + CMC quantum-resistant categories."
-    },
-    {
-      "symbol": "TDC",
-      "name": "Tidecoin",
-      "coingeckoId": "tidecoin",
-      "notes": "Claims NIST PQC / Falcon-based quantum resistance."
-    },
-    {
-      "symbol": "NOID",
-      "name": "Parano1d",
-      "coingeckoId": "parano1d",
-      "notes": "Listed on CoinGecko quantum-resistant category."
     },
     {
       "symbol": "SOQ",
@@ -156,94 +54,22 @@
       "notes": "Listed on CG + CMC quantum-resistant categories."
     },
     {
-      "symbol": "QONE",
-      "name": "qONE",
-      "coingeckoId": "qone",
-      "notes": "Listed on CG + CMC quantum-resistant categories."
-    },
-    {
       "symbol": "XNT",
       "name": "Neptune Privacy",
       "coingeckoId": "neptune-privacy",
       "notes": "Listed on CoinGecko quantum-resistant category."
     },
     {
-      "symbol": "GEEQ",
-      "name": "Geeq",
-      "coingeckoId": "geeq",
-      "notes": "Listed on CG + CMC quantum-resistant categories."
-    },
-    {
-      "symbol": "AME",
-      "name": "AME Chain",
-      "coingeckoId": "amepay",
-      "notes": "Listed on CG + CMC quantum-resistant categories."
-    },
-    {
-      "symbol": "QBX",
-      "name": "Qubix",
-      "coingeckoId": "qubix",
+      "symbol": "NOID",
+      "name": "Parano1d",
+      "coingeckoId": "parano1d",
       "notes": "Listed on CoinGecko quantum-resistant category."
     },
     {
-      "symbol": "QCAT",
-      "name": "QCAT",
-      "coingeckoId": "quantus-cat",
-      "notes": "Listed on CoinMarketCap quantum-resistant view."
-    },
-    {
-      "symbol": "ECX",
-      "name": "eCash",
-      "coingeckoId": "ecash-com",
-      "notes": "Listed on CoinMarketCap quantum-resistant view (eCash.com / ECX)."
-    },
-    {
-      "symbol": "MOVA",
-      "name": "MOVA",
-      "coingeckoId": null,
-      "notes": "Listed on CoinMarketCap quantum-resistant view; no CoinGecko id resolved."
-    },
-    {
-      "symbol": "THEO",
-      "name": "Autheo",
-      "coingeckoId": null,
-      "notes": "Listed on CoinMarketCap quantum-resistant view; no CoinGecko id resolved."
-    },
-    {
-      "symbol": "QTCN",
-      "name": "QuantumChain",
-      "coingeckoId": null,
-      "notes": "Listed on CoinMarketCap quantum-resistant view; no CoinGecko id resolved."
-    },
-    {
-      "symbol": "AF",
-      "name": "AmericanFortress",
-      "coingeckoId": null,
-      "notes": "Listed on CoinMarketCap quantum-resistant view; no CoinGecko id resolved."
-    },
-    {
-      "symbol": "ILC",
-      "name": "ILCoin",
-      "coingeckoId": "ilcoin",
-      "notes": "Claims quantum-resistant SHA-256 variant / RIFT architecture. On CMC quantum-resistant view."
-    },
-    {
-      "symbol": "XX",
-      "name": "xx network",
-      "coingeckoId": "xxcoin",
-      "notes": "Quantum-resistant consensus / messaging stack claims (cMix lineage). Legacy forced entry."
-    },
-    {
-      "symbol": "NXS",
-      "name": "Nexus",
-      "coingeckoId": "nexus",
-      "notes": "Long-standing quantum-resistance migration claims (Argon2 / signature roadmap). Legacy forced entry."
-    },
-    {
-      "symbol": "HC",
-      "name": "HyperCash",
-      "coingeckoId": "hshare",
-      "notes": "Historical quantum-rßesistant signature claims (BLISS / related work). Legacy forced entry."
+      "symbol": "TDC",
+      "name": "Tidecoin",
+      "coingeckoId": "tidecoin",
+      "notes": "Claims NIST PQC / Falcon-based quantum resistance."
     }
   ]
 }

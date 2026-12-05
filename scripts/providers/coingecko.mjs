@@ -16,15 +16,64 @@ async function fetchCoingeckoCoinList() {
 function pickIdFromList(coin, list) {
   const symbol = String(coin.symbol || "").toLowerCase();
   const name = String(coin.name || "").toLowerCase();
-  const bySymbol = list.filter((c) => c.symbol.toLowerCase() === symbol);
-  if (bySymbol.length === 0) return null;
-  const exact = bySymbol.find((c) => c.name.toLowerCase() === name);
-  if (exact) return exact.id;
-  const fuzzy = bySymbol.find((c) => {
-    const n = c.name.toLowerCase();
-    return n.includes(name) || name.includes(n);
-  });
-  return (fuzzy || bySymbol[0]).id;
+  if (!symbol && !name) return null;
+
+  const bySymbol = symbol
+    ? list.filter((c) => String(c.symbol || "").toLowerCase() === symbol)
+    : [];
+  const byName = name
+    ? list.filter((c) => String(c.name || "").toLowerCase() === name)
+    : [];
+
+  // Best: exact ticker + exact full name
+  const exactBoth = bySymbol.find(
+    (c) => String(c.name || "").toLowerCase() === name
+  );
+  if (exactBoth) return exactBoth.id;
+
+  // Exact full name (unique, or prefer matching ticker)
+  if (byName.length === 1) return byName[0].id;
+  if (byName.length > 1) {
+    const withSymbol = byName.find(
+      (c) => String(c.symbol || "").toLowerCase() === symbol
+    );
+    if (withSymbol) return withSymbol.id;
+  }
+
+  // Exact ticker + fuzzy name, else first ticker hit
+  if (bySymbol.length) {
+    const fuzzy = name
+      ? bySymbol.find((c) => {
+          const n = String(c.name || "").toLowerCase();
+          return n.includes(name) || name.includes(n);
+        })
+      : null;
+    return (fuzzy || bySymbol[0]).id;
+  }
+
+  // No ticker hit: fuzzy full-name match across the list
+  if (name) {
+    const fuzzyName = list.filter((c) => {
+      const n = String(c.name || "").toLowerCase();
+      return n.includes(name) || name.includes(n);
+    });
+    if (fuzzyName.length === 1) return fuzzyName[0].id;
+    if (fuzzyName.length > 1) {
+      const withSymbol = fuzzyName.find(
+        (c) => String(c.symbol || "").toLowerCase() === symbol
+      );
+      if (withSymbol) return withSymbol.id;
+      // Prefer shorter / closer name length as a weak tie-break
+      fuzzyName.sort(
+        (a, b) =>
+          Math.abs(String(a.name).length - name.length) -
+          Math.abs(String(b.name).length - name.length)
+      );
+      return fuzzyName[0].id;
+    }
+  }
+
+  return null;
 }
 
 /**
