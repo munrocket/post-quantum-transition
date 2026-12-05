@@ -61,7 +61,7 @@ Schema:
 
 Rules:
 - Consider post-quantum ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS etc.
-- Consider not post-quantum SHA, RSA, ECDSA, Ed25519, X25519, AES, ChaCha20, SHA3-256, SHA3-512, SHAKE-256 etc. Everything with factoring primes or discrete logarithms.
+- Consider not post-quantum SHA, RSA, ECDSA, Ed25519, X25519, AES, ChaCha20 etc.
 - Use recent public information and include source URLs for each field.
 - If you find an announced migration date, set plannedDate.
 - status yes means already post-quantum in production for this field.

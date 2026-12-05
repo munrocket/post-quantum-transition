@@ -445,35 +445,73 @@ function placeTip(tip, clientX, clientY) {
   tip.style.top = `${Math.max(8, top)}px`;
 }
 
+function showTipFor(el, clientX, clientY) {
+  const tip = document.getElementById("tip");
+  if (!tip || !el) return;
+  const text = el.getAttribute("data-tip");
+  if (!text) return;
+  clearTimeout(tipTimer);
+  tipTimer = setTimeout(() => {
+    tip.textContent = text;
+    placeTip(tip, clientX, clientY);
+  }, TIP_SHOW_MS);
+}
+
 function bindFastTips() {
   const tip = document.getElementById("tip");
   if (!tip) return;
 
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  // Desktop: hover tips
   document.addEventListener("pointerover", (e) => {
+    if (!canHover.matches) return;
     const el = e.target.closest?.(".tippable");
     if (!el) return;
-    const text = el.getAttribute("data-tip");
-    if (!text) return;
-    clearTimeout(tipTimer);
-    tipTimer = setTimeout(() => {
-      tip.textContent = text;
-      placeTip(tip, e.clientX, e.clientY);
-    }, TIP_SHOW_MS);
+    showTipFor(el, e.clientX, e.clientY);
   });
 
   document.addEventListener("pointermove", (e) => {
+    if (!canHover.matches || tip.hidden) return;
     const el = e.target.closest?.(".tippable");
-    if (!el || tip.hidden) return;
+    if (!el) return;
     placeTip(tip, e.clientX, e.clientY);
   });
 
   document.addEventListener("pointerout", (e) => {
+    if (!canHover.matches) return;
     const el = e.target.closest?.(".tippable");
     if (!el) return;
     const next = e.relatedTarget?.closest?.(".tippable");
     if (next === el) return;
     hideTip();
   });
+
+  // Mobile: tap to show hint (no text selection)
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (canHover.matches) return;
+      if (e.pointerType && e.pointerType !== "touch" && e.pointerType !== "pen") {
+        return;
+      }
+      const el = e.target.closest?.(".tippable");
+      if (!el) {
+        hideTip();
+        return;
+      }
+      showTipFor(el, e.clientX, e.clientY);
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "contextmenu",
+    (e) => {
+      if (e.target.closest?.(".tippable, td, th")) e.preventDefault();
+    },
+    true
+  );
 
   document.addEventListener("scroll", hideTip, true);
 }
