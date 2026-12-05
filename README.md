@@ -76,3 +76,9 @@ AI runner is token hungry and script time consuming:
 - Do not commit secrets or logs containing credentials.
 - Extend `data/coins-forced.json` for PQ-claim coins outside the CMC listing window.
 - Generated files may change daily; review PRs accordingly.
+
+## 2do
+- domain
+- fix mobile tap issues
+- fix ai generator batch
+- og:image https://keywordseverywhere.com/tools/open-graph-generator/

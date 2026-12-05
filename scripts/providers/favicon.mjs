@@ -23,7 +23,6 @@ const SLICES = [
   { key: "red", color: [0xef, 0x44, 0x44], pctKey: "redPct" },
 ];
 const OTHER_COLOR = [0x33, 0x41, 0x55];
-const BG = [0, 0, 0, 0];
 
 const MONTH_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -120,37 +119,74 @@ function colorAtAngle(slices, degFromTopClockwise) {
 
 function renderPieRgba(size, stats) {
   const slices = activeSlices(stats);
-  const rgba = Buffer.alloc(size * size * 4);
+  // Fully transparent canvas; only the pie disc gets color.
+  const rgba = Buffer.alloc(size * size * 4); // zeros = transparent
   const cx = (size - 1) / 2;
   const cy = (size - 1) / 2;
-  const r = size / 2;
-  const r2 = r * r;
+  // Inset half-pixel so the soft edge stays inside the bitmap.
+  const r = size / 2 - 0.5;
 
   for (let y = 0; y < size; y += 1) {
     for (let x = 0; x < size; x += 1) {
       const dx = x - cx;
       const dy = y - cy;
-      const i = (y * size + x) * 4;
-      if (dx * dx + dy * dy > r2) {
-        rgba[i] = BG[0];
-        rgba[i + 1] = BG[1];
-        rgba[i + 2] = BG[2];
-        rgba[i + 3] = BG[3];
-        continue;
-      }
+      const dist = Math.hypot(dx, dy);
+      // 1px coverage AA → partial alpha on the rim (keeps corners transparent).
+      let cover = 0;
+      if (dist <= r - 0.5) cover = 1;
+      else if (dist < r + 0.5) cover = r + 0.5 - dist;
+      if (cover <= 0) continue;
+
       // atan2(x, -y): 0 at top, clockwise positive — matches CSS conic-gradient.
       let deg = (Math.atan2(dx, -dy) * 180) / Math.PI;
       if (deg < 0) deg += 360;
       const [cr, cg, cb] = slices.length
         ? colorAtAngle(slices, deg)
         : OTHER_COLOR;
+      const i = (y * size + x) * 4;
       rgba[i] = cr;
       rgba[i + 1] = cg;
       rgba[i + 2] = cb;
-      rgba[i + 3] = 255;
+      rgba[i + 3] = Math.round(255 * cover);
     }
   }
   return rgba;
+}
+
+/** Classic 32-bit BMP ICO (BGRA + AND mask) — PNG-in-ICO often paints a black plate. */
+function encodeIcoBmp(size, rgba) {
+  const andRowBytes = ((size + 31) >> 5) << 2;
+  const xorSize = size * size * 4;
+  const andSize = andRowBytes * size;
+  const dib = Buffer.alloc(40 + xorSize + andSize);
+
+  dib.writeUInt32LE(40, 0); // biSize
+  dib.writeInt32LE(size, 4); // biWidth
+  dib.writeInt32LE(size * 2, 8); // biHeight = XOR + AND
+  dib.writeUInt16LE(1, 12); // planes
+  dib.writeUInt16LE(32, 14); // bitCount
+  dib.writeUInt32LE(0, 16); // BI_RGB (alpha in 4th byte)
+  dib.writeUInt32LE(xorSize + andSize, 20);
+
+  // XOR bitmap: bottom-up BGRA. Outside pie stays 0,0,0,0 (transparent).
+  for (let y = 0; y < size; y += 1) {
+    const srcY = size - 1 - y;
+    for (let x = 0; x < size; x += 1) {
+      const si = (srcY * size + x) * 4;
+      const di = 40 + (y * size + x) * 4;
+      const a = rgba[si + 3];
+      dib[di] = rgba[si + 2]; // B
+      dib[di + 1] = rgba[si + 1]; // G
+      dib[di + 2] = rgba[si]; // R
+      dib[di + 3] = a;
+      // AND mask: 1 = transparent for legacy decoders.
+      if (a < 128) {
+        const row = 40 + xorSize + y * andRowBytes;
+        dib[row + (x >> 3)] |= 0x80 >> (x & 7);
+      }
+    }
+  }
+  return dib;
 }
 
 function crcTable() {
@@ -224,7 +260,8 @@ function packIco(entries) {
   header.writeUInt16LE(n, 4);
   const dirs = [];
   const blobs = [];
-  for (const { size, png } of entries) {
+  for (const { size, rgba } of entries) {
+    const bmp = encodeIcoBmp(size, rgba);
     const dir = Buffer.alloc(16);
     dir[0] = size < 256 ? size : 0;
     dir[1] = size < 256 ? size : 0;
@@ -232,11 +269,11 @@ function packIco(entries) {
     dir[3] = 0;
     dir.writeUInt16LE(1, 4);
     dir.writeUInt16LE(32, 6);
-    dir.writeUInt32LE(png.length, 8);
+    dir.writeUInt32LE(bmp.length, 8);
     dir.writeUInt32LE(offset, 12);
     dirs.push(dir);
-    blobs.push(png);
-    offset += png.length;
+    blobs.push(bmp);
+    offset += bmp.length;
   }
   return Buffer.concat([header, ...dirs, ...blobs]);
 }
@@ -263,9 +300,9 @@ export async function writeFaviconAssets(stats) {
   await mkdir(path.dirname(FAVICON_PATHS.svg), { recursive: true });
   await writeFile(FAVICON_PATHS.svg, svg, "utf8");
 
-  // Single 32px PNG embedded in .ico for legacy browsers; SVG is the primary icon.
-  const png32 = await encodePngRgba(32, renderPieRgba(32, stats));
-  await writeFile(FAVICON_PATHS.ico, packIco([{ size: 32, png: png32 }]));
+  // 32-bit BMP ICO with alpha (transparent outside the pie). SVG remains primary.
+  const rgba32 = renderPieRgba(32, stats);
+  await writeFile(FAVICON_PATHS.ico, packIco([{ size: 32, rgba: rgba32 }]));
 
   // YYYYMMDDHHmm — enough to bust cache when regenerating monthly / --update-favicon
   const version = new Date()

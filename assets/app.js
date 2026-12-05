@@ -510,16 +510,18 @@ function updateSortHeaders() {
         : `Sort by ${label}`
     );
     th.tabIndex = 0;
-    const arrow =
-      active ? (state.sortDir === "asc" ? " ▲" : " ▼") : " ↕";
     let marker = th.querySelector(".sort-marker");
-    if (!marker) {
-      marker = document.createElement("span");
-      marker.className = "sort-marker";
-      marker.setAttribute("aria-hidden", "true");
-      th.appendChild(marker);
+    if (active) {
+      if (!marker) {
+        marker = document.createElement("span");
+        marker.className = "sort-marker";
+        marker.setAttribute("aria-hidden", "true");
+        th.appendChild(marker);
+      }
+      marker.textContent = state.sortDir === "asc" ? " ▲" : " ▼";
+    } else {
+      marker?.remove();
     }
-    marker.textContent = arrow;
   }
 }
 
