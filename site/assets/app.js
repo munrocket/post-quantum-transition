@@ -8,6 +8,13 @@ function formatCap(value) {
   }).format(value);
 }
 
+function formatDate(value) {
+  if (!value) return "-";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return String(value).slice(0, 10);
+  return d.toISOString().slice(0, 10);
+}
+
 function statusVisual(statusObj) {
   if (!statusObj) return { cls: "status-red", text: "vulnerable", kind: "vulnerable" };
   if (statusObj.status === "yes") return { cls: "status-green", text: "post-quantum", kind: "post-quantum" };
@@ -48,7 +55,7 @@ function renderTable(coins, search = "", filter = "all") {
       <td><span class="status ${sig.cls}">${sig.text}</span></td>
       <td><span class="status ${addr.cls}">${addr.text}</span></td>
       <td><span class="status ${tx.cls}">${tx.text}</span></td>
-      <td>${coin.lastCheckedAt || "-"}</td>
+      <td>${formatDate(coin.lastCheckedAt)}</td>
     `;
     body.appendChild(tr);
   }
@@ -59,7 +66,7 @@ async function main() {
   const coins = await res.json();
   const srcRes = await fetch("data/sources.json", { cache: "no-store" });
   const sources = await srcRes.json();
-  document.getElementById("lastUpdated").textContent = `Updated: ${sources.generatedAt}`;
+  document.getElementById("lastUpdated").textContent = `Updated: ${formatDate(sources.generatedAt)}`;
 
   const searchInput = document.getElementById("searchInput");
   const statusFilter = document.getElementById("statusFilter");

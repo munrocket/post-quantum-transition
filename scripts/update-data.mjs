@@ -125,7 +125,7 @@ async function main() {
   const cgForced = await fetchCoingeckoByIds(missingIds);
   const cgMarkets = [...cgTop, ...cgForced];
 
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = new Date().toISOString();
   const rows = [];
 
   for (const coin of merged) {

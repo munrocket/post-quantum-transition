@@ -141,10 +141,13 @@ tr.fully-pq {
 
 .status {
   border-radius: 8px;
-  padding: 0.25rem 0.5rem;
-  font-size: 0.85rem;
+  padding: 0.4rem 1.1rem;
+  min-width: 8.5rem;
+  font-size: 0.9rem;
   font-weight: 600;
   display: inline-block;
+  text-align: center;
+  letter-spacing: 0.02em;
 }
 
 .status-green {
