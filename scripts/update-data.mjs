@@ -60,6 +60,7 @@ const paths = {
   sources: path.join(DATA_DIR, "sources.json"),
   forced: path.join(DATA_DIR, "coins-forced.json"),
   exchanges: path.join(DATA_DIR, "exchanges.json"),
+  stats: path.join(DATA_DIR, "stats.json"),
 };
 
 function ttlDays(coin) {
@@ -137,6 +138,82 @@ function isUncheckedStatus(s) {
   if (!s) return true;
   if (!s.checkedAt) return true;
   return /No AI check yet/i.test(String(s.nore || ""));
+}
+
+/** Match site legend: green / yellow / red / other (unchecked). */
+function fieldKind(statusObj) {
+  if (isUncheckedStatus(statusObj)) return "unchecked";
+  if (statusObj?.status === "yes") return "post-quantum";
+  if (statusObj?.status === "no" && statusObj?.plannedDate) return "planned";
+  return "vulnerable";
+}
+
+function coinColorBucket(coin) {
+  const kinds = [
+    fieldKind(coin.signatures),
+    fieldKind(coin.addresses),
+    fieldKind(coin.transactions),
+  ];
+  if (kinds.every((k) => k === "post-quantum")) return "green";
+  if (
+    kinds.includes("planned") ||
+    kinds.some((k) => k === "post-quantum")
+  ) {
+    return "yellow";
+  }
+  if (kinds.some((k) => k === "vulnerable")) return "red";
+  return "other";
+}
+
+/**
+ * Market-cap weighted readiness mix. Run after markets scrape, before CoinGecko.
+ */
+async function writeCapitalizationDistribution(rows) {
+  let total = 0;
+  let green = 0;
+  let yellow = 0;
+  let red = 0;
+  let other = 0;
+  let counted = 0;
+
+  for (const coin of rows) {
+    const mcap = Number(coin.marketCapUsd);
+    if (!Number.isFinite(mcap) || mcap <= 0) continue;
+    counted += 1;
+    total += mcap;
+    const bucket = coinColorBucket(coin);
+    if (bucket === "green") green += mcap;
+    else if (bucket === "yellow") yellow += mcap;
+    else if (bucket === "red") red += mcap;
+    else other += mcap;
+  }
+
+  const pct = (part) => (total > 0 ? (part / total) * 100 : 0);
+  const stats = {
+    generatedAt: new Date().toISOString(),
+    title: "Capitalization distribution",
+    totalMarketCapUsd: total,
+    coinsWithMarketCap: counted,
+    greenUsd: green,
+    yellowUsd: yellow,
+    redUsd: red,
+    otherUsd: other,
+    greenPct: pct(green),
+    yellowPct: pct(yellow),
+    redPct: pct(red),
+    otherPct: pct(other),
+  };
+
+  await writeJson(paths.stats, stats);
+  console.log(
+    `[stats] capitalization distribution: ` +
+      `total=$${Math.round(total).toLocaleString("en-US")} ` +
+      `green=${stats.greenPct.toFixed(2)}% ` +
+      `yellow=${stats.yellowPct.toFixed(2)}% ` +
+      `red=${stats.redPct.toFixed(2)}% ` +
+      `other=${stats.otherPct.toFixed(2)}%`
+  );
+  return stats;
 }
 
 function needsFirstAiCheck(statuses) {
@@ -665,7 +742,8 @@ async function main() {
   if (noAi) {
     await writeJson(paths.cache, cache);
     await persistCoins(rows, "final (--no-ai)");
-    // Slow CG github last, after coins.json is market-cap sorted.
+    // After market scrape, before CoinGecko github backfill.
+    await writeCapitalizationDistribution(rows);
     await backfillGithubFromCoingecko(rows, forcedBySymbol);
     console.log(`[done] ${rows.length} coins (markets only, no AI)`);
     return;
@@ -837,6 +915,8 @@ async function main() {
   console.log(`[ai] finished: checked=${aiDone} skipped=${aiSkipped} failed=${aiFailed}`);
   await writeJson(paths.cache, cache);
   await persistCoins(rows, "final");
+  // After market scrape (+ AI), before CoinGecko github backfill.
+  await writeCapitalizationDistribution(rows);
   // Slow CG github last — skip on --force (AI-only).
   if (!forceTicker) {
     await backfillGithubFromCoingecko(rows, forcedBySymbol);

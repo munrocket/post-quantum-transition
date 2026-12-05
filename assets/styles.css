@@ -194,6 +194,82 @@ h1 {
   line-height: 1.55;
 }
 
+.cap-dist {
+  flex: 0 1 15rem;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.cap-dist[hidden] {
+  display: none;
+}
+
+.cap-dist-title {
+  margin: 0;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cap-dist-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.cap-pie {
+  width: 7.25rem;
+  height: 7.25rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--bg-panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.cap-pie-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.cap-pie-legend li {
+  display: grid;
+  grid-template-columns: 0.7rem minmax(0, 1fr) auto;
+  column-gap: 0.45rem;
+  align-items: center;
+}
+
+.cap-pie-legend .legend-swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+}
+
+.cap-pie-legend .cap-pct {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  font-weight: 600;
+}
+
 .methodology-title {
   margin: 0 0 0.55rem;
   font-size: 0.72rem;
@@ -696,7 +772,8 @@ tr.fully-pq {
   }
 
   .status-legend,
-  .methodology {
+  .methodology,
+  .cap-dist {
     flex: 1 1 auto;
     width: 100%;
   }

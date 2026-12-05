@@ -800,6 +800,56 @@ function setSort(key) {
   render();
 }
 
+function formatPct(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return "—";
+  return `${n.toFixed(n >= 10 ? 1 : 2)}%`;
+}
+
+function renderCapDistribution(stats) {
+  const section = document.querySelector(".cap-dist");
+  const pie = document.getElementById("capPie");
+  const list = document.getElementById("capPieLegend");
+  if (!section || !pie || !list || !stats) return;
+
+  const slices = [
+    { key: "green", label: "Post-quantum", color: "#22c55e", pct: Number(stats.greenPct) || 0 },
+    { key: "yellow", label: "Planned / partial", color: "#eab308", pct: Number(stats.yellowPct) || 0 },
+    { key: "red", label: "Vulnerable", color: "#ef4444", pct: Number(stats.redPct) || 0 },
+  ].filter((s) => s.pct > 0.0001);
+
+  if (!slices.length) {
+    section.hidden = true;
+    return;
+  }
+
+  let cursor = 0;
+  const stops = [];
+  for (const slice of slices) {
+    const start = cursor;
+    cursor += slice.pct;
+    stops.push(`${slice.color} ${start}% ${cursor}%`);
+  }
+  if (cursor < 99.9) {
+    stops.push(`#334155 ${cursor}% 100%`);
+  }
+  pie.style.background = `conic-gradient(${stops.join(", ")})`;
+  pie.setAttribute(
+    "aria-label",
+    `Capitalization distribution: ${slices
+      .map((s) => `${s.label} ${formatPct(s.pct)}`)
+      .join(", ")}`
+  );
+
+  list.innerHTML = slices
+    .map(
+      (s) =>
+        `<li><span class="legend-swatch" style="background:${s.color}" aria-hidden="true"></span><span>${escapeHtml(s.label)}</span><span class="cap-pct">${escapeHtml(formatPct(s.pct))}</span></li>`
+    )
+    .join("");
+  section.hidden = false;
+}
+
 async function main() {
   readUrlState();
 
@@ -812,6 +862,13 @@ async function main() {
     if (exRes.ok) state.exchanges = await exRes.json();
   } catch {
     state.exchanges = {};
+  }
+
+  try {
+    const statsRes = await fetch("data/stats.json", { cache: "no-store" });
+    if (statsRes.ok) renderCapDistribution(await statsRes.json());
+  } catch {
+    /* optional */
   }
 
   const searchInput = document.getElementById("searchInput");
