@@ -47,6 +47,7 @@ AI runner is token hungry and script time consuming:
 * --skip=n, skip n tickers
 * --jobs=k, write concurrently with buckets in k tikers
 * --only-coingecko, GitHub backfill from CoinGecko only (reuse coins.json)
+* --update-favicon, force regenerate favicon from capitalization distribution (otherwise once / 30 days by `assets/favicon.svg` mtime)
 
 ## Repository layout
 

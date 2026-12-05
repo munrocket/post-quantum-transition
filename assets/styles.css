@@ -18,6 +18,7 @@
   --blue: #2563eb;
   --font-brand: "Syne", "Arial Black", sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-symbol: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 }
 
 * {
@@ -228,11 +229,18 @@ main,
   justify-content: center;
   width: 1.15rem;
   height: 1.15rem;
-  font-size: 1rem;
-  font-weight: 600;
+  font-family: var(--font-symbol);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1;
   -webkit-text-stroke: 0.35px currentColor;
   paint-order: stroke fill;
-  line-height: 1;
+}
+
+.legend-arrow.trend-na {
+  font-size: 0.85rem;
+  font-weight: 500;
+  -webkit-text-stroke: 0;
 }
 
 .cap-dist {
@@ -442,11 +450,11 @@ td {
   font-weight: 600;
 }
 
-/* Price Δ + GitHub: prior Inter look (pre–IBM Plex table body). */
+/* Price Δ + GitHub: symbol font (same as legend arrows). */
 #coinsTable .price-trend,
 #coinsTable .repo-star,
 #coinsTable .cell-na {
-  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-family: var(--font-symbol);
   font-weight: 500;
 }
 
@@ -908,7 +916,7 @@ tr:hover td {
 }
 
 .sort-marker {
-  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-family: var(--font-symbol);
   font-size: 0.85em;
   font-weight: 500;
   opacity: 0.85;

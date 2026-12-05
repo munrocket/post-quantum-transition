@@ -17,6 +17,10 @@ import {
   fillBaselinePricesFromCmcChart,
 } from "./providers/cmc-web.mjs";
 import { analyzeCoinWithXai } from "./providers/xai.mjs";
+import {
+  faviconNeedsMonthlyRefresh,
+  writeFaviconAssets,
+} from "./providers/favicon.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -276,9 +280,14 @@ function parseCliArgs(argv) {
   let forceTicker = null;
   let noAi = false;
   let onlyCoingecko = false;
+  let updateFavicon = false;
   let concurrency = DEFAULT_CONCURRENCY;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
+    if (arg === "--update-favicon") {
+      updateFavicon = true;
+      continue;
+    }
     if (arg === "--only-coingecko") {
       onlyCoingecko = true;
       continue;
@@ -345,7 +354,30 @@ function parseCliArgs(argv) {
       continue;
     }
   }
-  return { skip, skipMarkets, forceTicker, noAi, onlyCoingecko, concurrency };
+  return {
+    skip,
+    skipMarkets,
+    forceTicker,
+    noAi,
+    onlyCoingecko,
+    updateFavicon,
+    concurrency,
+  };
+}
+
+/** Cap-distribution pie → favicon.svg + favicon.ico */
+async function updateFaviconFromStats(stats, reason) {
+  if (!stats || typeof stats !== "object") {
+    console.log("[favicon] no stats — skip");
+    return false;
+  }
+  console.log(`[favicon] updating from capitalization distribution (${reason})`);
+  const written = await writeFaviconAssets(stats);
+  console.log(
+    `[favicon] wrote ${path.relative(root, written.svg)}, ` +
+      `${path.relative(root, written.ico)} (cache bust v=${written.version})`
+  );
+  return true;
 }
 
 function rowToAiCoin(row, forcedBySymbol) {
@@ -621,13 +653,35 @@ async function backfillGithubFromCoingecko(rows, forcedBySymbol) {
 
 async function main() {
   await loadDotEnv();
-  const { skip, skipMarkets, forceTicker, noAi, onlyCoingecko, concurrency } =
-    parseCliArgs(process.argv.slice(2));
+  const {
+    skip,
+    skipMarkets,
+    forceTicker,
+    noAi,
+    onlyCoingecko,
+    updateFavicon,
+    concurrency,
+  } = parseCliArgs(process.argv.slice(2));
   if (onlyCoingecko && (forceTicker || skipMarkets || noAi)) {
     throw new Error("Cannot combine --only-coingecko with --force / --skip / --no-ai");
   }
   if (noAi && forceTicker) {
     throw new Error("Cannot combine --no-ai with --force");
+  }
+
+  // Favicon refresh runs at the start (forced or once/month by mtime).
+  const faviconStale = await faviconNeedsMonthlyRefresh();
+  const needFavicon = updateFavicon || faviconStale;
+  if (needFavicon) {
+    const reason = updateFavicon ? "--update-favicon" : "mtime older than 30 days";
+    await updateFaviconFromStats(await readJson(paths.stats, null), reason);
+  } else {
+    console.log("[favicon] up to date (< 30 days), skip");
+  }
+  // Bare --update-favicon: regenerate icons and exit (no API keys).
+  if (updateFavicon && process.argv.slice(2).every((a) => a === "--update-favicon")) {
+    console.log("[done] favicon only");
+    return;
   }
 
   const forcedList = await readJson(paths.forced, { coins: [] });
@@ -957,7 +1011,11 @@ async function main() {
   await writeJson(paths.cache, cache);
   await persistCoins(rows, "final");
   // After market scrape (+ AI), before CoinGecko github backfill.
-  await writeCapitalizationDistribution(rows);
+  const stats = await writeCapitalizationDistribution(rows);
+  // Refresh favicon again with fresh stats when this run requested/needed it.
+  if (needFavicon) {
+    await updateFaviconFromStats(stats, "fresh stats");
+  }
   // Slow CG github last — skip on --force (AI-only).
   if (!forceTicker) {
     await backfillGithubFromCoingecko(rows, forcedBySymbol);

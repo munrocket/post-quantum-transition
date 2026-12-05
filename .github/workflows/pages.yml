@@ -14,6 +14,7 @@ on:
       - "assets/styles.css"
       - "assets/logo.svg"
       - "assets/favicon.svg"
+      - "favicon.ico"
       - "CNAME"
       - "data/**"
       - ".github/workflows/pages.yml"

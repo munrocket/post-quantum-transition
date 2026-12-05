@@ -580,6 +580,8 @@ function renderPager(total, pageCount) {
 
 function render() {
   const body = document.getElementById("coinsBody");
+  // Clearing rows collapses height and the browser clamps scroll upward.
+  const scrollY = window.scrollY;
   body.innerHTML = "";
 
   const visible = getVisibleCoins();
@@ -657,6 +659,8 @@ function render() {
     `;
     body.appendChild(tr);
   }
+
+  window.scrollTo(0, scrollY);
 }
 
 const TIP_SHOW_MS = 80;
