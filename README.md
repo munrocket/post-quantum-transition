@@ -34,8 +34,7 @@ Data pipeline:
 
 TTL rules:
 - top 1-100 + forced list: 7 days
-- top 101-200: 14 days
-- top 201-300: 21 days
+- top 101-300: 30 days
 
 ## Repository layout
 
@@ -56,18 +55,6 @@ TTL rules:
 3. Trigger first run:
    - `Actions` -> `Daily Data Update` -> `Run workflow`
 4. Deploy happens from `Deploy Pages` workflow after push/update.
-
-## Domain setup (`post-quantum-transition.dev`)
-
-In GitHub:
-- `Settings` -> `Pages` -> set custom domain `post-quantum-transition.dev`
-
-In DNS provider:
-- Apex `@`: GitHub Pages `A` records
-- `www`: `CNAME` to `<username>.github.io` (not a repository URL)
-
-After propagation:
-- Enable `Enforce HTTPS` in `Settings` -> `Pages`
 
 ## Contribution rules
 
