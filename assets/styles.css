@@ -131,15 +131,21 @@ select {
 
 table {
   border-collapse: collapse;
-  width: 100%;
+  width: max-content;
+  min-width: 100%;
 }
 
 th,
 td {
-  padding: 0.7rem;
+  padding: 0.55rem 0.55rem;
   border-bottom: 1px solid var(--line);
   text-align: left;
   white-space: nowrap;
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 0.95rem;
 }
 
 th {
@@ -211,31 +217,160 @@ tr.fully-pq {
 }
 
 .status {
+  appearance: none;
+  border: 0;
   border-radius: 8px;
-  padding: 0.4rem 1.1rem;
-  min-width: 8.5rem;
-  font-size: 0.9rem;
+  padding: 0.35rem 0.7rem;
+  min-width: 6.75rem;
+  font: inherit;
+  font-size: 0.85rem;
   font-weight: 600;
   display: inline-block;
   text-align: center;
-  letter-spacing: 0.02em;
-  cursor: help;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  color: inherit;
+}
+
+.updated-cell {
+  padding-right: 0.9rem;
 }
 
 .tip {
   position: fixed;
   z-index: 1000;
-  max-width: min(28rem, 90vw);
-  padding: 0.55rem 0.7rem;
+  width: min(20rem, calc(100vw - 1.5rem));
+  padding: 0.7rem 0.8rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 10px;
   background: #161616;
   color: var(--text);
-  font-size: 0.82rem;
-  line-height: 1.45;
-  white-space: pre-wrap;
+  font-size: 0.84rem;
+  line-height: 1.4;
   pointer-events: none;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.tip .detail-kicker,
+.detail-dialog .detail-kicker {
+  margin: 0 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tip .detail-result,
+.detail-dialog .detail-result {
+  margin: 0 0 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.tip .detail-why,
+.detail-dialog .detail-why {
+  margin: 0 0 0.55rem;
+  color: #d4d4d4;
+}
+
+.tip .detail-label,
+.detail-dialog .detail-label {
+  margin: 0 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tip .detail-sources ul,
+.detail-dialog .detail-sources ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.tip .detail-sources a,
+.detail-dialog .detail-sources a {
+  color: #93c5fd;
+}
+
+.tip .detail-meta,
+.detail-dialog .detail-meta {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.detail-dialog {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0;
+  width: min(24rem, calc(100vw - 1.5rem));
+  background: #121212;
+  color: var(--text);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.detail-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.detail-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-dialog-head h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.detail-close {
+  background: var(--bg-soft);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.detail-dialog-body {
+  padding: 0.9rem 1rem 1.1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  z-index: 2000;
+  background: #fff;
+  color: #000;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
 }
 
 .status-green {
@@ -323,7 +458,7 @@ tr.fully-pq {
   body,
   td,
   td *,
-  .tippable,
+  .detail-trigger,
   .status,
   .coin-name,
   .checked-link {
@@ -376,12 +511,23 @@ tr.fully-pq {
   .table-wrap {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
+    overflow-x: auto;
   }
 
   th,
   td {
-    padding: 0.45rem 0.35rem;
+    padding: 0.4rem 0.32rem;
     font-size: 0.78rem;
+  }
+
+  th:last-child,
+  td:last-child,
+  .updated-cell {
+    padding-right: 0.85rem;
+  }
+
+  .tip {
+    display: none !important;
   }
 
   .th-full,

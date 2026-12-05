@@ -15,9 +15,10 @@
     <link rel="stylesheet" href="assets/styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <header class="header">
       <div class="brand">
-        <img src="assets/logo.svg" alt="PQ Tracker logo" class="brand-logo" />
+        <img src="assets/logo.svg" alt="" class="brand-logo" width="56" height="56" />
         <div>
           <h1>Post-Quantum Transition Tracker</h1>
           <p class="subtitle">
@@ -30,15 +31,17 @@
         href="https://github.com/munrocket/post-quantum-transition"
         target="_blank"
         rel="noreferrer noopener"
-        aria-label="GitHub repository"
+        aria-label="Open GitHub repository (opens in a new tab)"
       >
         GitHub
       </a>
     </header>
 
-    <main>
-      <section class="controls">
-        <input id="searchInput" type="search" placeholder="Search coin" />
+    <main id="main">
+      <section class="controls" aria-label="Filter coins">
+        <label class="sr-only" for="searchInput">Search coin</label>
+        <input id="searchInput" type="search" placeholder="Search coin" autocomplete="off" />
+        <label class="sr-only" for="statusFilter">Filter by status</label>
         <select id="statusFilter">
           <option value="all">All statuses</option>
           <option value="post-quantum">Only post-quantum</option>
@@ -47,17 +50,21 @@
         </select>
       </section>
 
-      <section class="table-wrap">
+      <section class="table-wrap" tabindex="0" aria-label="Scrollable coin readiness table">
         <table id="coinsTable">
+          <caption class="sr-only">
+            Post-quantum readiness for coins by signatures, addresses, and transactions.
+            On desktop, hover a status for details. On mobile, tap a status to open details.
+          </caption>
           <thead>
             <tr>
-              <th class="sortable" data-sort="coin"><span class="th-full">Coin</span><span class="th-short">Coin</span></th>
-              <th class="sortable" data-sort="marketCap"><span class="th-full">Market Cap</span><span class="th-short">MCap</span></th>
-              <th class="sortable" data-sort="signatures"><span class="th-full">Signatures</span><span class="th-short">Sign</span></th>
-              <th class="sortable" data-sort="addresses"><span class="th-full">Addresses</span><span class="th-short">Addr</span></th>
-              <th class="sortable" data-sort="transactions"><span class="th-full">Transactions</span><span class="th-short">Tx</span></th>
-              <th class="sortable" data-sort="github"><span class="th-full">GitHub</span><span class="th-short">GH</span></th>
-              <th class="sortable" data-sort="lastChecked"><span class="th-full">Updated</span><span class="th-short">Upd</span></th>
+              <th scope="col" class="sortable" data-sort="coin" aria-sort="none"><span class="th-full">Coin</span><span class="th-short">Coin</span></th>
+              <th scope="col" class="sortable" data-sort="marketCap" aria-sort="none"><span class="th-full">Market Cap</span><span class="th-short">MCap</span></th>
+              <th scope="col" class="sortable" data-sort="signatures" aria-sort="none"><span class="th-full">Signatures</span><span class="th-short">Sign</span></th>
+              <th scope="col" class="sortable" data-sort="addresses" aria-sort="none"><span class="th-full">Addresses</span><span class="th-short">Addr</span></th>
+              <th scope="col" class="sortable" data-sort="transactions" aria-sort="none"><span class="th-full">Transactions</span><span class="th-short">Tx</span></th>
+              <th scope="col" class="sortable" data-sort="github" aria-sort="none"><span class="th-full">GitHub</span><span class="th-short">GH</span></th>
+              <th scope="col" class="sortable" data-sort="lastChecked" aria-sort="none"><span class="th-full">Updated</span><span class="th-short">Upd</span></th>
             </tr>
           </thead>
           <tbody id="coinsBody"></tbody>
@@ -67,12 +74,17 @@
     </main>
 
     <footer class="footer">
-      <p>
-        Sources: CoinMarketCap, xAI.
-      </p>
+      <p>Sources: CoinMarketCap, xAI.</p>
     </footer>
 
-    <div id="tip" class="tip" hidden></div>
+    <div id="tip" class="tip" role="tooltip" hidden></div>
+    <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailDialogTitle">
+      <div class="detail-dialog-head">
+        <h2 id="detailDialogTitle">Details</h2>
+        <button type="button" id="detailDialogClose" class="detail-close" aria-label="Close details">Close</button>
+      </div>
+      <div id="detailDialogBody" class="detail-dialog-body"></div>
+    </dialog>
     <script type="module" src="assets/app.js"></script>
   </body>
 </html>

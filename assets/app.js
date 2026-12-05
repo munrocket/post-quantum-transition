@@ -94,15 +94,27 @@ function exchangeUrl(shortname) {
   return state.exchanges[shortname]?.url || null;
 }
 
-function marketsHint(coin) {
+function marketsDetail(coin) {
   const list = marketsFor(coin);
-  if (!list.length) return "No buy markets listed yet.";
-  const lines = ["Buy on:"];
-  for (const slug of list) {
-    lines.push(`• ${exchangeLabel(slug)}`);
+  if (!list.length) {
+    return {
+      title: "Buy markets",
+      result: "No buy markets listed yet.",
+      why: "",
+      sources: [],
+      checked: "",
+    };
   }
-  lines.push(`Click → open ${exchangeLabel(list[0])}`);
-  return lines.join("\n");
+  return {
+    title: "Buy markets",
+    result: `Open ${exchangeLabel(list[0])}`,
+    why: list.map((slug) => exchangeLabel(slug)).slice(0, 5).join(", "),
+    sources: list
+      .map((slug) => exchangeUrl(slug))
+      .filter(Boolean)
+      .slice(0, 3),
+    checked: "",
+  };
 }
 
 function forceIssueUrl(coin) {
@@ -125,12 +137,15 @@ function forceIssueUrl(coin) {
   return `https://github.com/${GITHUB_REPO}/issues/new?${params.toString()}`;
 }
 
-function forceHint(coin) {
+function forceDetail(coin) {
   const sym = String(coin.symbol || "").toUpperCase();
-  return [
-    "Click to open a GitHub issue with:",
-    `node scripts/update-data.mjs --force=${sym}`,
-  ].join("\n");
+  return {
+    title: "Request recheck",
+    result: `Open a GitHub issue for ${sym}`,
+    why: `Suggests: node scripts/update-data.mjs --force=${sym}`,
+    sources: [],
+    checked: "",
+  };
 }
 
 function formatDate(value) {
@@ -203,22 +218,74 @@ function escapeAttr(value) {
     .replace(/>/g, "&gt;");
 }
 
-function statusHint(label, statusObj) {
-  if (isUnchecked(statusObj)) return `${label}: No AI check yet.`;
-  const vis = statusVisual(statusObj);
-  const lines = [`${label}`];
-  if (vis.kind === "post-quantum") {
-    lines.push("Result: post-quantum in production.");
-  } else if (vis.kind === "planned") {
-    lines.push(`Result: not post-quantum yet; planned ${statusObj.plannedDate}.`);
-  } else {
-    lines.push("Result: not post-quantum yet.");
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function truncateText(value, max = 160) {
+  const text = String(value || "").replace(/\s+/g, " ").trim();
+  if (text.length <= max) return text;
+  return `${text.slice(0, max - 1).trim()}…`;
+}
+
+function statusDetail(label, statusObj) {
+  if (isUnchecked(statusObj)) {
+    return {
+      title: label,
+      result: "Not checked yet",
+      why: "",
+      sources: [],
+      checked: "",
+    };
   }
-  if (statusObj.nore) lines.push(`Why: ${statusObj.nore}`);
-  const sources = (statusObj.sources || []).filter(Boolean);
-  if (sources.length) lines.push(`Sources: ${sources.join(" · ")}`);
-  if (statusObj.checkedAt) lines.push(`Checked: ${formatDate(statusObj.checkedAt)}`);
-  return lines.join("\n");
+  const vis = statusVisual(statusObj);
+  let result = "Not post-quantum yet";
+  if (vis.kind === "post-quantum") result = "Post-quantum in production";
+  else if (vis.kind === "planned") {
+    result = `Planned ${statusObj.plannedDate || ""}`.trim();
+  }
+  return {
+    title: label,
+    result,
+    why: truncateText(statusObj.nore || "", 160),
+    sources: (statusObj.sources || []).filter(Boolean).slice(0, 3),
+    checked: statusObj.checkedAt ? formatDate(statusObj.checkedAt) : "",
+  };
+}
+
+function statusAriaLabel(label, statusObj) {
+  const d = statusDetail(label, statusObj);
+  const parts = [`${d.title}: ${d.result}`];
+  if (d.why) parts.push(d.why);
+  return parts.join(". ");
+}
+
+function detailHtml(detail) {
+  const sourceLinks = (detail.sources || [])
+    .map((url) => {
+      let host = url;
+      try {
+        host = new URL(url).hostname.replace(/^www\./, "");
+      } catch {
+        /* keep raw */
+      }
+      return `<li><a href="${escapeAttr(url)}" target="_blank" rel="noreferrer noopener">${escapeHtml(host)}</a></li>`;
+    })
+    .join("");
+  return `
+    <p class="detail-kicker">${escapeHtml(detail.title)}</p>
+    <p class="detail-result">${escapeHtml(detail.result)}</p>
+    ${detail.why ? `<p class="detail-why">${escapeHtml(detail.why)}</p>` : ""}
+    ${
+      sourceLinks
+        ? `<div class="detail-sources"><p class="detail-label">Sources</p><ul>${sourceLinks}</ul></div>`
+        : ""
+    }
+    ${detail.checked ? `<p class="detail-meta">Updated ${escapeHtml(detail.checked)}</p>` : ""}
+  `;
 }
 
 function fieldKinds(coin) {
@@ -319,14 +386,29 @@ function getVisibleCoins() {
 function updateSortHeaders() {
   for (const th of document.querySelectorAll("th.sortable")) {
     const key = th.dataset.sort;
-    th.classList.toggle("sorted", key === state.sortKey);
-    th.dataset.dir = key === state.sortKey ? state.sortDir : "";
+    const active = key === state.sortKey;
+    th.classList.toggle("sorted", active);
+    th.dataset.dir = active ? state.sortDir : "";
+    th.setAttribute(
+      "aria-sort",
+      active ? (state.sortDir === "asc" ? "ascending" : "descending") : "none"
+    );
+    const labelEl = th.querySelector(".th-full") || th;
+    const label = (labelEl.textContent || key).trim();
+    th.setAttribute(
+      "aria-label",
+      active
+        ? `Sort by ${label}, currently ${state.sortDir === "asc" ? "ascending" : "descending"}. Activate to reverse.`
+        : `Sort by ${label}`
+    );
+    th.tabIndex = 0;
     const arrow =
-      key === state.sortKey ? (state.sortDir === "asc" ? " ▲" : " ▼") : " ↕";
+      active ? (state.sortDir === "asc" ? " ▲" : " ▼") : " ↕";
     let marker = th.querySelector(".sort-marker");
     if (!marker) {
       marker = document.createElement("span");
       marker.className = "sort-marker";
+      marker.setAttribute("aria-hidden", "true");
       th.appendChild(marker);
     }
     marker.textContent = arrow;
@@ -385,17 +467,22 @@ function render() {
     const logo = coin.logoPath || "assets/logo.svg";
     const gh = coin.githubUrl;
     const ghCell = gh
-      ? `<a class="repo-star tippable" href="${escapeAttr(gh)}" target="_blank" rel="noreferrer noopener" data-tip="${escapeAttr(gh)}" aria-label="GitHub repository">★</a>`
-      : `<span class="meta">—</span>`;
+      ? `<a class="repo-star" href="${escapeAttr(gh)}" target="_blank" rel="noreferrer noopener" aria-label="GitHub repository for ${escapeAttr(coin.name)} (opens in a new tab)">★</a>`
+      : `<span class="meta" aria-label="No GitHub link">—</span>`;
     const buyMarkets = marketsFor(coin);
     const firstBuyUrl = buyMarkets.length ? exchangeUrl(buyMarkets[0]) : null;
-    const buyCls = buyMarkets.length ? "tippable market-buy" : "tippable";
+    const marketDetail = marketsDetail(coin);
+    const buyCls = buyMarkets.length ? "detail-trigger market-buy" : "detail-trigger";
     const buyAttrs = firstBuyUrl
-      ? ` data-buy-url="${escapeAttr(firstBuyUrl)}" data-tip="${escapeAttr(marketsHint(coin))}" role="link" tabindex="0"`
-      : ` data-tip="${escapeAttr(marketsHint(coin))}"`;
+      ? ` data-buy-url="${escapeAttr(firstBuyUrl)}" data-detail='${escapeAttr(JSON.stringify(marketDetail))}' role="link" tabindex="0" aria-label="${escapeAttr(`${coin.name} market cap. ${marketDetail.result}`)}"`
+      : ` data-detail='${escapeAttr(JSON.stringify(marketDetail))}' tabindex="0" aria-label="${escapeAttr(`${coin.name}. ${marketDetail.result}`)}"`;
     const sym = String(coin.symbol || "").toUpperCase();
     const checkedFull = formatDate(coin.lastCheckedAt);
     const checkedShort = formatDateShort(coin.lastCheckedAt);
+    const force = forceDetail(coin);
+    const sigDetail = statusDetail("Signatures", coin.signatures);
+    const addrDetail = statusDetail("Addresses", coin.addresses);
+    const txDetail = statusDetail("Transactions", coin.transactions);
     tr.innerHTML = `
       <td>
         <span class="coin-cell">
@@ -407,11 +494,11 @@ function render() {
         </span>
       </td>
       <td><span class="market-cap ${buyCls}"${buyAttrs}>${formatCap(coin.marketCapUsd)}</span></td>
-      <td><span class="status tippable ${sig.cls}" data-tip="${escapeAttr(statusHint("Signatures", coin.signatures))}">${dualText(sig.text, sig.short)}</span></td>
-      <td><span class="status tippable ${addr.cls}" data-tip="${escapeAttr(statusHint("Addresses", coin.addresses))}">${dualText(addr.text, addr.short)}</span></td>
-      <td><span class="status tippable ${tx.cls}" data-tip="${escapeAttr(statusHint("Transactions", coin.transactions))}">${dualText(tx.text, tx.short)}</span></td>
+      <td><button type="button" class="status detail-trigger ${sig.cls}" data-detail='${escapeAttr(JSON.stringify(sigDetail))}' aria-label="${escapeAttr(statusAriaLabel("Signatures", coin.signatures))}">${dualText(sig.text, sig.short)}</button></td>
+      <td><button type="button" class="status detail-trigger ${addr.cls}" data-detail='${escapeAttr(JSON.stringify(addrDetail))}' aria-label="${escapeAttr(statusAriaLabel("Addresses", coin.addresses))}">${dualText(addr.text, addr.short)}</button></td>
+      <td><button type="button" class="status detail-trigger ${tx.cls}" data-detail='${escapeAttr(JSON.stringify(txDetail))}' aria-label="${escapeAttr(statusAriaLabel("Transactions", coin.transactions))}">${dualText(tx.text, tx.short)}</button></td>
       <td class="github-cell">${ghCell}</td>
-      <td><a class="checked-link tippable" href="${escapeAttr(forceIssueUrl(coin))}" target="_blank" rel="noreferrer noopener" data-tip="${escapeAttr(forceHint(coin))}">${dualText(checkedFull, checkedShort)}</a></td>
+      <td class="updated-cell"><a class="checked-link detail-trigger" href="${escapeAttr(forceIssueUrl(coin))}" target="_blank" rel="noreferrer noopener" data-detail='${escapeAttr(JSON.stringify(force))}' aria-label="${escapeAttr(`Last updated ${checkedFull}. ${force.result}`)}">${dualText(checkedFull, checkedShort)}</a></td>
     `;
     body.appendChild(tr);
   }
@@ -419,19 +506,31 @@ function render() {
 
 const TIP_SHOW_MS = 80;
 let tipTimer = null;
+let tipAnchor = null;
+
+function parseDetail(el) {
+  const raw = el?.getAttribute("data-detail");
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
 
 function hideTip() {
   clearTimeout(tipTimer);
   tipTimer = null;
+  tipAnchor = null;
   const tip = document.getElementById("tip");
   if (!tip) return;
   tip.hidden = true;
-  tip.textContent = "";
+  tip.innerHTML = "";
 }
 
 function placeTip(tip, clientX, clientY) {
-  const pad = 12;
   tip.hidden = false;
+  const pad = 12;
   const rect = tip.getBoundingClientRect();
   let left = clientX + pad;
   let top = clientY + pad;
@@ -445,36 +544,90 @@ function placeTip(tip, clientX, clientY) {
   tip.style.top = `${Math.max(8, top)}px`;
 }
 
-function bindFastTips() {
+function preferDialog() {
+  return window.matchMedia("(max-width: 820px), (hover: none)").matches;
+}
+
+function openDetailDialog(detail) {
+  const dialog = document.getElementById("detailDialog");
+  const body = document.getElementById("detailDialogBody");
+  const title = document.getElementById("detailDialogTitle");
+  if (!dialog || !body || !detail) return;
+  hideTip();
+  if (title) title.textContent = detail.title || "Details";
+  body.innerHTML = detailHtml(detail);
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open", "");
+}
+
+function closeDetailDialog() {
+  const dialog = document.getElementById("detailDialog");
+  if (!dialog) return;
+  if (typeof dialog.close === "function") dialog.close();
+  else dialog.removeAttribute("open");
+}
+
+function bindDetails() {
   const tip = document.getElementById("tip");
-  if (!tip) return;
+  const dialog = document.getElementById("detailDialog");
+  const closeBtn = document.getElementById("detailDialogClose");
 
   document.addEventListener("pointerover", (e) => {
-    const el = e.target.closest?.(".tippable");
+    if (preferDialog()) return;
+    const el = e.target.closest?.(".detail-trigger");
     if (!el) return;
-    const text = el.getAttribute("data-tip");
-    if (!text) return;
+    const detail = parseDetail(el);
+    if (!detail) return;
+    tipAnchor = el;
     clearTimeout(tipTimer);
     tipTimer = setTimeout(() => {
-      tip.textContent = text;
+      if (!tip || tipAnchor !== el) return;
+      tip.innerHTML = detailHtml(detail);
       placeTip(tip, e.clientX, e.clientY);
     }, TIP_SHOW_MS);
   });
 
   document.addEventListener("pointermove", (e) => {
-    const el = e.target.closest?.(".tippable");
-    if (!el || tip.hidden) return;
+    if (preferDialog() || !tip || tip.hidden) return;
+    const el = e.target.closest?.(".detail-trigger");
+    if (!el || el !== tipAnchor) return;
     placeTip(tip, e.clientX, e.clientY);
   });
 
   document.addEventListener("pointerout", (e) => {
-    const el = e.target.closest?.(".tippable");
-    if (!el) return;
-    const next = e.relatedTarget?.closest?.(".tippable");
+    if (preferDialog()) return;
+    const el = e.target.closest?.(".detail-trigger");
+    if (!el || el !== tipAnchor) return;
+    const next = e.relatedTarget?.closest?.(".detail-trigger");
     if (next === el) return;
     hideTip();
   });
 
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest?.(".detail-trigger");
+    if (!el) return;
+    const detail = parseDetail(el);
+    if (!detail) return;
+
+    // Mobile / touch: dialog instead of hover tip
+    if (preferDialog()) {
+      if (el.classList.contains("market-buy") && el.getAttribute("data-buy-url")) {
+        // Keep market open on explicit buy control; still allow status dialogs.
+        return;
+      }
+      if (el.tagName === "A" && el.classList.contains("checked-link")) {
+        // Updated link still opens issue; details available via status buttons.
+        return;
+      }
+      e.preventDefault();
+      openDetailDialog(detail);
+    }
+  });
+
+  closeBtn?.addEventListener("click", closeDetailDialog);
+  dialog?.addEventListener("click", (e) => {
+    if (e.target === dialog) closeDetailDialog();
+  });
   document.addEventListener("scroll", hideTip, true);
 }
 
@@ -538,6 +691,11 @@ async function main() {
 
   for (const th of document.querySelectorAll("th.sortable")) {
     th.addEventListener("click", () => setSort(th.dataset.sort));
+    th.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      setSort(th.dataset.sort);
+    });
   }
 
   window.addEventListener("popstate", () => {
@@ -545,7 +703,7 @@ async function main() {
     render();
   });
 
-  bindFastTips();
+  bindDetails();
   bindMarketBuyClicks();
   render();
 }
