@@ -1,4 +1,4 @@
-# Post-Quantum Transition Tracker
+# Post-Quantum Transition Critic
 
 `post-quantum-transition.dev` is a static GitHub Pages website that tracks blockchain post-quantum transition readiness.
 

@@ -1,15 +1,76 @@
 const PAGE_SIZE = 100;
 const GITHUB_REPO = "munrocket/post-quantum-transition";
+const SORT_KEYS = new Set([
+  "coin",
+  "marketCap",
+  "signatures",
+  "addresses",
+  "transactions",
+  "github",
+  "lastChecked",
+]);
 
 const state = {
   coins: [],
   exchanges: {},
   search: "",
   filter: "all",
-  sortKey: "marketCap",
-  sortDir: "desc",
+  sortKey: "signatures",
+  sortDir: "asc",
   page: 1,
 };
+
+function pageRangeLabel(page) {
+  const start = (page - 1) * PAGE_SIZE + 1;
+  const end = page * PAGE_SIZE;
+  return `${start}-${end}`;
+}
+
+function pageFromRangeLabel(label) {
+  const m = String(label || "").match(/^(\d+)-(\d+)$/);
+  if (!m) return null;
+  const start = Number(m[1]);
+  const end = Number(m[2]);
+  if (!Number.isFinite(start) || !Number.isFinite(end)) return null;
+  if (start < 1 || end !== start + PAGE_SIZE - 1) return null;
+  if ((start - 1) % PAGE_SIZE !== 0) return null;
+  return (start - 1) / PAGE_SIZE + 1;
+}
+
+function defaultSortDir(key) {
+  if (key === "coin" || key === "lastChecked") return "asc";
+  if (key === "signatures" || key === "addresses" || key === "transactions") {
+    return "asc";
+  }
+  if (key === "github") return "desc";
+  return "desc";
+}
+
+function readUrlState() {
+  const params = new URLSearchParams(window.location.search);
+  const sort = params.get("sort");
+  if (SORT_KEYS.has(sort)) state.sortKey = sort;
+
+  const dir = params.get("dir");
+  if (dir === "asc" || dir === "desc") state.sortDir = dir;
+  else state.sortDir = defaultSortDir(state.sortKey);
+
+  const page = pageFromRangeLabel(params.get("page"));
+  if (page) state.page = page;
+}
+
+function writeUrlState() {
+  const params = new URLSearchParams(window.location.search);
+  params.set("page", pageRangeLabel(state.page));
+  params.set("sort", state.sortKey);
+  params.set("dir", state.sortDir);
+
+  const next = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
+  const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (next !== current) {
+    history.replaceState(null, "", next);
+  }
+}
 
 function formatCap(value) {
   if (value == null) return "n/a";
@@ -269,6 +330,7 @@ function render() {
   const start = (state.page - 1) * PAGE_SIZE;
   const pageCoins = visible.slice(start, start + PAGE_SIZE);
 
+  writeUrlState();
   updateSortHeaders();
   renderPager(visible.length, pageCount);
 
@@ -394,21 +456,15 @@ function setSort(key) {
     state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
   } else {
     state.sortKey = key;
-    state.sortDir = key === "coin" || key === "lastChecked" ? "asc" : "desc";
-    if (key === "signatures" || key === "addresses" || key === "transactions") {
-      // Fully green first, then best status for that column.
-      state.sortDir = "asc";
-    }
-    if (key === "github") {
-      // Fully PQ first, then coins with a GitHub link.
-      state.sortDir = "desc";
-    }
+    state.sortDir = defaultSortDir(key);
   }
   state.page = 1;
   render();
 }
 
 async function main() {
+  readUrlState();
+
   const coinsRes = await fetch("data/coins.json", { cache: "no-store" });
   if (!coinsRes.ok) throw new Error(`HTTP ${coinsRes.status} for data/coins.json`);
   state.coins = await coinsRes.json();
@@ -436,6 +492,11 @@ async function main() {
   for (const th of document.querySelectorAll("th.sortable")) {
     th.addEventListener("click", () => setSort(th.dataset.sort));
   }
+
+  window.addEventListener("popstate", () => {
+    readUrlState();
+    render();
+  });
 
   bindFastTips();
   bindMarketBuyClicks();

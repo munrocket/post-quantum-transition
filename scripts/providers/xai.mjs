@@ -61,7 +61,7 @@ Schema:
 
 Rules:
 - Consider post-quantum ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS etc.
-- Consider not post-quantum SHA, RSA, ECDSA, Ed25519, X25519, AES, ChaCha20 etc.
+- Consider not post-quantum SHA, RSA, ECDSA, Ed25519, X25519, AES, ChaCha20, SHA3-256, SHA3-512, SHAKE-256 etc. Everything with factoring primes or discrete logarithms.
 - Use recent public information and include source URLs for each field.
 - If you find an announced migration date, set plannedDate.
 - status yes means already post-quantum in production for this field.
@@ -95,13 +95,28 @@ Rules:
   );
 
   const content = extractOutputText(body);
+  const citations = collectCitations(body);
   if (logExchange) {
-    console.log(`[ai] reply ${coin.symbol}:\n${content || "(empty)"}\n`);
+    console.log(`[ai] reply ${coin.symbol} (extracted):\n${content || "(empty)"}\n`);
+    if (citations.length) {
+      console.log(`[ai] citations ${coin.symbol}:\n${citations.map((u) => `- ${u}`).join("\n")}\n`);
+    }
+    console.log(
+      `[ai] raw ${coin.symbol}:\n${JSON.stringify(body, null, 2)}\n`
+    );
   }
   if (!content) throw new Error("Missing xAI message content");
-  const parsed = extractJson(content);
+  let parsed;
+  try {
+    parsed = extractJson(content);
+  } catch (err) {
+    if (logExchange) {
+      console.error(`[ai] parse failed ${coin.symbol}: ${err.message}`);
+    }
+    throw err;
+  }
   const checkedAt = new Date().toISOString();
-  const fallbackSources = collectCitations(body);
+  const fallbackSources = citations;
 
   const shape = (v) => {
     const sources = Array.isArray(v?.sources) ? v.sources.filter(Boolean) : [];

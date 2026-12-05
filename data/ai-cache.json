@@ -13320,45 +13320,45 @@
   "minima": {
     "signatures": {
       "status": "yes",
-      "nore": "Production since mainnet (March 2023) uses Winternitz one-time signatures (WOTS, w=8) over SHA3-256, a hash-based scheme; no ECC/RSA and no migration planned.",
-      "checkedAt": "2026-12-05T03:12:53.379Z",
+      "nore": "Production since March 2023 mainnet: Winternitz OTS (w=8) over SHA3-256, many-time via a Merkle tree of one-time keys (TreeKey/MSS), the same hash-based family as XMSS/LMS. No ECC or RSA spend signatures.",
+      "checkedAt": "2026-12-05T10:25:12.202Z",
       "sources": [
         "https://docs.minima.global/docs/learn/quantum-security",
-        "https://docs.minima.global/docs/core/minimawhitepaper/quantumsecure",
-        "https://minimaglobal.substack.com/p/the-quantum-reckoning-has-a-deadline",
-        "https://docs.minima.global/docs/development/terminal-commands",
-        "https://winternitz.io/",
-        "https://minimaverse.com/protocol"
+        "https://github.com/minima-global/Minima/blob/master/src/org/minima/objects/keys/Winternitz.java",
+        "https://github.com/minima-global/Minima/blob/master/src/org/minima/objects/keys/TreeKey.java",
+        "https://github.com/sea212/winternitz-one-time-signature",
+        "https://docs.minima.global/docs/development/layer1/coinflip",
+        "https://docs.vite.org/vite-basics/cryptography/signing/"
       ]
     },
     "addresses": {
       "status": "yes",
-      "nore": "Addresses are hashes of MiniScript (SHA3-256), not elliptic-curve keys; spend authority is WOTS/Merkle public keys. Hash-based addresses have been live since genesis.",
-      "checkedAt": "2026-12-05T03:12:53.379Z",
+      "nore": "Addresses are hashes of scripts that lock to a 32-byte WOTS Merkle-root public key (SIGNEDBY), not an ECC or RSA key. No migration date announced.",
+      "checkedAt": "2026-12-05T10:25:12.202Z",
       "sources": [
         "https://docs.minima.global/docs/core/minimawhitepaper/smartcontractstokensandtransactions",
-        "https://docs.minima.global/docs/learn/glossary",
-        "https://minimaglobal.substack.com/p/the-quantum-reckoning-has-a-deadline",
-        "https://docs.minima.global/docs/development/terminal-commands",
-        "https://winternitz.io/",
-        "https://minimaverse.com/protocol"
+        "https://github.com/minima-global/Minima/blob/master/src/org/minima/objects/keys/TreeKeyNode.java",
+        "https://github.com/sea212/winternitz-one-time-signature",
+        "https://docs.minima.global/docs/development/layer1/coinflip",
+        "https://docs.vite.org/vite-basics/cryptography/signing/",
+        "https://www.cs.cmu.edu/afs/cs/project/cmcl/link.nectar/member/hzhang/afs/rfc/authors/rfc8391-auth48diff.html"
       ]
     },
     "transactions": {
       "status": "yes",
-      "nore": "Every mainnet transaction is signed with WOTS and committed via SHA3-256 TxPoW; Quantum Alliance rates transactions post-quantum. No PQ migration date.",
-      "checkedAt": "2026-12-05T03:12:53.379Z",
+      "nore": "Transaction spends are authorized by WOTS/TreeKey signatures in production; tx hashes use SHA3-256. No discrete-log signature on chain authorization. Maxima messaging is out of scope and not claimed PQ.",
+      "checkedAt": "2026-12-05T10:25:12.202Z",
       "sources": [
-        "https://quantumalliance.foundation/registry/blockchains/minima/",
-        "https://docs.minima.global/docs/learn/quantum-security",
+        "https://docs.minima.global/docs/core/minimawhitepaper/quantumsecure",
         "https://minimaglobal.substack.com/p/the-quantum-reckoning-has-a-deadline",
-        "https://docs.minima.global/docs/development/terminal-commands",
-        "https://winternitz.io/",
-        "https://minimaverse.com/protocol"
+        "https://github.com/sea212/winternitz-one-time-signature",
+        "https://docs.minima.global/docs/development/layer1/coinflip",
+        "https://docs.vite.org/vite-basics/cryptography/signing/",
+        "https://www.cs.cmu.edu/afs/cs/project/cmcl/link.nectar/member/hzhang/afs/rfc/authors/rfc8391-auth48diff.html"
       ]
     },
-    "lastCheckedAt": "2026-12-05T03:12:53.379Z",
-    "lastForcedAt": "2026-12-05T03:12:53.379Z"
+    "lastCheckedAt": "2026-12-05T10:25:12.202Z",
+    "lastForcedAt": "2026-12-05T10:25:12.203Z"
   },
   "mova": {
     "signatures": {
