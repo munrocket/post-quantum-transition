@@ -1,4 +1,4 @@
-# Post-Quantum Transition Critic
+# Post-Quantum Coin Market Cap
 
 `pqcmc.com` is a static GitHub Pages website that tracks blockchain post-quantum transition readiness.
 
