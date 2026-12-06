@@ -16,6 +16,8 @@ on:
       - "assets/favicon.svg"
       - "favicon.ico"
       - "CNAME"
+      - "robots.txt"
+      - "sitemap.xml"
       - "data/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -56,6 +58,8 @@ jobs:
           cp -R assets public/assets
           cp -R data public/data
           cp favicon.ico public/favicon.ico
+          cp robots.txt public/robots.txt
+          cp sitemap.xml public/sitemap.xml
           # Keep custom domain pinned for GitHub Pages (Actions publish)
           cp CNAME public/CNAME
           # Bust browser/CDN cache for CSS/JS/JSON (data-cache + ?v=) on every deploy

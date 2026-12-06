@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Prefer the HTML app; skip bulky generated JSON for crawlers
+Disallow: /data/ai.json
+Disallow: /data/markets.json
+
+Sitemap: https://pqcmc.com/sitemap.xml
+Host: https://pqcmc.com
