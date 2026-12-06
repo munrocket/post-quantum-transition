@@ -10,16 +10,34 @@ const SORT_KEYS = new Set([
   "github",
   "lastChecked",
 ]);
+/** URL short names (th-short); `$` → `price` for a clean query value. */
+const SORT_URL = {
+  coin: "coin",
+  marketCap: "mcap",
+  signatures: "sign",
+  addresses: "addr",
+  transactions: "tx",
+  priceTrend: "price",
+  github: "gh",
+  lastChecked: "upd",
+};
+const SORT_FROM_URL = Object.fromEntries(
+  Object.entries(SORT_URL).map(([key, short]) => [short, key])
+);
 const PRICE_FLAT_PCT = 3;
+
+const DEFAULT_SORT_KEY = "signatures";
+const DEFAULT_SORT_DIR = "asc";
+const DEFAULT_PAGE = 1;
 
 const state = {
   coins: [],
   exchanges: {},
   search: "",
   filter: "all",
-  sortKey: "signatures",
-  sortDir: "asc",
-  page: 1,
+  sortKey: DEFAULT_SORT_KEY,
+  sortDir: DEFAULT_SORT_DIR,
+  page: DEFAULT_PAGE,
 };
 
 function pageRangeLabel(page) {
@@ -122,26 +140,61 @@ function priceTrendDetail(coin) {
   };
 }
 
+function parseSortParam(raw) {
+  if (!raw) return null;
+  const m = String(raw).trim().match(/^([a-zA-Z$]+)(?:-(up|down))?$/i);
+  if (!m) return null;
+  const short = m[1].toLowerCase() === "$" ? "price" : m[1].toLowerCase();
+  const key = SORT_FROM_URL[short] || (SORT_KEYS.has(m[1]) ? m[1] : null);
+  if (!key) return null;
+  let dir = null;
+  if (m[2]) dir = m[2].toLowerCase() === "up" ? "asc" : "desc";
+  return { key, dir };
+}
+
+function sortParamValue(key, dir) {
+  const short = SORT_URL[key] || key;
+  return `${short}-${dir === "asc" ? "up" : "down"}`;
+}
+
 function readUrlState() {
   const params = new URLSearchParams(window.location.search);
-  const sort = params.get("sort");
-  if (SORT_KEYS.has(sort)) state.sortKey = sort;
+  const parsed = parseSortParam(params.get("sort"));
+  if (parsed) {
+    state.sortKey = parsed.key;
+    if (parsed.dir) state.sortDir = parsed.dir;
+    else {
+      const legacyDir = params.get("dir");
+      if (legacyDir === "asc" || legacyDir === "desc") state.sortDir = legacyDir;
+      else state.sortDir = defaultSortDir(state.sortKey);
+    }
+  } else {
+    state.sortKey = DEFAULT_SORT_KEY;
+    state.sortDir = DEFAULT_SORT_DIR;
+  }
 
-  const dir = params.get("dir");
-  if (dir === "asc" || dir === "desc") state.sortDir = dir;
-  else state.sortDir = defaultSortDir(state.sortKey);
-
-  const page = pageFromRangeLabel(params.get("page"));
-  if (page) state.page = page;
+  const page = pageFromRangeLabel(params.get("line") || params.get("page"));
+  state.page = page || DEFAULT_PAGE;
 }
 
 function writeUrlState() {
-  const params = new URLSearchParams(window.location.search);
-  params.set("page", pageRangeLabel(state.page));
-  params.set("sort", state.sortKey);
-  params.set("dir", state.sortDir);
+  const prev = new URLSearchParams(window.location.search);
+  const params = new URLSearchParams();
+  const isDefaultSort =
+    state.sortKey === DEFAULT_SORT_KEY && state.sortDir === DEFAULT_SORT_DIR;
+  if (!isDefaultSort) {
+    params.set("sort", sortParamValue(state.sortKey, state.sortDir));
+  }
+  if (state.page !== DEFAULT_PAGE) {
+    params.set("line", pageRangeLabel(state.page));
+  }
+  for (const [key, value] of prev) {
+    if (key === "sort" || key === "line" || key === "page" || key === "dir") continue;
+    params.append(key, value);
+  }
 
-  const next = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
+  const query = params.toString();
+  const next = `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
   const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
   if (next !== current) {
     history.replaceState(null, "", next);
@@ -1012,9 +1065,54 @@ function formatPct(value) {
   return `${n.toFixed(n >= 10 ? 1 : 2)}%`;
 }
 
+function donutSlicePath(cx, cy, rOuter, rInner, startPct, endPct) {
+  const span = Math.min(100, Math.max(0, endPct - startPct));
+  if (span <= 0) return "";
+  const toRad = (pct) => ((pct / 100) * 360 - 90) * (Math.PI / 180);
+  const pt = (r, pct) => {
+    const a = toRad(pct);
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  };
+  const large = span > 50 ? 1 : 0;
+  const [ox1, oy1] = pt(rOuter, startPct);
+  const [ox2, oy2] = pt(rOuter, endPct);
+  if (span >= 99.999) {
+    if (rInner <= 0) {
+      return [
+        `M ${cx} ${cy - rOuter}`,
+        `A ${rOuter} ${rOuter} 0 1 1 ${cx - 0.001} ${cy - rOuter}`,
+        "Z",
+      ].join(" ");
+    }
+    return [
+      `M ${cx} ${cy - rOuter}`,
+      `A ${rOuter} ${rOuter} 0 1 1 ${cx - 0.001} ${cy - rOuter}`,
+      `L ${cx - 0.001} ${cy - rInner}`,
+      `A ${rInner} ${rInner} 0 1 0 ${cx} ${cy - rInner}`,
+      "Z",
+    ].join(" ");
+  }
+  if (rInner <= 0) {
+    return [`M ${cx} ${cy}`, `L ${ox1} ${oy1}`, `A ${rOuter} ${rOuter} 0 ${large} 1 ${ox2} ${oy2}`, "Z"].join(" ");
+  }
+  const [ix2, iy2] = pt(rInner, endPct);
+  const [ix1, iy1] = pt(rInner, startPct);
+  return [
+    `M ${ox1} ${oy1}`,
+    `A ${rOuter} ${rOuter} 0 ${large} 1 ${ox2} ${oy2}`,
+    `L ${ix2} ${iy2}`,
+    `A ${rInner} ${rInner} 0 ${large} 0 ${ix1} ${iy1}`,
+    "Z",
+  ].join(" ");
+}
+
 function renderCapDistribution(stats) {
   const headerPie = document.getElementById("capPie");
   const footerPie = document.getElementById("capPieFooter");
+  const wrap = document.getElementById("capPieFooterWrap");
+  const readoutSwatch = document.getElementById("capPieReadoutSwatch");
+  const readoutPct = document.getElementById("capPieReadoutPct");
+  const readoutLabel = document.getElementById("capPieReadoutLabel");
   const section = document.querySelector(".cap-dist");
   const list = document.getElementById("capPieLegend");
   if (!stats) return;
@@ -1024,6 +1122,7 @@ function renderCapDistribution(stats) {
     { key: "blue", label: "Partially post-quantum", color: "#3b82f6", pct: Number(stats.bluePct) || 0 },
     { key: "yellow", label: "Planned", color: "#eab308", pct: Number(stats.yellowPct) || 0 },
     { key: "red", label: "Totally vulnerable", color: "#ef4444", pct: Number(stats.redPct) || 0 },
+    { key: "other", label: "No data", color: "#64748b", pct: Number(stats.otherPct) || 0 },
   ].filter((s) => s.pct > 0);
 
   if (!slices.length) {
@@ -1033,11 +1132,12 @@ function renderCapDistribution(stats) {
 
   let cursor = 0;
   const stops = [];
-  for (const slice of slices) {
+  const ranged = slices.map((slice) => {
     const start = cursor;
     cursor += slice.pct;
     stops.push(`${slice.color} ${start}% ${cursor}%`);
-  }
+    return { ...slice, start, end: cursor };
+  });
   if (cursor < 99.9) {
     stops.push(`#334155 ${cursor}% 100%`);
   }
@@ -1046,21 +1146,101 @@ function renderCapDistribution(stats) {
     .map((s) => `${s.label} ${formatPct(s.pct)}`)
     .join(", ")}`;
 
-  for (const pie of [headerPie, footerPie]) {
-    if (!pie) continue;
-    pie.style.background = gradient;
-    pie.setAttribute("aria-label", label);
+  if (headerPie) {
+    headerPie.style.background = gradient;
+    headerPie.setAttribute("aria-label", label);
+  }
+
+  function setHotKey(key) {
+    footerPie?.querySelectorAll(".cap-slice").forEach((el) => {
+      el.classList.toggle("is-hot", Boolean(key) && el.dataset.key === key);
+    });
+    list?.querySelectorAll("[data-key]").forEach((el) => {
+      el.classList.toggle("is-hot", Boolean(key) && el.dataset.key === key);
+    });
+  }
+
+  function showTotal() {
+    wrap?.classList.add("is-active");
+    wrap?.classList.remove("is-slice");
+    setHotKey(null);
+    if (readoutSwatch) readoutSwatch.style.background = "#64748b";
+    if (readoutPct) readoutPct.textContent = "100%";
+    if (readoutLabel) readoutLabel.textContent = "MarketCap";
+  }
+
+  function showSlice(key) {
+    const slice = ranged.find((s) => s.key === key);
+    if (!slice) return;
+    wrap?.classList.add("is-active", "is-slice");
+    setHotKey(slice.key);
+    if (readoutSwatch) readoutSwatch.style.background = slice.color;
+    if (readoutPct) readoutPct.textContent = formatPct(slice.pct);
+    if (readoutLabel) readoutLabel.textContent = slice.label;
+  }
+
+  function clearReadout() {
+    wrap?.classList.remove("is-active", "is-slice");
+    setHotKey(null);
+  }
+
+  if (footerPie) {
+    const cx = 50;
+    const cy = 50;
+    const rOuter = 48;
+    const rInner = 0;
+    footerPie.setAttribute("aria-label", label);
+    footerPie.innerHTML = ranged
+      .map((s) => {
+        const d = donutSlicePath(cx, cy, rOuter, rInner, s.start, s.end);
+        if (!d) return "";
+        return `<path class="cap-slice" data-key="${escapeHtml(s.key)}" d="${d}" fill="${escapeHtml(s.color)}" tabindex="0" role="button" aria-label="${escapeHtml(s.label)} ${escapeHtml(formatPct(s.pct))}"></path>`;
+      })
+      .join("");
+
+    footerPie.querySelectorAll(".cap-slice").forEach((el) => {
+      const key = el.dataset.key;
+      el.addEventListener("pointerenter", () => showSlice(key));
+      el.addEventListener("focus", () => showSlice(key));
+      el.addEventListener("pointerleave", () => {
+        if (document.activeElement !== el && section?.matches(":hover")) showTotal();
+        else if (document.activeElement !== el) clearReadout();
+      });
+      el.addEventListener("blur", () => {
+        if (section?.matches(":hover")) showTotal();
+        else clearReadout();
+      });
+    });
   }
 
   if (list) {
-    list.innerHTML = slices
+    list.innerHTML = ranged
       .map(
         (s) =>
-          `<li><span class="legend-swatch" style="background:${s.color}" aria-hidden="true"></span><span>${escapeHtml(s.label)}</span><span class="cap-pct">${escapeHtml(formatPct(s.pct))}</span></li>`
+          `<li data-key="${escapeHtml(s.key)}" tabindex="0"><span class="legend-swatch" style="background:${escapeHtml(s.color)}" aria-hidden="true"></span><span>${escapeHtml(s.label)}</span><span class="cap-pct">${escapeHtml(formatPct(s.pct))}</span></li>`
       )
       .join("");
+    list.querySelectorAll("[data-key]").forEach((el) => {
+      const key = el.dataset.key;
+      el.addEventListener("pointerenter", () => showSlice(key));
+      el.addEventListener("focus", () => showSlice(key));
+      el.addEventListener("pointerleave", () => {
+        if (document.activeElement !== el && section?.matches(":hover")) showTotal();
+        else if (document.activeElement !== el) clearReadout();
+      });
+      el.addEventListener("blur", () => {
+        if (section?.matches(":hover")) showTotal();
+        else clearReadout();
+      });
+    });
   }
-  if (section) section.hidden = false;
+
+  if (section) {
+    section.addEventListener("pointerenter", () => showTotal());
+    section.addEventListener("pointerleave", () => clearReadout());
+    section.hidden = false;
+  }
+  clearReadout();
 }
 
 async function main() {

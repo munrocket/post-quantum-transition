@@ -44894,21 +44894,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Cetus has no own signature scheme. Production auth is Sui Ed25519/ECDSA (also Aptos Ed25519). ML-DSA-65 is Sui testnet-only; mainnet account auth is targeted Q1 2027 with no fixed date.",
+      "checkedAt": "2026-12-06T02:19:00.784Z",
+      "sources": [
+        "https://docs.sui.io/develop/cryptography/",
+        "https://www.sui.io/blog/making-sui-quantum-ready",
+        "https://docs.sui.io/develop/transactions/transaction-auth/auth-overview",
+        "https://cetus-1.gitbook.io/cetus-developer-docs",
+        "https://x.com/CetusProtocol",
+        "https://www.sui.io/blog/suis-post-quantum-signature-schemes"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Cetus uses Sui addresses (BLAKE2b of classical scheme flag plus pubkey), not PQ-derived addresses. Address aliases for a later PQ key are not live for mainnet auth.",
+      "checkedAt": "2026-12-06T02:19:00.784Z",
+      "sources": [
+        "https://docs.sui.io/guides/developer/transactions/transaction-auth/auth-overview",
+        "https://www.sui.io/blog/making-sui-quantum-ready",
+        "https://docs.sui.io/develop/transactions/transaction-auth/auth-overview",
+        "https://cetus-1.gitbook.io/cetus-developer-docs",
+        "https://x.com/CetusProtocol",
+        "https://www.sui.io/blog/suis-post-quantum-signature-schemes"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Cetus swaps and liquidity txs settle as classical Sui (and Aptos) transactions. No production PQ tx format; Sui ML-DSA mainnet auth is only targeted for Q1 2027.",
+      "checkedAt": "2026-12-06T02:19:00.784Z",
+      "sources": [
+        "https://www.sui.io/blog/making-sui-quantum-ready",
+        "https://x.com/CetusProtocol/status/2128684835355213953",
+        "https://docs.sui.io/develop/transactions/transaction-auth/auth-overview",
+        "https://cetus-1.gitbook.io/cetus-developer-docs",
+        "https://x.com/CetusProtocol",
+        "https://www.sui.io/blog/suis-post-quantum-signature-schemes"
+      ]
     },
     "markets": [
       "binance",
@@ -44922,7 +44943,7 @@
       "lbank",
       "toobit"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:19:00.784Z"
   },
   {
     "id": 5067,
@@ -44997,21 +45018,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Production Airnode and feed attestations are EIP-191 secp256k1 ECDSA, recovered on-chain with ecrecover. No ML-DSA, SLH-DSA, LMS, or XMSS migration announced.",
+      "checkedAt": "2026-12-06T02:19:32.022Z",
+      "sources": [
+        "https://airnodehub-docs.api3.org/airnode/attestation",
+        "https://github.com/api3dao/airnode-protocol-v1/blob/fa95f043ce4b50e843e407b96f7ae3edcf899c32/contracts/api3-server-v1/BeaconUpdatesWithSignedData.sol",
+        "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/1b27c13096d6e4389d62e7b0766a1db53fbb3f1b/contracts/utils/cryptography/ECDSA.sol",
+        "https://raw.githubusercontent.com/btcpqresearch/bip-pq-witness-v3/main/bip-pq-witness-v3.mediawiki",
+        "https://docs.api3.org/curation/",
+        "https://dao-docs.api3.org/"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Airnode identities and the API3 token use 20-byte EVM addresses derived from secp256k1 keys, not post-quantum public keys.",
+      "checkedAt": "2026-12-06T02:19:32.022Z",
+      "sources": [
+        "https://docs.api3.org/dao/api3-token.html",
+        "https://docs.api3.org/oev/in-depth/data-feeds/",
+        "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/1b27c13096d6e4389d62e7b0766a1db53fbb3f1b/contracts/utils/cryptography/ECDSA.sol",
+        "https://raw.githubusercontent.com/btcpqresearch/bip-pq-witness-v3/main/bip-pq-witness-v3.mediawiki",
+        "https://docs.api3.org/curation/",
+        "https://dao-docs.api3.org/"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Token transfers, feed updates, and OEV auctions are EVM transactions on Ethereum and other ECDSA chains, not a post-quantum chain or PQ-L2.",
+      "checkedAt": "2026-12-06T02:19:32.022Z",
+      "sources": [
+        "https://docs.api3.org/dao/api3-token.html",
+        "https://docs.api3.org/oev/in-depth/data-feeds/",
+        "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/1b27c13096d6e4389d62e7b0766a1db53fbb3f1b/contracts/utils/cryptography/ECDSA.sol",
+        "https://raw.githubusercontent.com/btcpqresearch/bip-pq-witness-v3/main/bip-pq-witness-v3.mediawiki",
+        "https://docs.api3.org/curation/",
+        "https://dao-docs.api3.org/"
+      ]
     },
     "markets": [
       "binance",
@@ -45025,7 +45067,7 @@
       "bingx",
       "kraken"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:19:32.022Z"
   },
   {
     "id": 7455,
@@ -45040,21 +45082,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Open Audio Protocol transaction signing is Ethereum ECDSA secp256k1 (EthSign/EIP-712); CometBFT consensus keys are ed25519 derived from secp256k1. No ML-DSA, SLH-DSA, Falcon, LMS, or XMSS in production and no announced PQC migration.",
+      "checkedAt": "2026-12-06T02:19:51.343Z",
+      "sources": [
+        "https://docs.openaudio.org/concepts/wire-protocol/",
+        "https://github.com/OpenAudio/go-openaudio/blob/v1.1.2/pkg/common/crypto.go",
+        "https://openaudio.org/agents.md",
+        "https://www.tokenpost.com/news/technology/68139",
+        "https://github.com/OnionBryan/ForgedPQ.jl",
+        "https://docs.audius.co/reference/whitepaper/"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Signer and user addresses are Ethereum-style 20-byte keccak256(secp256k1 pubkey) values; AUDIO also exists as an SPL mint on Solana (Ed25519). Neither format is post-quantum, and no PQ address migration date is published.",
+      "checkedAt": "2026-12-06T02:19:51.343Z",
+      "sources": [
+        "https://docs.openaudio.org/concepts/wire-protocol/",
+        "https://www.coinbase.com/en-ca/price/audius",
+        "https://openaudio.org/agents.md",
+        "https://www.tokenpost.com/news/technology/68139",
+        "https://github.com/OnionBryan/ForgedPQ.jl",
+        "https://docs.audius.co/reference/whitepaper/"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "OAP transactions and stream authorizations are secp256k1-signed; AUDIO transfers settle on Ethereum (ECDSA) and Solana (Ed25519), both non-PQ. No production PQ transaction type or migration date is announced.",
+      "checkedAt": "2026-12-06T02:19:51.343Z",
+      "sources": [
+        "https://docs.openaudio.org/concepts/wire-protocol/",
+        "https://phemex.com/academy/what-is-audius-audio",
+        "https://openaudio.org/agents.md",
+        "https://www.tokenpost.com/news/technology/68139",
+        "https://github.com/OnionBryan/ForgedPQ.jl",
+        "https://docs.audius.co/reference/whitepaper/"
+      ]
     },
     "markets": [
       "binance",
@@ -45068,7 +45131,7 @@
       "bithumb",
       "whitebit"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:19:51.343Z"
   },
   {
     "id": 37393,
@@ -45083,27 +45146,48 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "YNG is an ERC-20 on Ethereum; authorization uses ECDSA secp256k1, not ML-DSA, SLH-DSA, Falcon, LMS, or XMSS. No YNG post-quantum signature migration is announced.",
+      "checkedAt": "2026-12-06T02:20:18.290Z",
+      "sources": [
+        "https://youngplatform.com/en/exchange/yng/",
+        "https://getblock.io/blog/quantum-resistant-blockchains/",
+        "https://storage.googleapis.com/b2match-as-1/NQvpWw9HVjqquWgjkv8uk4op",
+        "https://support.youngplatform.com/hc/en-us/articles/28221152327954-How-the-Total-Supply-of-Young-YNG-is-distributed",
+        "https://www.gate.com/learn/articles/quantum-resistant-coins-explained-what-the-new-crypto-narrative-means",
+        "https://support.youngplatform.com/hc/en-us/articles/5598987794578-What-s-the-YNG-token"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "YNG uses standard Ethereum addresses derived from ECDSA keys, not a post-quantum address scheme. No PQ address format is in production for the token.",
+      "checkedAt": "2026-12-06T02:20:18.290Z",
+      "sources": [
+        "https://support.youngplatform.com/hc/en-us/articles/5598987794578-What-s-the-YNG-token",
+        "https://coinmarketcap.com/currencies/young/",
+        "https://storage.googleapis.com/b2match-as-1/NQvpWw9HVjqquWgjkv8uk4op",
+        "https://support.youngplatform.com/hc/en-us/articles/28221152327954-How-the-Total-Supply-of-Young-YNG-is-distributed",
+        "https://www.gate.com/learn/articles/quantum-resistant-coins-explained-what-the-new-crypto-narrative-means",
+        "https://youngplatform.com/blog/news/bitcoin-security-consortium-cosa-e/"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "YNG transfers are ordinary Ethereum transactions signed with ECDSA on a non-PQ chain. Ethereum has research targets only; YNG has no announced production PQ transaction date.",
+      "checkedAt": "2026-12-06T02:20:18.290Z",
+      "sources": [
+        "https://youngplatform.com/token-yng/documents/informational-communications/yng-tokenomics/",
+        "https://blog.stake.fish/ethereum-post-quantum-roadmap/",
+        "https://storage.googleapis.com/b2match-as-1/NQvpWw9HVjqquWgjkv8uk4op",
+        "https://support.youngplatform.com/hc/en-us/articles/28221152327954-How-the-Total-Supply-of-Young-YNG-is-distributed",
+        "https://www.gate.com/learn/articles/quantum-resistant-coins-explained-what-the-new-crypto-narrative-means",
+        "https://support.youngplatform.com/hc/en-us/articles/5598987794578-What-s-the-YNG-token"
+      ]
     },
     "markets": [
       "whitebit",
       "young-platform"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:20:18.290Z"
   },
   {
     "id": 39094,
@@ -45118,21 +45202,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "ANTFUN is an app token, not its own chain. Production signing is Solana Ed25519 and BNB Chain ECDSA, not ML-DSA, SLH-DSA, or other PQ schemes. No AntFun PQ signature migration is announced.",
+      "checkedAt": "2026-12-06T02:21:03.979Z",
+      "sources": [
+        "https://yellow.com/asset/antfun",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://docs.ant.fun/wallet/security-features",
+        "https://blog.cloudflare.com/ml-dsa-will-have-to-do/",
+        "https://skynet.certik.com/projects/ant-fun",
+        "https://hibt.com/news/47-9327"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Addresses are standard Solana Ed25519 public keys and EVM keccak-256(secp256k1) addresses on BNB Chain. No post-quantum address scheme is in production.",
+      "checkedAt": "2026-12-06T02:21:03.979Z",
+      "sources": [
+        "https://yellow.com/asset/antfun",
+        "https://docs.ant.fun/multi-chain/upcoming-chains",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://blog.cloudflare.com/ml-dsa-will-have-to-do/",
+        "https://skynet.certik.com/projects/ant-fun",
+        "https://hibt.com/news/47-9327"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "ANTFUN transfers settle as ordinary SPL/BEP-20 transactions on Solana and BSC, authorized by elliptic-curve signatures. It is not a PQ L2 and has no live PQ transaction format.",
+      "checkedAt": "2026-12-06T02:21:03.979Z",
+      "sources": [
+        "https://yellow.com/asset/antfun",
+        "https://coinmarketcap.com/currencies/ant-fun/",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://blog.cloudflare.com/ml-dsa-will-have-to-do/",
+        "https://skynet.certik.com/projects/ant-fun",
+        "https://hibt.com/news/47-9327"
+      ]
     },
     "markets": [
       "gate",
@@ -45143,7 +45248,7 @@
       "hibt",
       "cofinex"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:21:03.979Z"
   },
   {
     "id": 28194,
@@ -45158,21 +45263,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "SATS is a Bitcoin BRC-20/Ordinals asset; production spends use secp256k1 ECDSA and BIP-340 Schnorr, not ML-DSA, SLH-DSA, LMS, or XMSS. BIP-360 and BIP-361 remain drafts with no activation date.",
+      "checkedAt": "2026-12-06T02:21:37.533Z",
+      "sources": [
+        "https://markets.bitcoin.com/crypto/sats-ordinals",
+        "https://www.spark.money/research/bitcoin-nist-post-quantum-crypto-standards",
+        "https://santala.io/research/bitcoin-quantum-proposals-2026.html",
+        "https://github.com/stampchain-io/btc_stamps/issues/878",
+        "https://www.findas.org/tokenomics-review/the-tokenomics-of-sats-ordinals-sats",
+        "https://www.binance.com/en/square/post/29493094575730"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "SATS inscriptions sit in Bitcoin outputs, typically Taproot P2TR, bound to elliptic-curve keys. Draft P2MR/P2QRH is not activated and does not add post-quantum addresses.",
+      "checkedAt": "2026-12-06T02:21:37.533Z",
+      "sources": [
+        "https://www.quanchain.ai/blog/bitcoin-ordinals-quantum-risk",
+        "https://www.nacionale.com/en/articles/is-bitcoin-quantum-proof-bip-360-bip-361-anthropic-lattice-ml-dsa-exposed-coins",
+        "https://www.tftc.io/iosco-quantum-risk-report-bitcoin-bip-360-post-quantum",
+        "https://github.com/stampchain-io/btc_stamps/issues/878",
+        "https://www.findas.org/tokenomics-review/the-tokenomics-of-sats-ordinals-sats",
+        "https://www.binance.com/en/square/post/29493094575730"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "SATS transfers are standard Bitcoin transactions with Ordinals inscriptions, authorized by ECDSA/Schnorr. No production post-quantum transaction format or dated migration exists for SATS or Bitcoin.",
+      "checkedAt": "2026-12-06T02:21:37.533Z",
+      "sources": [
+        "https://coinmarketcap.com/cmc-ai/sats-ordinals/what-is/",
+        "https://messari.io/project/sats-ordinals",
+        "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki",
+        "https://github.com/stampchain-io/btc_stamps/issues/878",
+        "https://www.findas.org/tokenomics-review/the-tokenomics-of-sats-ordinals-sats",
+        "https://www.binance.com/en/square/post/29493094575730"
+      ]
     },
     "markets": [
       "binance",
@@ -45186,7 +45312,7 @@
       "xt",
       "toobit"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:21:37.533Z"
   },
   {
     "id": 31246,
@@ -45202,21 +45328,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "GAME is an ERC-20/BEP-20 on Ethereum and BNB Chain; authorization uses host-chain ECDSA (secp256k1), not ML-DSA, SLH-DSA, LMS, or XMSS. No GameBuild post-quantum signature migration is announced.",
+      "checkedAt": "2026-12-06T02:22:05.939Z",
+      "sources": [
+        "https://coinranking.com/coin/lzPpS-ZkS+gamebuild-game/about",
+        "https://www.coinbase.com/en-ca/price/gamebuild",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://medium.com/gamebuild/gamebuild-monthly-report-november-2026-69770353bd80",
+        "https://forklog.com/en/ethereum-researcher-targets-december-2028-for-post-quantum-upgrade/",
+        "https://www.gate.com/learn/articles/what-is-game-build-all-you-need-to-know-about-game/5314"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "GAME accounts are standard Ethereum and BNB Chain addresses derived from secp256k1 keys, not post-quantum address formats. GameBuild has not shipped or dated a PQ address scheme.",
+      "checkedAt": "2026-12-06T02:22:05.939Z",
+      "sources": [
+        "https://coinranking.com/coin/lzPpS-ZkS+gamebuild-game/about",
+        "https://www.coinbase.com/en-ca/price/gamebuild",
+        "https://coinmarketcap.com/currencies/gamebuild/",
+        "https://medium.com/gamebuild/gamebuild-monthly-report-november-2026-69770353bd80",
+        "https://forklog.com/en/ethereum-researcher-targets-december-2028-for-post-quantum-upgrade/",
+        "https://www.gate.com/learn/articles/what-is-game-build-all-you-need-to-know-about-game/5314"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "GAME transfers are classical ECDSA-signed transactions on non-PQ chains (Ethereum, BNB Chain, and other SDK chains such as Solana). No GameBuild post-quantum transaction migration date is announced.",
+      "checkedAt": "2026-12-06T02:22:05.939Z",
+      "sources": [
+        "https://phemex.com/academy/what-is-gamebuild-game2",
+        "https://medium.com/gamebuild/gamebuild-q3-2025-recap-2e4d9c6cf182",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://medium.com/gamebuild/gamebuild-monthly-report-november-2026-69770353bd80",
+        "https://forklog.com/en/ethereum-researcher-targets-december-2028-for-post-quantum-upgrade/",
+        "https://www.gate.com/learn/articles/what-is-game-build-all-you-need-to-know-about-game/5314"
+      ]
     },
     "markets": [
       "upbit",
@@ -45230,7 +45377,7 @@
       "htx",
       "coinone"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:22:05.939Z"
   },
   {
     "id": 29676,
@@ -45246,21 +45393,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Order and account signatures are secp256k1 ECDSA (EIP-712 and EVM); no ML-DSA, SLH-DSA, LMS, or XMSS in production. OP Labs proposes ECDSA EOA deprecation on OP Stack chains by Jan 2036, scheme undecided and not an Aevo commitment.",
+      "checkedAt": "2026-12-06T02:22:49.621Z",
+      "sources": [
+        "https://www.aevo.xyz/docs/api-reference/signing-orders",
+        "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+        "https://www.l2beat.com/scaling/projects/aevo",
+        "https://layerqu.com/",
+        "https://pqcframework.org/wp-content/uploads/2026/09/The-Applied-Quantum-PQC-Migration-Framework-Digital-Assets-Extension-v3.0.pdf",
+        "https://www.aevo.xyz/docs/api-reference/websocket-api/private-operations/websocket-authentication.md"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Accounts are classical Ethereum 20-byte addresses derived from secp256k1 keys on Aevo L2 (chain ID 2999), not post-quantum address formats.",
+      "checkedAt": "2026-12-06T02:22:49.621Z",
+      "sources": [
+        "https://www.aevo.xyz/docs/api-reference/signing-orders",
+        "https://hub.conduit.xyz/aevo-mainnet-prod-0",
+        "https://www.l2beat.com/scaling/projects/aevo",
+        "https://layerqu.com/",
+        "https://pqcframework.org/wp-content/uploads/2026/09/The-Applied-Quantum-PQC-Migration-Framework-Digital-Assets-Extension-v3.0.pdf",
+        "https://www.aevo.xyz/docs/api-reference/websocket-api/private-operations/websocket-authentication.md"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Trades settle as EVM transactions on an OP Stack L2 that batches to Ethereum; both layers use ECDSA, not a post-quantum transaction scheme. Sequencer PQ migration has no date.",
+      "checkedAt": "2026-12-06T02:22:49.621Z",
+      "sources": [
+        "https://docs.aevo.xyz/aevo-products/aevo-exchange/technical-architecture/exchange-structure/layer-2-architecture",
+        "https://l2beat.com/scaling/projects/aevo",
+        "https://www.l2beat.com/scaling/projects/aevo",
+        "https://layerqu.com/",
+        "https://pqcframework.org/wp-content/uploads/2026/09/The-Applied-Quantum-PQC-Migration-Framework-Digital-Assets-Extension-v3.0.pdf",
+        "https://www.aevo.xyz/docs/api-reference/websocket-api/private-operations/websocket-authentication.md"
+      ]
     },
     "markets": [
       "binance",
@@ -45274,7 +45442,7 @@
       "lbank",
       "binance-tr"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:22:49.621Z"
   },
   {
     "id": 3814,
@@ -45290,21 +45458,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "SGN cross-chain signer keys are secp256k1 ECDSA (AWS KMS ECC_SECG_P256K1); Tendermint consensus uses Ed25519. No ML-DSA, SLH-DSA, LMS, or XMSS in production and no public migration date.",
+      "checkedAt": "2026-12-06T02:23:40.396Z",
+      "sources": [
+        "https://github.com/celer-network/sgn-v2-networks/blob/main/docs/aws_kms.md",
+        "https://github.com/celer-network/sgn-v2-networks/blob/main/docs/validator.md",
+        "https://cbridge-docs.celer.network/introduction/cbridge-security.html",
+        "https://www.ainvest.com/news/celr-6-pop-faded-bridge-moves-8m-month-tether-builds-2612/",
+        "https://www.theqrl.org/blog/qrl-2.0-building-the-bridge-to-the-next-era",
+        "https://docs.cosmos.network/sdk/latest/modules/auth/auth"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "CELR is an ERC-20 on Ethereum and other EVM chains with 20-byte secp256k1-derived addresses; SGN accounts are classical Cosmos bech32 (sgn prefix). No post-quantum address scheme is deployed.",
+      "checkedAt": "2026-12-06T02:23:40.396Z",
+      "sources": [
+        "https://www.coinbase.com/en-ca/price/celer-network",
+        "https://pkg.go.dev/github.com/celer-network/im-executor/sgn-v2/common",
+        "https://ethscanner.io/token/0x4F9254C83EB525f9FCf346490bbb3ed28a81C667",
+        "https://www.ainvest.com/news/celr-6-pop-faded-bridge-moves-8m-month-tether-builds-2612/",
+        "https://www.theqrl.org/blog/qrl-2.0-building-the-bridge-to-the-next-era",
+        "https://docs.cosmos.network/sdk/latest/modules/auth/auth"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "CELR transfers and cBridge messages are ECDSA-authorized on quantum-vulnerable chains; SGN transactions use Cosmos SDK/Tendermint classical signatures. No PQ transaction type or dated migration is public.",
+      "checkedAt": "2026-12-06T02:23:40.396Z",
+      "sources": [
+        "https://cbridge-docs.celer.network/introduction/cbridge-security.html",
+        "https://github.com/celer-network/sgn-v2-networks/blob/main/docs/validator.md",
+        "https://www.coinbase.com/en-ca/price/celer-network",
+        "https://www.ainvest.com/news/celr-6-pop-faded-bridge-moves-8m-month-tether-builds-2612/",
+        "https://www.theqrl.org/blog/qrl-2.0-building-the-bridge-to-the-next-era",
+        "https://docs.cosmos.network/sdk/latest/modules/auth/auth"
+      ]
     },
     "markets": [
       "binance",
@@ -45318,7 +45507,7 @@
       "coinw",
       "bitunix"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:23:40.396Z"
   },
   {
     "id": 30168,
@@ -45334,21 +45523,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Production uses quantum-vulnerable ECDSA secp256k1 for accounts and BLS (BLS12-381) for Prysm consensus. The 2026-2027 roadmap adds passkeys and BLS12-381/threshold crypto, not ML-DSA, SLH-DSA, LMS, or XMSS. No PQ signature migration is announced.",
+      "checkedAt": "2026-12-06T02:24:14.665Z",
+      "sources": [
+        "https://www.securities.io/investing-in-stratis/",
+        "https://www.xertra.com/post/xertra-roadmap-2026-2027",
+        "https://pkg.go.dev/github.com/stratisproject/prysm-stratis/contracts/deposit",
+        "https://securew2.com/signal/which-pqc-algorithms-should-you-choose-insights-from-co-creator-of-ml-kem-and-ml-dsa",
+        "https://www.ledger.com/blog-post-quantum-cryptography-ledger-sdk",
+        "https://eternax.ai/glossary.html"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Addresses are standard 20-byte EVM addresses derived from secp256k1 keys. Passport and EIP-7702 smart accounts keep those addresses. No post-quantum address scheme is live or dated.",
+      "checkedAt": "2026-12-06T02:24:14.665Z",
+      "sources": [
+        "https://www.securities.io/investing-in-stratis/",
+        "https://github.com/stratisproject/StratisEVM/blob/main/quickstart.md",
+        "https://www.xertra.com/post/xertra-roadmap-2026-2027",
+        "https://securew2.com/signal/which-pqc-algorithms-should-you-choose-insights-from-co-creator-of-ml-kem-and-ml-dsa",
+        "https://www.ledger.com/blog-post-quantum-cryptography-ledger-sdk",
+        "https://eternax.ai/glossary.html"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Transactions are EVM transactions authorized by secp256k1 ECDSA on a Geth-derived chain. Planned ZK payments and a WASM VM still settle on that vulnerable L1. No PQ transaction format or migration date is published.",
+      "checkedAt": "2026-12-06T02:24:14.665Z",
+      "sources": [
+        "https://www.securities.io/investing-in-stratis/",
+        "https://www.xertra.com/post/xertra-roadmap-2026-2027",
+        "https://securew2.com/signal/which-pqc-algorithms-should-you-choose-insights-from-co-creator-of-ml-kem-and-ml-dsa",
+        "https://www.ledger.com/blog-post-quantum-cryptography-ledger-sdk",
+        "https://eternax.ai/glossary.html",
+        "https://blog.barracuda.com/2026/12/04/a-practical-post-quantum-plan"
+      ]
     },
     "markets": [
       "binance",
@@ -45362,7 +45572,7 @@
       "bitvavo",
       "kucoin"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:24:14.665Z"
   },
   {
     "id": 15736,
@@ -45378,27 +45588,48 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "LUCA is a BEP-20 token on BNB Smart Chain; production signatures are ECDSA secp256k1. BEP-713 proposes ML-DSA-44/SLH-DSA but has no mainnet date.",
+      "checkedAt": "2026-12-06T02:24:55.721Z",
+      "sources": [
+        "https://coinmarketcap.com/currencies/luca/",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://coinpaprika.com/coin/luca-luca",
+        "https://www.computer.org/csdl/journal/tq/2026/04/11435917/2eVUXblIHNC",
+        "https://www.coincarp.com/currencies/luca/",
+        "https://www.fxstreet.com/cryptocurrencies/news/bnb-chain-solana-zcash-advance-post-quantum-security-plans-202612040014"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "LUCA uses standard BSC addresses controlled by ECDSA keys, not PQ keys. Phase 2 opt-in PQ key registration has no announced mainnet date.",
+      "checkedAt": "2026-12-06T02:24:55.721Z",
+      "sources": [
+        "https://www.coincarp.com/currencies/luca/",
+        "https://www.cyberkendra.com/quantum-safe/bnb-chain",
+        "https://coinpaprika.com/coin/luca-luca",
+        "https://www.computer.org/csdl/journal/tq/2026/04/11435917/2eVUXblIHNC",
+        "https://www.fxstreet.com/cryptocurrencies/news/bnb-chain-solana-zcash-advance-post-quantum-security-plans-202612040014",
+        "https://www.tronweekly.com/bnb-chain-maps-four-phase-quantum-security/"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "LUCA transfers are BSC transactions authorized by ECDSA. PQ signature verification is only targeted for testnet around Jan 2027, not production.",
+      "checkedAt": "2026-12-06T02:24:55.721Z",
+      "sources": [
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://www.techtimes.com/articles/332231/20261205/bnb-chain-post-quantum-plan-proposes-lattice-hash-signatures-days-after-anthropic-lattice-paper.htm",
+        "https://coinpaprika.com/coin/luca-luca",
+        "https://www.computer.org/csdl/journal/tq/2026/04/11435917/2eVUXblIHNC",
+        "https://www.coincarp.com/currencies/luca/",
+        "https://www.fxstreet.com/cryptocurrencies/news/bnb-chain-solana-zcash-advance-post-quantum-security-plans-202612040014"
+      ]
     },
     "markets": [
       "xt",
       "weex"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:24:55.721Z"
   },
   {
     "id": 40613,
@@ -45413,26 +45644,47 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "rGOOGL transfers on Arbitrum (and Morph) are authorized with secp256k1 ECDSA, not ML-DSA, SLH-DSA, or XMSS. Offchain prefers SPHINCS-family signatures but has not shipped them or set a date.",
+      "checkedAt": "2026-12-06T02:25:41.005Z",
+      "sources": [
+        "https://www.offchain.io/blog/news/Post-Quantum-Cryptography",
+        "https://defillama.com/rwa/asset/rgoogl",
+        "https://app.kryll.io/x-ray/alphabet-rstock",
+        "https://www.coinbase.com/en-ca/price/alphabet-inc-base-0xb2000000000000000000002d0ba3164cc74f58b7",
+        "https://www.blockchainposts.com/en/blog/ethereum-post-quantum-2028-devcon-8-leansphincs-leanxmss",
+        "https://skybitcoins.com/token/alphabet-rstock"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Holders use Ethereum-style 20-byte addresses derived from secp256k1 public keys. No production post-quantum address scheme or migration date for rGOOGL or Arbitrum accounts.",
+      "checkedAt": "2026-12-06T02:25:41.005Z",
+      "sources": [
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://www.offchain.io/blog/news/Post-Quantum-Cryptography",
+        "https://app.kryll.io/x-ray/alphabet-rstock",
+        "https://www.coinbase.com/en-ca/price/alphabet-inc-base-0xb2000000000000000000002d0ba3164cc74f58b7",
+        "https://www.blockchainposts.com/en/blog/ethereum-post-quantum-2028-devcon-8-leansphincs-leanxmss",
+        "https://skybitcoins.com/token/alphabet-rstock"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "rGOOGL is an ERC token on Arbitrum, an Ethereum L2 whose production transactions are ECDSA-signed. Fraud proofs are hash-based, but spend authorization is not post-quantum and no activation date is set.",
+      "checkedAt": "2026-12-06T02:25:41.005Z",
+      "sources": [
+        "https://www.offchain.io/blog/news/Post-Quantum-Cryptography",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://app.kryll.io/x-ray/alphabet-rstock",
+        "https://www.coinbase.com/en-ca/price/alphabet-inc-base-0xb2000000000000000000002d0ba3164cc74f58b7",
+        "https://www.blockchainposts.com/en/blog/ethereum-post-quantum-2028-devcon-8-leansphincs-leanxmss",
+        "https://skybitcoins.com/token/alphabet-rstock"
+      ]
     },
     "markets": [
       "bitget"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:25:41.005Z"
   },
   {
     "id": 33152,
@@ -45448,21 +45700,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "WCT transfers rely on host-chain secp256k1 ECDSA (Ethereum, OP Mainnet, Base) or Ed25519 (Solana). WalletConnect protocol auth is Ed25519/X25519, not ML-DSA, SLH-DSA, or Falcon. No WCT PQ signature migration date.",
+      "checkedAt": "2026-12-06T02:26:40.730Z",
+      "sources": [
+        "https://docs.walletconnect.com/network/WCT-token/contracts",
+        "https://specs.walletconnect.com/2.0/specs/clients/core/crypto/crypto-keys",
+        "https://bt365.ai/articles/which-crypto-tokens-are-quantum-resistant/",
+        "https://www.techflowpost.com/article/35920/pink-brains",
+        "https://blockaid.io/blog/blockaids-dashboard-for-the-post-quantum-world",
+        "https://github.com/WalletConnect/walletconnect-specs/blob/main/docs/specs/clients/core/crypto/crypto-authentication.md"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "WCT uses classical EVM addresses (keccak256 of secp256k1 keys) and Solana Ed25519 addresses. Not PQ address derivation; launched 2024 on OP Mainnet as an ERC-20.",
+      "checkedAt": "2026-12-06T02:26:40.730Z",
+      "sources": [
+        "https://walletconnect.com/blog/what-is-walletconnect-token",
+        "https://github.com/WalletConnect/contracts",
+        "https://bt365.ai/articles/which-crypto-tokens-are-quantum-resistant/",
+        "https://www.techflowpost.com/article/35920/pink-brains",
+        "https://blockaid.io/blog/blockaids-dashboard-for-the-post-quantum-world",
+        "https://github.com/WalletConnect/walletconnect-specs/blob/main/docs/specs/clients/core/crypto/crypto-authentication.md"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "WCT is an ERC-20/SPL on classical chains, not a PQ L1 or PQ L2. Transfers are ordinary ECDSA/Ed25519 transactions. OP Stack ECDSA deprecation goal (by Jan 2036) is host-chain, scheme undecided, and not a WCT production upgrade.",
+      "checkedAt": "2026-12-06T02:26:40.730Z",
+      "sources": [
+        "https://docs.walletconnect.com/payments/token-and-chain-coverage",
+        "https://optimism.io/blog/a-post-quantum-roadmap-for-the-superchain",
+        "https://bt365.ai/articles/which-crypto-tokens-are-quantum-resistant/",
+        "https://www.techflowpost.com/article/35920/pink-brains",
+        "https://blockaid.io/blog/blockaids-dashboard-for-the-post-quantum-world",
+        "https://github.com/WalletConnect/walletconnect-specs/blob/main/docs/specs/clients/core/crypto/crypto-authentication.md"
+      ]
     },
     "markets": [
       "binance",
@@ -45476,7 +45749,7 @@
       "mexc",
       "lbank"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:26:40.730Z"
   },
   {
     "id": 6138,
@@ -45492,21 +45765,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "DIA and Lasernet use secp256k1 ECDSA (and BLS for the AnyTrust DAC). No ML-DSA, SLH-DSA, Falcon, LMS, or XMSS signatures in production and no DIA PQ migration date.",
+      "checkedAt": "2026-12-06T02:27:17.407Z",
+      "sources": [
+        "https://www.diadata.org/token/",
+        "https://l2beat.com/scaling/projects/lasernet",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://eprint.iacr.org/2025/1332",
+        "https://docs.scrypt.io/bsv-docs/advanced/how-to-build-an-oracle-service",
+        "https://quantumresistantcrypto.com/cryptocurrency-readiness/migration-playbooks/da-layers-rollups/"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Addresses are Ethereum-style 20-byte keccak256 truncations of ECDSA keys on Ethereum and Lasernet (chain ID 1050), not post-quantum address formats.",
+      "checkedAt": "2026-12-06T02:27:17.407Z",
+      "sources": [
+        "https://etherscan.io/token/0x84ca8bc7997272c7cfb4d0cd3d55cd942b3c9419",
+        "https://www.diadata.org/docs/resources/chain-information",
+        "https://hub.conduit.xyz/dia-lasernet-mainnet-n208gs8dc3",
+        "https://eprint.iacr.org/2025/1332",
+        "https://docs.scrypt.io/bsv-docs/advanced/how-to-build-an-oracle-service",
+        "https://quantumresistantcrypto.com/cryptocurrency-readiness/migration-playbooks/da-layers-rollups/"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Token transfers and Lasernet txs are EVM transactions on Ethereum and an Ethereum L2, authorized by quantum-vulnerable ECDSA, not PQ transaction signatures.",
+      "checkedAt": "2026-12-06T02:27:17.407Z",
+      "sources": [
+        "https://www.diadata.org/token/",
+        "https://l2beat.com/layer2s/projects/lasernet",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://eprint.iacr.org/2025/1332",
+        "https://docs.scrypt.io/bsv-docs/advanced/how-to-build-an-oracle-service",
+        "https://quantumresistantcrypto.com/cryptocurrency-readiness/migration-playbooks/da-layers-rollups/"
+      ]
     },
     "markets": [
       "binance",
@@ -45520,7 +45814,7 @@
       "bitunix",
       "whitebit"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:27:17.407Z"
   },
   {
     "id": 40786,
@@ -45535,27 +45829,48 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "SKHYx transfers use Ed25519 on Solana and secp256k1 ECDSA on EVM/Hyperliquid hosts. PQ schemes (ML-DSA, SLH-DSA, Falcon) are not production signature schemes; Solana’s 2027-03-31 target is optional recovery keys only.",
+      "checkedAt": "2026-12-06T02:28:09.275Z",
+      "sources": [
+        "https://tokenterminal.com/explorer/projects/xstocks/skhyx",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://u.cash/tokenized-stocks/skhy",
+        "https://coingape.com/block-of-fame/pulse/crypto-companies-rush-to-become-quantum-resistant-as-bitcoin-sell-off-deepens/",
+        "https://www.ledgerinsights.com/stock-exchange-backed-startup-develops-quantum-resistant-digital-securities-infrastructure/",
+        "https://www.techtimes.com/articles/332231/20261205/bnb-chain-post-quantum-plan-proposes-lattice-hash-signatures-days-after-anthropic-lattice-paper.htm"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Holder addresses are classical Ed25519 or secp256k1 derivations on Solana, Ethereum, BNB Chain, TON, Arbitrum and HyperEVM. No PQ address format is live, and no SKHYx-specific address migration date is announced.",
+      "checkedAt": "2026-12-06T02:28:09.275Z",
+      "sources": [
+        "https://defillama.com/rwa/asset/skhyx",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://u.cash/tokenized-stocks/skhy",
+        "https://coingape.com/block-of-fame/pulse/crypto-companies-rush-to-become-quantum-resistant-as-bitcoin-sell-off-deepens/",
+        "https://www.ledgerinsights.com/stock-exchange-backed-startup-develops-quantum-resistant-digital-securities-infrastructure/",
+        "https://www.techtimes.com/articles/332231/20261205/bnb-chain-post-quantum-plan-proposes-lattice-hash-signatures-days-after-anthropic-lattice-paper.htm"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "SKHYx settles as ordinary token transfers on non-PQ L1s/L2s. Host chains have roadmaps (Solana consensus end-2027; Ethereum aspirational 2028/2029; BNB testnet only) but no production PQ transaction authentication.",
+      "checkedAt": "2026-12-06T02:28:09.275Z",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://cryptobriefing.com/ethereum-post-quantum-transition-2028/",
+        "https://u.cash/tokenized-stocks/skhy",
+        "https://coingape.com/block-of-fame/pulse/crypto-companies-rush-to-become-quantum-resistant-as-bitcoin-sell-off-deepens/",
+        "https://www.ledgerinsights.com/stock-exchange-backed-startup-develops-quantum-resistant-digital-securities-infrastructure/",
+        "https://www.techtimes.com/articles/332231/20261205/bnb-chain-post-quantum-plan-proposes-lattice-hash-signatures-days-after-anthropic-lattice-paper.htm"
+      ]
     },
     "markets": [
       "okx",
       "kraken"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:28:09.275Z"
   },
   {
     "id": 39611,
@@ -45571,21 +45886,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Production account keys are ethsecp256k1 (ECDSA); consensus is CometBFT v0.38 (Ed25519). MANTRA pins Cosmos SDK v0.53, not v0.55/CometBFT v0.40 ML-DSA-65. No PQ signature migration announced.",
+      "checkedAt": "2026-12-06T02:29:47.833Z",
+      "sources": [
+        "https://docs.mantrachain.io/resources/chain-registry",
+        "https://github.com/cosmos/chain-registry/blob/master/mantrachain/chain.json",
+        "https://github.com/MANTRA-Chain/mantrachain/blob/main/go.mod",
+        "https://docs.cosmos.network/sdk/latest/keys/post-quantum-keys",
+        "https://coinranking.com/coin/bYcgeaaLY+mantra-mantra/about",
+        "https://learn.qbc.network/dilithium-blockchain-signatures"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Addresses are Ethereum-style 20-byte keccak hashes of secp256k1 keys (coin type 60), also encoded as mantra bech32. Not an ML-DSA/SLH-DSA/XMSS address scheme. No migration date published.",
+      "checkedAt": "2026-12-06T02:29:47.833Z",
+      "sources": [
+        "https://docs.mantrachain.io/developers/architecture/address-derivation",
+        "https://docs.mantrachain.io/resources/chain-registry",
+        "https://github.com/cosmos/chain-registry/blob/master/mantrachain/chain.json",
+        "https://coinranking.com/coin/bYcgeaaLY+mantra-mantra/about",
+        "https://learn.qbc.network/dilithium-blockchain-signatures",
+        "https://developers.quip.network/docs/guides/post-quantum-signatures-for-blockchains"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Cosmos and EVM transactions are authorized by ethsecp256k1. Listed EVM precompiles are classical (ECRecover, SHA256, BN256, BLS12-381). No ML-DSA/SLH-DSA/LMS/XMSS verification in production and no announced date.",
+      "checkedAt": "2026-12-06T02:29:47.833Z",
+      "sources": [
+        "https://docs.mantrachain.io/developers/architecture/evm-compatibility",
+        "https://docs.mantrachain.io/resources/chain-registry",
+        "https://github.com/MANTRA-Chain/mantrachain/blob/main/go.mod",
+        "https://coinranking.com/coin/bYcgeaaLY+mantra-mantra/about",
+        "https://learn.qbc.network/dilithium-blockchain-signatures",
+        "https://developers.quip.network/docs/guides/post-quantum-signatures-for-blockchains"
+      ]
     },
     "markets": [
       "binance",
@@ -45599,7 +45935,7 @@
       "bingx",
       "kraken"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:29:47.833Z"
   },
   {
     "id": 40798,
@@ -45614,21 +45950,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "DRAMB is a BEP-20 token on BNB Smart Chain, whose production transaction and account signatures remain ECDSA secp256k1. BEP-713/BEP-736 propose ML-DSA-44 and SLH-DSA verification, but only a testnet around January 2027 is targeted and no mainnet date is set.",
+      "checkedAt": "2026-12-06T02:30:10.386Z",
+      "sources": [
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
+        "https://defillama.com/rwa/asset/dramb",
+        "https://cryptobriefing.com/bnb-chain-post-quantum-testnet-rollout/",
+        "https://www.neweconomy.jp/posts/632419",
+        "https://cryptoslate.com/coins/roundhill-memory-etf-tokenized-bstocks/"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "DRAMB addresses are standard BNB Smart Chain EVM addresses derived from secp256k1 keys, not PQ keys. Phase 2 of BEP-713 would only add optional PQ key registration later and has no announced mainnet date.",
+      "checkedAt": "2026-12-06T02:30:10.386Z",
+      "sources": [
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://coinmarketcap.com/currencies/roundhill-memory-etf-tokenized-bstocks/",
+        "https://www.techtimes.com/articles/332231/20261205/bnb-chain-post-quantum-plan-proposes-lattice-hash-signatures-days-after-anthropic-lattice-paper.htm",
+        "https://cryptobriefing.com/bnb-chain-post-quantum-testnet-rollout/",
+        "https://www.neweconomy.jp/posts/632419",
+        "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "DRAMB transfers settle as ordinary ECDSA-signed BNB Smart Chain transactions. A May 2026 ML-DSA-44 transaction PoC is not in production, and BEP-713 has no mainnet activation date.",
+      "checkedAt": "2026-12-06T02:30:10.386Z",
+      "sources": [
+        "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://cryptobriefing.com/bnb-chain-post-quantum-testnet-rollout/",
+        "https://www.neweconomy.jp/posts/632419",
+        "https://cryptoslate.com/coins/roundhill-memory-etf-tokenized-bstocks/",
+        "https://cryptorank.io/ko/price/roundhill-memory-etf-tokenized-bstocks"
+      ]
     },
     "markets": [
       "binance",
@@ -45642,7 +45999,7 @@
       "tokocrypto",
       "bitkan"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:30:10.386Z"
   },
   {
     "id": 38841,
@@ -45658,21 +46015,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "UAI is a BEP-20 utility token, not a PQ chain. Transfers rely on host ECDSA secp256k1 (BSC) or Ed25519 (Solana), not ML-DSA/SLH-DSA. No UnifAI PQ signature deployment or date.",
+      "checkedAt": "2026-12-06T02:28:48.625Z",
+      "sources": [
+        "https://www.coindesk.com/price/unifai",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://x.com/UnifaiNetwork/status/1985632063178129627",
+        "https://bingx.com/es-la/learn/article/what-is-unifai-uai-agentic-finance-autonomous-defi-how-to-buy",
+        "https://www.frontiersin.org/journals/blockchain/articles/10.3389/fbloc.2026.1905568/full",
+        "https://www.coinbase.com/en-ca/price/unifai-network"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "UAI accounts are standard EVM/BEP-20 addresses from secp256k1 keys (Keccak-256), not PQ address formats. Host BSC PQ account migration has no mainnet date.",
+      "checkedAt": "2026-12-06T02:28:48.625Z",
+      "sources": [
+        "https://docs.unifai.network",
+        "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
+        "https://x.com/UnifaiNetwork/status/1985632063178129627",
+        "https://bingx.com/es-la/learn/article/what-is-unifai-uai-agentic-finance-autonomous-defi-how-to-buy",
+        "https://www.frontiersin.org/journals/blockchain/articles/10.3389/fbloc.2026.1905568/full",
+        "https://www.coindesk.com/price/unifai"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "UAI txs are ordinary smart-contract calls on non-PQ chains (BSC ECDSA, plus Solana/Base/Polygon). BNB BEP-713 PQ work is roadmap/testnet only (~Jan 2027 testnet); not production.",
+      "checkedAt": "2026-12-06T02:28:48.625Z",
+      "sources": [
+        "https://phemex.com/academy/what-is-unifai-network-uai-ai-defi-trading",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://x.com/UnifaiNetwork/status/1985632063178129627",
+        "https://bingx.com/es-la/learn/article/what-is-unifai-uai-agentic-finance-autonomous-defi-how-to-buy",
+        "https://www.frontiersin.org/journals/blockchain/articles/10.3389/fbloc.2026.1905568/full",
+        "https://www.coindesk.com/price/unifai"
+      ]
     },
     "markets": [
       "binance-alpha",
@@ -45686,7 +46064,7 @@
       "toobit",
       "xt"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:28:48.625Z"
   },
   {
     "id": 36215,
@@ -45702,21 +46080,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Unmodified Avalanche Subnet-EVM; production signatures are secp256k1 ECDSA, not ML-DSA/SLH-DSA/LMS/XMSS. No PQ migration date announced.",
+      "checkedAt": "2026-12-06T02:30:32.256Z",
+      "sources": [
+        "https://apertum.io/developers/",
+        "https://docs.avax.network/docs/rpcs/other/standards/cryptographic-primitives",
+        "https://apertum.io/roadmap/",
+        "https://hardyindex.com/chains/avalanche",
+        "https://apertum.io/",
+        "https://www.bekm.eu/wp-content/uploads/2025/03/GSB-Emergency-Cease-and-desist-Order.pdf"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "EVM 20-byte addresses from secp256k1 public keys (Keccak-256); same keys as Ethereum wallets. Not PQ-derived. No migration date.",
+      "checkedAt": "2026-12-06T02:30:32.256Z",
+      "sources": [
+        "https://apertum.io/developers/",
+        "https://docs.avax.network/academy/avalanche-l1/customizing-evm/02-intro-to-evm/02-accounts-keys-address",
+        "https://apertum.io/",
+        "https://hardyindex.com/chains/avalanche",
+        "https://www.bekm.eu/wp-content/uploads/2025/03/GSB-Emergency-Cease-and-desist-Order.pdf",
+        "https://gitlab.apertis.org/docs/apertis-website/-/merge_requests/%7B%7B%20.URL%20|%20absLangURL%20%7D%7D"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Mainnet transactions are EVM txs authorized by secp256k1 ECDSA on a classical Avalanche L1. No PQ tx scheme or migration date.",
+      "checkedAt": "2026-12-06T02:30:32.256Z",
+      "sources": [
+        "https://apertum.io/",
+        "https://docs.avax.network/docs/rpcs/other/standards/cryptographic-primitives",
+        "https://apertum.io/roadmap/",
+        "https://hardyindex.com/chains/avalanche",
+        "https://www.bekm.eu/wp-content/uploads/2025/03/GSB-Emergency-Cease-and-desist-Order.pdf",
+        "https://gitlab.apertis.org/docs/apertis-website/-/merge_requests/%7B%7B%20.URL%20|%20absLangURL%20%7D%7D"
+      ]
     },
     "markets": [
       "mexc",
@@ -45727,7 +46126,7 @@
       "weex",
       "bitexlive"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:30:32.256Z"
   },
   {
     "id": 37180,
@@ -45742,28 +46141,49 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "USDCV is an SG-FORGE token on Ethereum, Solana, and Canton. Production authorization uses secp256k1 ECDSA or Ed25519, not ML-DSA, SLH-DSA, LMS, or XMSS. Canton ML-DSA-65 is experimental only; no issuer PQ signature date.",
+      "checkedAt": "2026-12-06T02:31:18.006Z",
+      "sources": [
+        "https://www.sgforge.com/wp-content/uploads/2026/09/USDCV-WP-Ethereum_Solana_Canton_2026-09-30.pdf",
+        "https://blog.ethereum.org/2026/11/23/pqai-0",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://blog.digitalasset.com/blog/what-if-elliptic-curves-fell-tomorrow",
+        "https://cryptonews.net/news/blockchain/33390270/",
+        "https://www.kucoin.com/news/flash/xrp-ledger-completes-alphanet-quantum-resistant-test-main-network-still-vulnerable"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Holder access is a classical private key and host address: Ethereum keccak256(secp256k1 pubkey) or Solana Ed25519 pubkey. No production post-quantum address format and no SG-FORGE migration date.",
+      "checkedAt": "2026-12-06T02:31:18.006Z",
+      "sources": [
+        "https://www.sgforge.com/wp-content/uploads/2025/06/USDCV-White-Paper_iXBRL-1.html",
+        "https://www.sgforge.com/product/coinvertible/",
+        "https://ethereum.org/developers/docs/accounts/",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://cryptonews.net/news/blockchain/33390270/",
+        "https://www.kucoin.com/news/flash/xrp-ledger-completes-alphanet-quantum-resistant-test-main-network-still-vulnerable"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Mints, burns, and transfers are ordinary host-chain transactions on quantum-vulnerable ledgers. Solana recovery keys target 2027-03-31 and Ethereum PQ work is still pre-mainnet; neither makes USDCV transactions post-quantum in production.",
+      "checkedAt": "2026-12-06T02:31:18.006Z",
+      "sources": [
+        "https://www.sgforge.com/wp-content/uploads/2026/09/USDCV-WP-Ethereum_Solana_Canton_2026-09-30.pdf",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://blog.ethereum.org/2026/11/23/pqai-0",
+        "https://cryptonews.net/news/blockchain/33390270/",
+        "https://www.kucoin.com/news/flash/xrp-ledger-completes-alphanet-quantum-resistant-test-main-network-still-vulnerable",
+        "https://cryptonews.net/news/blockchain/33840293/"
+      ]
     },
     "markets": [
       "bitvavo",
       "bullish",
       "bit2me"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:31:18.006Z"
   },
   {
     "id": 38068,
@@ -45778,23 +46198,44 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "TIPon is an ERC-20/SPL on Ethereum, BNB Chain, and Solana. Production authorization is ECDSA secp256k1 or Ed25519, not ML-DSA, SLH-DSA, XMSS, or LMS. PQ signature plans are not live.",
+      "checkedAt": "2026-12-06T02:32:40.038Z",
+      "sources": [
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://metamask.io/news/what-is-ondo-stocks",
+        "https://blog.ethereum.org/2026/11/23/pqai-0",
+        "https://quantumsequrity.com/blog/pqc-benchmarks-2026"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Addresses remain classical: Ethereum and BNB Chain use keccak256 of secp256k1 keys; Solana addresses are Ed25519 public keys. No production post-quantum address scheme.",
+      "checkedAt": "2026-12-06T02:32:40.038Z",
+      "sources": [
+        "https://defillama.com/rwa/asset/TIPon",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://metamask.io/news/what-is-ondo-stocks",
+        "https://blog.ethereum.org/2026/11/23/pqai-0",
+        "https://quantumsequrity.com/blog/pqc-benchmarks-2026",
+        "https://www.blockchainposts.com/en/blog/ethereum-post-quantum-2028-devcon-8-leansphincs-leanxmss"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Transfers settle as ordinary ECDSA or Ed25519 transactions on non-PQ L1s. Ethereum’s ~2029 PQ target, Solana’s 2027-03-31 recovery-key target, and BNB’s undated mainnet plan are not in production.",
+      "checkedAt": "2026-12-06T02:32:40.038Z",
+      "sources": [
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://app.rwa.xyz/assets/TIPon",
+        "https://metamask.io/news/what-is-ondo-stocks",
+        "https://blog.ethereum.org/2026/11/23/pqai-0",
+        "https://quantumsequrity.com/blog/pqc-benchmarks-2026"
+      ]
     },
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:32:40.038Z"
   },
   {
     "id": 38007,
@@ -45809,23 +46250,44 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "EFAon transfers use secp256k1 ECDSA on Ethereum and BNB Chain and Ed25519 on Solana, not ML-DSA, SLH-DSA, XMSS, or other PQ signatures. Ondo has no token-level PQ cutover; Ethereum’s ~2029 target is not a firm account-signature date, Solana’s 2027-03-31 date is optional recovery keys, and BNB Chain has no mainnet date.",
+      "checkedAt": "2026-12-06T02:33:44.704Z",
+      "sources": [
+        "https://defillama.com/rwa/asset/EFAon",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://quantumize.com/guides/ml-dsa-explained",
+        "https://blog.stake.fish/ethereum-post-quantum-roadmap/"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Addresses are classical: Ethereum ERC-20 0x4111b60bc87F2Bd1e81E783E271D7F0ec6EE088B and BNB Chain use 20-byte keccak-256 ECDSA addresses; Solana uses Ed25519 public keys. No PQ address format is in production for EFAon.",
+      "checkedAt": "2026-12-06T02:33:44.704Z",
+      "sources": [
+        "https://docs.ondo.finance/partner-docs/tokens",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://quantumize.com/guides/ml-dsa-explained",
+        "https://blog.stake.fish/ethereum-post-quantum-roadmap/",
+        "https://blog.lambdaclass.com/making-ethereum-ready-for-pqai-day/"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "EFAon is an ERC-20/SPL token on quantum-vulnerable L1s, mainly Ethereum, not a PQ contract or PQ L2. Transactions are ECDSA or Ed25519 and are not post-quantum in production; no asset-level migration date is announced.",
+      "checkedAt": "2026-12-06T02:33:44.704Z",
+      "sources": [
+        "https://defillama.com/rwa/asset/EFAon",
+        "https://docs.ondo.finance/partner-docs/tokens",
+        "https://qrindex.org/projects/ondo-finance/",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://quantumize.com/guides/ml-dsa-explained",
+        "https://blog.stake.fish/ethereum-post-quantum-roadmap/"
+      ]
     },
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:33:44.704Z"
   },
   {
     "id": 5117,
@@ -45841,21 +46303,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "OGN is an ERC-20 on Ethereum and Base. Spends, governance, and Safe admin keys use ECDSA secp256k1. No Origin production ML-DSA/SLH-DSA/Falcon/XMSS signatures and no Origin PQ migration date.",
+      "checkedAt": "2026-12-06T02:34:55.267Z",
+      "sources": [
+        "https://docs.originprotocol.com/ogn/introduction-to-ogn",
+        "https://docs.originprotocol.com/ogn/governance",
+        "https://ethereum.org/roadmap/future-proofing/",
+        "https://www.kraken.com/learn/what-is-origin-ogn",
+        "https://blockchainreporter.net/ethereum-post-quantum-plan-three-deadlines/",
+        "https://blog.originprotocol.com/combat-covid-19-with-origin-support-a-charity-fdc7b7c58c8d"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "OGN accounts are standard 20-byte Ethereum/Base addresses derived from secp256k1 keys, not post-quantum address or key formats. Host chains are still classical.",
+      "checkedAt": "2026-12-06T02:34:55.267Z",
+      "sources": [
+        "https://docs.originprotocol.com/registry/contracts",
+        "https://docs.originprotocol.com/ogn/introduction-to-ogn",
+        "https://blog.ethereum.org/2026/09/07/protocol-priorities",
+        "https://www.kraken.com/learn/what-is-origin-ogn",
+        "https://blockchainreporter.net/ethereum-post-quantum-plan-three-deadlines/",
+        "https://blog.originprotocol.com/combat-covid-19-with-origin-support-a-charity-fdc7b7c58c8d"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "OGN transfers and governance execute as ordinary Ethereum/Base transactions authorized by ECDSA, not PQ signatures. Ethereum L1 PQ target is Dec 2029 and Base PQ signatures are planned for Q1 2027; neither is live or an Origin commitment.",
+      "checkedAt": "2026-12-06T02:34:55.267Z",
+      "sources": [
+        "https://docs.originprotocol.com/registry/contracts",
+        "https://blog.ethereum.org/2026/09/07/protocol-priorities",
+        "https://ethereum.org/roadmap/future-proofing/",
+        "https://www.kraken.com/learn/what-is-origin-ogn",
+        "https://blockchainreporter.net/ethereum-post-quantum-plan-three-deadlines/",
+        "https://blog.originprotocol.com/combat-covid-19-with-origin-support-a-charity-fdc7b7c58c8d"
+      ]
     },
     "markets": [
       "binance",
@@ -45869,7 +46352,7 @@
       "bitunix",
       "whitebit"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:34:55.267Z"
   },
   {
     "id": 39159,
@@ -45885,21 +46368,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Production auth is secp256k1 ECDSA and BLS (Ethereum/Base/AVS). Pico 3.2 only made pre-wrapper proving hash-based; final wrapper and user signatures remain ECC. No Brevis PQ signature cutover date.",
+      "checkedAt": "2026-12-06T02:35:47.760Z",
+      "sources": [
+        "https://blog.brevis.network/2026/11/27/pico-3-2-standards-compliant-formally-verified-core-and-faster/",
+        "https://github.com/brevis-network/brevis-avs",
+        "https://blog.projecteleven.com/posts/announcing-ml-dsa-b-optimizing-post-quantum-signatures-with-blake3",
+        "https://blog.brevis.network/2025/10/17/the-brevis-guide-the-infinite-compute-layer-for-everything/",
+        "https://academy.binance.com/ur-PK/articles/what-is-brevis-brev",
+        "https://coprocessor-docs.brevis.network/developer-resources/security-and-transparency/trusted-setup.html"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "BREV is an ERC-20 on Ethereum, Base, and BNB Chain using standard EVM addresses from secp256k1 keys. Planned Brevis rollup is not specified as a PQ chain.",
+      "checkedAt": "2026-12-06T02:35:47.760Z",
+      "sources": [
+        "https://blog.brevis.network/2025/12/24/introducing-brev-token/",
+        "https://x.com/CoinbaseMarkets/status/2008624768950423905",
+        "https://blog.projecteleven.com/posts/announcing-ml-dsa-b-optimizing-post-quantum-signatures-with-blake3",
+        "https://blog.brevis.network/2025/10/17/the-brevis-guide-the-infinite-compute-layer-for-everything/",
+        "https://academy.binance.com/ur-PK/articles/what-is-brevis-brev",
+        "https://coprocessor-docs.brevis.network/developer-resources/security-and-transparency/trusted-setup.html"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "ProverNet and token transfers settle on Base/Ethereum with ECDSA txs. On-chain proofs use BN254 KZG/PLONK, not ML-DSA, SLH-DSA, LMS, or XMSS. No announced PQ tx migration date.",
+      "checkedAt": "2026-12-06T02:35:47.760Z",
+      "sources": [
+        "https://blog.brevis.network/2025/12/24/introducing-brev-token/",
+        "https://coprocessor-docs.brevis.network/developer-resources/security-and-transparency/trusted-setup.html",
+        "https://blog.projecteleven.com/posts/announcing-ml-dsa-b-optimizing-post-quantum-signatures-with-blake3",
+        "https://blog.brevis.network/2025/10/17/the-brevis-guide-the-infinite-compute-layer-for-everything/",
+        "https://academy.binance.com/ur-PK/articles/what-is-brevis-brev",
+        "https://x.com/brevis_zk/status/2126284955068359109"
+      ]
     },
     "markets": [
       "binance",
@@ -45913,7 +46417,7 @@
       "mexc",
       "bingx"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:35:47.760Z"
   },
   {
     "id": 36410,
@@ -45929,21 +46433,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "MYX is an EVM perps protocol on BNB Chain, Arbitrum, and Linea. Orders, permits, and admin actions use ECDSA/secp256k1 (EIP-712, Gnosis Safe, EIP-4337/7702), not ML-DSA, SLH-DSA, Falcon, LMS, or XMSS. No MYX production PQ signature migration is announced; the Dec 2026 post is satirical.",
+      "checkedAt": "2026-12-06T02:35:18.681Z",
+      "sources": [
+        "https://storage.googleapis.com/exponential-science-project1.appspot.com/_MYX_Finance_Whitepaper_1759764298793.pdf",
+        "https://x.com/MYX_Finance/status/2128742972246442239",
+        "https://myxfinance.gitbook.io/myx/protocol/api",
+        "https://bscscan.com/readcontract?m=normal&n=&a=0x134a1dee21c183b999216aee7360eb2189ea7777&v=0x024f18294970b5c76c0691b87f138a0317156422",
+        "https://blockscan.com/token/0xd82544bf0dfe8385ef8fa34d67e6e4940cc63e16?filteraddress=0x909B711a5f3C08E407dAa3fb1151e1f2c51b0A47&chainid=56",
+        "https://www.coincarp.com/currencies/myx/"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "MYX token and protocol accounts are standard EVM addresses (BEP-20 0xD82544bf0dfe8385eF8FA34D67e6e4940CC63e16 on BNB Chain) derived from secp256k1, not post-quantum address schemes. Host chains have not shipped PQ addresses on mainnet.",
+      "checkedAt": "2026-12-06T02:35:18.681Z",
+      "sources": [
+        "https://1inch.com/tokens/bsc/myx",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://myxfinance.gitbook.io/myx/protocol/api",
+        "https://bscscan.com/readcontract?m=normal&n=&a=0x134a1dee21c183b999216aee7360eb2189ea7777&v=0x024f18294970b5c76c0691b87f138a0317156422",
+        "https://blockscan.com/token/0xd82544bf0dfe8385ef8fa34d67e6e4940cc63e16?filteraddress=0x909B711a5f3C08E407dAa3fb1151e1f2c51b0A47&chainid=56",
+        "https://www.coincarp.com/currencies/myx/"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Settlement and token transfers are ordinary ECDSA-signed transactions on BNB Chain, Arbitrum, and Linea. Those chains remain classically signed in production. BNB Chain BEP-713 targets PQ verification tools on testnet around January 2027 with no mainnet date, and MYX has no PQ transaction plan.",
+      "checkedAt": "2026-12-06T02:35:18.681Z",
+      "sources": [
+        "https://myxfinance.gitbook.io/myx/tutorials/how-to-trade-on-bnb-chain",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://myxfinance.gitbook.io/myx/protocol/api",
+        "https://bscscan.com/readcontract?m=normal&n=&a=0x134a1dee21c183b999216aee7360eb2189ea7777&v=0x024f18294970b5c76c0691b87f138a0317156422",
+        "https://blockscan.com/token/0xd82544bf0dfe8385ef8fa34d67e6e4940cc63e16?filteraddress=0x909B711a5f3C08E407dAa3fb1151e1f2c51b0A47&chainid=56",
+        "https://www.coincarp.com/currencies/myx/"
+      ]
     },
     "markets": [
       "binance-alpha",
@@ -45957,7 +46482,7 @@
       "xt",
       "bitunix"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:35:18.681Z"
   },
   {
     "id": 40814,
@@ -45972,21 +46497,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Production auth is EIP-712 ECDSA secp256k1 (r,s,v). Prividium can add PQ signatures later but has not chosen a scheme or date.",
+      "checkedAt": "2026-12-06T02:36:55.200Z",
+      "sources": [
+        "https://api-docs.grvt.io/schemas/signature",
+        "https://prividium.com/newsroom/post-quantum-finance-prividium",
+        "https://messari.io/report/grvt-from-perps-to-private-wealth-management",
+        "https://bt365.ai/articles/which-crypto-tokens-are-quantum-resistant/",
+        "https://api-docs.grvt.io/builder_codes/",
+        "https://multiversx.com/quantum-proof"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "On-chain account IDs are Ethereum 20-byte addresses from secp256k1 SecureKeys, not ML-DSA/SLH-DSA or other PQ keys.",
+      "checkedAt": "2026-12-06T02:36:55.200Z",
+      "sources": [
+        "https://help.grvt.io/en/articles/9614877-what-is-a-securekey",
+        "https://api-docs.grvt.io/learn/",
+        "https://messari.io/report/grvt-from-perps-to-private-wealth-management",
+        "https://api-docs.grvt.io/schemas/signature",
+        "https://bt365.ai/articles/which-crypto-tokens-are-quantum-resistant/",
+        "https://api-docs.grvt.io/builder_codes/"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Orders settle on a ZKsync Prividium L2 anchored to Ethereum and are still ECDSA-signed. Q1 2027 Airbender Prime only drops the BN254 proof wrapper for hashes, which is not a PQ transaction scheme.",
+      "checkedAt": "2026-12-06T02:36:55.200Z",
+      "sources": [
+        "https://messari.io/report/grvt-from-perps-to-private-wealth-management",
+        "https://prividium.com/newsroom/post-quantum-finance-prividium",
+        "https://api-docs.grvt.io/schemas/signature",
+        "https://bt365.ai/articles/which-crypto-tokens-are-quantum-resistant/",
+        "https://api-docs.grvt.io/builder_codes/",
+        "https://multiversx.com/quantum-proof"
+      ]
     },
     "markets": [
       "okx",
@@ -46000,7 +46546,7 @@
       "bingx",
       "toobit"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:36:55.200Z"
   },
   {
     "id": 37529,
@@ -46016,21 +46562,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "RHEA is NEAR smart contracts. Default signing is Ed25519/secp256k1; ML-DSA-65 is opt-in on NEAR since 2026-07-20, not required for RHEA.",
+      "checkedAt": "2026-12-06T02:36:24.890Z",
+      "sources": [
+        "https://x.com/rhea_finance/article/2106054625329828343",
+        "https://www.prnewswire.com/news-releases/near-protocol-brings-quantum-safe-signing-to-mainnet-302829646.html",
+        "https://mcgsignal.com/feed/mcg-2026-09-28/rheafinance",
+        "https://x.com/rhea_finance/status/2106054625329828343",
+        "https://x.com/rhea_finance/status/2113256508586868894",
+        "https://rhaefinance.com/"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "RHEA uses named NEAR accounts (e.g. token.rhealab.near). Implicit addresses are Ed25519-derived; PQ universal accounts are optional and not RHEA's address scheme.",
+      "checkedAt": "2026-12-06T02:36:24.890Z",
+      "sources": [
+        "https://qdaycountdown.com/crypto/is-near-quantum-safe/",
+        "https://cryptoquantum.info/chain/near",
+        "https://mcgsignal.com/feed/mcg-2026-09-28/rheafinance",
+        "https://x.com/rhea_finance/status/2106054625329828343",
+        "https://x.com/rhea_finance/status/2113256508586868894",
+        "https://rhaefinance.com/"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "RHEA swaps and loans settle on NEAR. Default tx signatures and consensus remain Ed25519; NEAR targets PQ consensus by end of 2027, with no RHEA migration date.",
+      "checkedAt": "2026-12-06T02:36:24.890Z",
+      "sources": [
+        "https://x.com/NEARProtocol/article/2091945625419989355",
+        "https://bsc.news/news/near-protocol-quantum-safe-consensus-2027-2128645710019232033",
+        "https://mcgsignal.com/feed/mcg-2026-09-28/rheafinance",
+        "https://x.com/rhea_finance/status/2106054625329828343",
+        "https://x.com/rhea_finance/status/2113256508586868894",
+        "https://rhaefinance.com/"
+      ]
     },
     "markets": [
       "binance-alpha",
@@ -46042,7 +46609,7 @@
       "kcex",
       "binance-us"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:36:24.890Z"
   },
   {
     "id": 42040,
@@ -46057,21 +46624,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "ORBIO is an ERC-20 on Robinhood Chain (Arbitrum Orbit, chain 4663). Production account, sequencer, and batch signatures are ECDSA secp256k1; Orbio OAuth id_tokens use ES256. No ML-DSA, SLH-DSA, LMS, or XMSS is in production. Arbitrum's Dec 2026 SPHINCS working group has no dated migration for this chain.",
+      "checkedAt": "2026-12-06T02:34:15.862Z",
+      "sources": [
+        "https://www.orbio.so/protocol",
+        "https://layerqu.com/chains/robinhood-chain/",
+        "https://www.offchain.io/blog/news/Post-Quantum-Cryptography",
+        "https://www.orbio.so/developers/docs",
+        "https://orbiochain.com/",
+        "https://www.gate.com/news/detail/arbitrum-aligns-with-ethereum-on-post-quantum-cryptography-migration-favors-26091165"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "ORBIO wallets use standard 20-byte Keccak-256 Ethereum addresses from secp256k1 keys. No post-quantum address scheme is live, spent keys stay forgeable, and no migration date is published.",
+      "checkedAt": "2026-12-06T02:34:15.862Z",
+      "sources": [
+        "https://www.orbio.so/protocol",
+        "https://layerqu.com/chains/robinhood-chain/",
+        "https://www.orbio.so/developers/docs",
+        "https://orbiochain.com/",
+        "https://www.gate.com/news/detail/arbitrum-aligns-with-ethereum-on-post-quantum-cryptography-migration-favors-26091165",
+        "https://www.ietf.org/ietf-ftp/rfc/rfc9980.pdf"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "ORBIO transfers and protocol calls are ordinary EVM transactions authorized by ECDSA secp256k1 on a non-PQ Orbit L2. No post-quantum transaction format is in production and no dated upgrade is announced.",
+      "checkedAt": "2026-12-06T02:34:15.862Z",
+      "sources": [
+        "https://www.orbio.so/protocol",
+        "https://layerqu.com/chains/robinhood-chain/",
+        "https://www.offchain.io/blog/news/Post-Quantum-Cryptography",
+        "https://orbiochain.com/",
+        "https://www.gate.com/news/detail/arbitrum-aligns-with-ethereum-on-post-quantum-cryptography-migration-favors-26091165",
+        "https://www.ietf.org/ietf-ftp/rfc/rfc9980.pdf"
+      ]
     },
     "markets": [
       "lbank",
@@ -46081,7 +46669,7 @@
       "btse",
       "hibt"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:34:15.862Z"
   },
   {
     "id": 34987,
@@ -46097,21 +46685,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "FLOCK is an ERC-20 on Base (also bridged to Ethereum, BNB, Solana, HyperEVM, Robinhood). Production auth is secp256k1 ECDSA/Ed25519, not ML-DSA, SLH-DSA, LMS, or XMSS. Base targets NIST PQ signature verification in Q1 2027; not live and not a committed date.",
+      "checkedAt": "2026-12-06T02:37:26.951Z",
+      "sources": [
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://docs.flock.io/flock-tokenomics/contract-details",
+        "https://hackmd.io/@aiv768/B1U-S-nGfg",
+        "https://ethresear.ch/t/faster-aggregatable-and-quantum-safe-privacy-pools/26163",
+        "https://dex.lcx.com/token/flock",
+        "https://ethlabs.org/writings/pqai27.html"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Accounts are classical 20-byte keccak(secp256k1) addresses (Solana mint uses Ed25519). No PQ address scheme in production. Base account migration to PQ keys is only a Q1 2027 target.",
+      "checkedAt": "2026-12-06T02:37:26.951Z",
+      "sources": [
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://docs.flock.io/flock-tokenomics/contract-details",
+        "https://hackmd.io/@aiv768/B1U-S-nGfg",
+        "https://ethresear.ch/t/faster-aggregatable-and-quantum-safe-privacy-pools/26163",
+        "https://dex.lcx.com/token/flock",
+        "https://ethlabs.org/writings/pqai27.html"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "FLOCK transfers are classical EVM (and Solana) transactions on non-PQ chains, checked with ecrecover/ECDSA. Base PQ transaction verification is not in production; full-stack signing upgrade is an H1 2027 target only.",
+      "checkedAt": "2026-12-06T02:37:26.951Z",
+      "sources": [
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://docs.chain.link/ccip/directory/mainnet/token/FLOCK",
+        "https://hackmd.io/@aiv768/B1U-S-nGfg",
+        "https://ethresear.ch/t/faster-aggregatable-and-quantum-safe-privacy-pools/26163",
+        "https://dex.lcx.com/token/flock",
+        "https://ethlabs.org/writings/pqai27.html"
+      ]
     },
     "markets": [
       "upbit",
@@ -46125,7 +46734,7 @@
       "bingx",
       "kraken"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:37:26.951Z"
   },
   {
     "id": 42461,
@@ -46140,23 +46749,44 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "NVDAc is a Base token; production tx signatures remain secp256k1 ECDSA. Base targets NIST PQ signature verification in Q1 2027, not live as of 2026-12-06.",
+      "checkedAt": "2026-12-06T02:38:30.756Z",
+      "sources": [
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://www.coindesk.com/business/2026/08/24/coinbase-debuts-tokenized-stocks-on-base-network-joining-race-to-bring-equities-on-blockchain",
+        "https://skybitcoins.com/token/nvidia-coinbase-tokenized-stock",
+        "https://www.crowdfundinsider.com/2026/11/324827-ethereum-l2-bases-everest-upgrade-lays-groundwork-for-quantum-resistant-wallets-by-2027/",
+        "https://ethereum.org/roadmap/future-proofing/",
+        "https://cointelegraph.com/interview/base-quantum-security-2027-priority-regulators-warn-risks"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Holders use classical Base/Ethereum 20-byte addresses, not PQ address formats. PQ key migration is only targeted for Q1 2027 and is not in production.",
+      "checkedAt": "2026-12-06T02:38:30.756Z",
+      "sources": [
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://app.rwa.xyz/assets/NVDAc",
+        "https://skybitcoins.com/token/nvidia-coinbase-tokenized-stock",
+        "https://www.crowdfundinsider.com/2026/11/324827-ethereum-l2-bases-everest-upgrade-lays-groundwork-for-quantum-resistant-wallets-by-2027/",
+        "https://ethereum.org/roadmap/future-proofing/",
+        "https://cointelegraph.com/interview/base-quantum-security-2027-priority-regulators-warn-risks"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "NVDAc transfers are classical ECDSA transactions on Base, an L2 that settles to non-PQ Ethereum. Full-stack PQ protocol upgrade is targeted for H1 2027, not shipped.",
+      "checkedAt": "2026-12-06T02:38:30.756Z",
+      "sources": [
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://skybitcoins.com/token/nvidia-coinbase-tokenized-stock",
+        "https://www.crowdfundinsider.com/2026/11/324827-ethereum-l2-bases-everest-upgrade-lays-groundwork-for-quantum-resistant-wallets-by-2027/",
+        "https://ethereum.org/roadmap/future-proofing/",
+        "https://cointelegraph.com/interview/base-quantum-security-2027-priority-regulators-warn-risks"
+      ]
     },
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:38:30.756Z"
   },
   {
     "id": 30096,
@@ -46172,21 +46802,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "DEGEN transfers use Base/Ethereum secp256k1 ECDSA (ecrecover), not ML-DSA, SLH-DSA, LMS, or XMSS. Degen Chain (Arbitrum Orbit, Ethereum-style accounts) sunset 2026-08-31. Host Base only targets NIST PQ signature verification in Q1 2027; not live and no calendar date.",
+      "checkedAt": "2026-12-06T02:37:54.026Z",
+      "sources": [
+        "https://storage.googleapis.com/exponential-science-project1.appspot.com/Degen_white_paper_250626_final_version_1759765966354.pdf",
+        "https://x.com/base/status/2128930491281662306",
+        "https://basescan.org/token/0x4ed4e862860bed51a9570b96d89af5e1b0efefed",
+        "https://getblock.io/blog/quantum-resistant-blockchains/",
+        "https://x.com/conordeegan/status/2120172460716802176",
+        "https://www.quanchain.ai/blog/quantum-resistant-blockchain-guide-2026"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Addresses are classical 20-byte Ethereum accounts (keccak256 of secp256k1 keys) on Base, not PQ-key addresses. No DEGEN PQ address scheme is in production; Base account migration is only a Q1 2027 target.",
+      "checkedAt": "2026-12-06T02:37:54.026Z",
+      "sources": [
+        "https://storage.googleapis.com/exponential-science-project1.appspot.com/Degen_white_paper_250626_final_version_1759765966354.pdf",
+        "https://x.com/base/status/2128930491281662306",
+        "https://www.alchemy.com/docs/reference/degen-deprecation-notice",
+        "https://getblock.io/blog/quantum-resistant-blockchains/",
+        "https://x.com/conordeegan/status/2120172460716802176",
+        "https://www.quanchain.ai/blog/quantum-resistant-blockchain-guide-2026"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "DEGEN is an ERC-20 on Base; transfers are classical EVM transactions authorized by ECDSA. Former L3 settled to Base with AnyTrust/BLS, not PQ, and shut down 2026-08-31. Base full-stack PQ upgrade is targeted H1 2027 only.",
+      "checkedAt": "2026-12-06T02:37:54.026Z",
+      "sources": [
+        "https://x.com/degentokenbase/status/2086430796412576030",
+        "https://www.alchemy.com/docs/reference/degen-deprecation-notice",
+        "https://x.com/base/status/2128930491281662306",
+        "https://getblock.io/blog/quantum-resistant-blockchains/",
+        "https://x.com/conordeegan/status/2120172460716802176",
+        "https://www.quanchain.ai/blog/quantum-resistant-blockchain-guide-2026"
+      ]
     },
     "markets": [
       "coinbase-exchange",
@@ -46200,7 +46851,7 @@
       "coinw",
       "whitebit"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:37:54.026Z"
   },
   {
     "id": 2840,
@@ -46216,21 +46867,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "QuarkChain L1 uses Ethereum-style secp256k1 ECDSA (v,r,s). Super World Computer is an OP Stack Ethereum L2 and also signs with ECDSA. No ML-DSA, SLH-DSA, LMS, or XMSS production signatures and no announced migration date.",
+      "checkedAt": "2026-12-06T02:39:06.647Z",
+      "sources": [
+        "https://developers.quarkchain.io/",
+        "https://github.com/QuarkChain/swc-doc",
+        "https://qubitchain.io/whitepaper",
+        "https://getblock.io/blog/quantum-resistant-blockchains/",
+        "https://ethresear.ch/uploads/short-url/lnem006ZvsVOOeegOvx1pPWWTct.pdf",
+        "https://www.rfc-editor.org/info/rfc9958/"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Addresses are a 20-byte Ethereum recipient (hash of an ECDSA public key) plus a 4-byte shard key, not a post-quantum address scheme. No PQ address migration date has been announced.",
+      "checkedAt": "2026-12-06T02:39:06.647Z",
+      "sources": [
+        "https://developers.quarkchain.io/",
+        "https://github.com/QuarkChain/pyquarkchain/blob/b7754692955fde64bcdce69079f1dafb3d38c9ac/quarkchain/core.py",
+        "https://qubitchain.io/whitepaper",
+        "https://getblock.io/blog/quantum-resistant-blockchains/",
+        "https://ethresear.ch/uploads/short-url/lnem006ZvsVOOeegOvx1pPWWTct.pdf",
+        "https://www.rfc-editor.org/info/rfc9958/"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Production transactions are Ethereum-style ECDSA-signed EVM transactions on the L1 and on the OP Stack L2. Settlement remains on quantum-vulnerable Ethereum. No post-quantum transaction format or migration date is published.",
+      "checkedAt": "2026-12-06T02:39:06.647Z",
+      "sources": [
+        "https://developers.quarkchain.io/",
+        "https://www.securities.io/investing-in-quarkchain/",
+        "https://qubitchain.io/whitepaper",
+        "https://getblock.io/blog/quantum-resistant-blockchains/",
+        "https://ethresear.ch/uploads/short-url/lnem006ZvsVOOeegOvx1pPWWTct.pdf",
+        "https://www.rfc-editor.org/info/rfc9958/"
+      ]
     },
     "markets": [
       "binance",
@@ -46244,7 +46916,7 @@
       "tokocrypto",
       "pionex"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:39:06.647Z"
   },
   {
     "id": 42421,
@@ -46259,23 +46931,44 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "GOOGLc is a B20 token on Base; transfers are authorized with classical ECDSA/secp256k1, not ML-DSA or other PQ signatures. Base targets native PQ signature verification in Q1 2027, but that is not live and has no fixed date.",
+      "checkedAt": "2026-12-06T02:39:26.143Z",
+      "sources": [
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://www.coindesk.com/business/2026/08/24/coinbase-debuts-tokenized-stocks-on-base-network-joining-race-to-bring-equities-on-blockchain",
+        "https://cryptobriefing.com/ethereum-post-quantum-transition-2028/",
+        "https://blockchainreporter.net/ethereum-post-quantum-plan-three-deadlines/",
+        "https://hotpaths.com/tokenized-stocks-on-base-coinbase-launch-details/",
+        "https://www.tokenpost.com/news/technology/68791"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "GOOGLc uses Base/EVM addresses derived from classical keys or B20 address layout, not post-quantum keys. Base account migration to PQ keys is a Q1 2027 target only and is not in production.",
+      "checkedAt": "2026-12-06T02:39:26.143Z",
+      "sources": [
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://docs.base.org/specifications/b20/architecture",
+        "https://cryptobriefing.com/ethereum-post-quantum-transition-2028/",
+        "https://blockchainreporter.net/ethereum-post-quantum-plan-three-deadlines/",
+        "https://hotpaths.com/tokenized-stocks-on-base-coinbase-launch-details/",
+        "https://www.tokenpost.com/news/technology/68791"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "GOOGLc transfers settle as ordinary Base transactions on an Ethereum L2 that still uses ECC for signing, proving, networking, and L1 settlement. Full-stack PQ hardening is targeted for H1 2027 and is not shipped.",
+      "checkedAt": "2026-12-06T02:39:26.143Z",
+      "sources": [
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://www.coinbase.com/en-ca/price/alphabet-inc-base-0xb2000000000000000000002d0ba3164cc74f58b7",
+        "https://cryptobriefing.com/ethereum-post-quantum-transition-2028/",
+        "https://blockchainreporter.net/ethereum-post-quantum-plan-three-deadlines/",
+        "https://hotpaths.com/tokenized-stocks-on-base-coinbase-launch-details/",
+        "https://www.tokenpost.com/news/technology/68791"
+      ]
     },
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:39:26.143Z"
   },
   {
     "id": 32068,
@@ -46291,23 +46984,44 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "GCB transfers are authorized by ECDSA secp256k1 on BSC and TRON, not ML-DSA, FN-DSA, or SLH-DSA. TRON FN-DSA-512 is Nile testnet only (TIP-899 draft); BNB BEP-736/BEP-713 has no mainnet date.",
+      "checkedAt": "2026-12-06T02:40:14.195Z",
+      "sources": [
+        "https://docs.gcbex.com/gcb-token/editor",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://financefeeds.com/justin-sun-says-tron-is-ready-to-bring-quantum-resistance-to-mainnet/",
+        "https://www.tokenpost.com/news/technology/69053",
+        "https://forklog.com/en/fireblocks-unveils-post-quantum-bitcoin-claims-20x-cost-cut-vs-starkwares-qsb/",
+        "https://cloud.google.com/blog/products/identity-security/how-were-helping-customers-prepare-for-a-quantum-safe-future"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "GCB uses standard BSC keccak256(secp256k1) and TRON Base58 ECDSA-derived addresses. Host roadmaps would keep classical addresses with optional PQ keys; neither is in production.",
+      "checkedAt": "2026-12-06T02:40:14.195Z",
+      "sources": [
+        "https://coinmarketcap.com/currencies/global-commercial-business/",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://financefeeds.com/justin-sun-says-tron-is-ready-to-bring-quantum-resistance-to-mainnet/",
+        "https://forklog.com/en/fireblocks-unveils-post-quantum-bitcoin-claims-20x-cost-cut-vs-starkwares-qsb/",
+        "https://cloud.google.com/blog/products/identity-security/how-were-helping-customers-prepare-for-a-quantum-safe-future",
+        "https://getblock.io/blog/quantum-resistant-blockchains/"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "GCB is a BEP-20/TRC-20 token; production transfers are ordinary ECDSA transactions on non-PQ chains. TRON targets a full PQ solution in Q1 2027 and BNB only a verification testnet around Jan 2027, with no GCB or mainnet production date.",
+      "checkedAt": "2026-12-06T02:40:14.195Z",
+      "sources": [
+        "https://docs.gcbex.com/gcb-token/editor",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://www.tokenpost.com/news/technology/69053",
+        "https://forklog.com/en/fireblocks-unveils-post-quantum-bitcoin-claims-20x-cost-cut-vs-starkwares-qsb/",
+        "https://cloud.google.com/blog/products/identity-security/how-were-helping-customers-prepare-for-a-quantum-safe-future",
+        "https://getblock.io/blog/quantum-resistant-blockchains/"
+      ]
     },
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:40:14.195Z"
   },
   {
     "id": 32037,
@@ -46323,21 +47037,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Live signatures are classical: Ethereum ECDSA for token and reward claims, Ed25519 relay identity, Curve25519 ntor, and RSA blind credentials. No ML-DSA, SLH-DSA, XMSS, or other PQ signature is in production, and Anyone has published no migration date.",
+      "checkedAt": "2026-12-06T02:40:55.089Z",
+      "sources": [
+        "https://docs.anyone.io/sdk/native-sdk/manual",
+        "https://docs.anyone.io/resources/token",
+        "https://ethereum.org/roadmap/security/",
+        "https://github.com/NON-OS/microkernel/blob/feat/toolkit-design-system/docs/security/anonymity-transports.md",
+        "https://docs.anyone.io/relay/vps-hardening-and-best-practices",
+        "https://www.rootdata.com/projects/detail/anyone%20protocol?k=OTE1Mg%3D%3D"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "ANYONE accounts are standard Ethereum addresses tied to secp256k1 keys, not addresses derived from post-quantum public keys. No PQ address format is live.",
+      "checkedAt": "2026-12-06T02:40:55.089Z",
+      "sources": [
+        "https://docs.anyone.io/resources/token",
+        "https://etherscan.io/token/0xfeac2eae96899709a43e252b6b92971d32f9c0f9",
+        "https://ethereum.org/roadmap/security/",
+        "https://github.com/NON-OS/microkernel/blob/feat/toolkit-design-system/docs/security/anonymity-transports.md",
+        "https://docs.anyone.io/relay/vps-hardening-and-best-practices",
+        "https://www.rootdata.com/projects/detail/anyone%20protocol?k=OTE1Mg%3D%3D"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Token transfers and reward claims are ERC-20 transactions on Ethereum, still authorized by ECDSA on a non-PQ L1. No post-quantum transaction scheme is in production and no protocol migration date is announced.",
+      "checkedAt": "2026-12-06T02:40:55.089Z",
+      "sources": [
+        "https://docs.anyone.io/resources/token",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://ethereum.org/roadmap/security/",
+        "https://github.com/NON-OS/microkernel/blob/feat/toolkit-design-system/docs/security/anonymity-transports.md",
+        "https://docs.anyone.io/relay/vps-hardening-and-best-practices",
+        "https://www.rootdata.com/projects/detail/anyone%20protocol?k=OTE1Mg%3D%3D"
+      ]
     },
     "markets": [
       "kucoin",
@@ -46347,7 +47082,7 @@
       "poloniex",
       "cofinex"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:40:55.089Z"
   },
   {
     "id": 31525,
@@ -46363,21 +47098,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Type-1 Ethereum-equivalent rollup; production signatures are ECDSA secp256k1 (v,r,s), not ML-DSA/SLH-DSA/XMSS. No Taiko PQ signature migration date.",
+      "checkedAt": "2026-12-06T02:41:29.963Z",
+      "sources": [
+        "https://docs.taiko.xyz/protocol/overview",
+        "https://github.com/taikoxyz/taiko-mono/blob/main/packages/protocol/docs/Derivation.md",
+        "https://x.com/taikoxyz/status/2125367134360351044",
+        "https://arxiv.org/html/2601.17785v1",
+        "https://www.certik.com/post-quantum",
+        "https://docs.taiko.xyz/protocol/proving-system"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Accounts use 20-byte Ethereum addresses derived from secp256k1 keys; no PQ address scheme in production.",
+      "checkedAt": "2026-12-06T02:41:29.963Z",
+      "sources": [
+        "https://docs.taiko.xyz/resources/faq",
+        "https://github.com/taikoxyz/taiko-mono/blob/b47fc34cb0e7fe9b7ebd9416b3051a067483b860/packages/protocol/contracts/libs/LibAddress.sol",
+        "https://www.verdict.finance/products/quantum-readiness",
+        "https://arxiv.org/html/2601.17785v1",
+        "https://www.certik.com/post-quantum",
+        "https://x.com/taikoxyz/status/2125367134360351044"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "L2 transactions are legacy/EIP-1559 ECDSA txs settled on Ethereum; not a PQ transaction format. Verdict lists Taiko Alethia stage 0 as of 2026-12-04.",
+      "checkedAt": "2026-12-06T02:41:29.963Z",
+      "sources": [
+        "https://github.com/taikoxyz/taiko-mono/blob/main/packages/protocol/docs/Derivation.md",
+        "https://docs.taiko.xyz/protocol/overview",
+        "https://www.verdict.finance/products/quantum-readiness",
+        "https://arxiv.org/html/2601.17785v1",
+        "https://www.certik.com/post-quantum",
+        "https://x.com/taikoxyz/status/2125367134360351044"
+      ]
     },
     "markets": [
       "upbit",
@@ -46391,7 +47147,7 @@
       "toobit",
       "coinw"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:41:29.963Z"
   },
   {
     "id": 36935,
@@ -46407,21 +47163,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Production signatures are Ed25519, secp256k1, and secp256r1 (plus multisig). No ML-DSA, SLH-DSA, Falcon, LMS, or XMSS, and no announced PQ migration.",
+      "checkedAt": "2026-12-06T02:42:20.744Z",
+      "sources": [
+        "https://pub.dev/documentation/mgo/latest/cryptography_signature/SignatureScheme.html",
+        "https://github.com/MangoNet-Labs/mgo-go-sdk",
+        "https://docs.mangonet.io/references/glossary",
+        "https://github.com/MangoNet-Labs/Mango-Audits/blob/main/Mango%20Network%20Audit%20Report.pdf",
+        "https://docs.mangonet.io/references",
+        "https://pkg.go.dev/github.com/bsv-blockchain/go-sdk/primitives/ec"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Addresses are a truncated Keccak-256 of a scheme flag plus a classical public key, not PQ key material. No PQ address format or migration date is published.",
+      "checkedAt": "2026-12-06T02:42:20.744Z",
+      "sources": [
+        "https://pub.dev/documentation/mgo/latest/cryptography_ed25519_publickey/Ed25519PublicKey/toMgoAddress.html",
+        "https://pkg.go.dev/github.com/mangonet-labs/mgo-go-sdk/account/keypair",
+        "https://github.com/MangoNet-Labs/Mango-Audits/blob/main/Mango%20Network%20Audit%20Report.pdf",
+        "https://docs.mangonet.io/references",
+        "https://pkg.go.dev/github.com/bsv-blockchain/go-sdk/primitives/ec",
+        "https://pub.dev/documentation/mgo/latest/mgo"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Transactions are authorized by Ed25519/ECDSA signatures on a DPoS/BFT chain (Tendermint or HotStuff-style). No post-quantum transaction or consensus signatures and no migration date.",
+      "checkedAt": "2026-12-06T02:42:20.744Z",
+      "sources": [
+        "https://github.com/MangoNet-Labs/mgo-go-sdk",
+        "https://phemex.com/academy/what-is-mango-network-mgo-coin",
+        "https://docs.mangonet.io/references/glossary",
+        "https://github.com/MangoNet-Labs/Mango-Audits/blob/main/Mango%20Network%20Audit%20Report.pdf",
+        "https://docs.mangonet.io/references",
+        "https://pkg.go.dev/github.com/bsv-blockchain/go-sdk/primitives/ec"
+      ]
     },
     "markets": [
       "bitget",
@@ -46434,7 +47211,7 @@
       "binance-alpha",
       "cofinex"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:42:20.744Z"
   },
   {
     "id": 3441,
@@ -46450,26 +47227,47 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Production signing is secp256k1 ECDSA (DER/compact), not ML-DSA, SLH-DSA, XMSS, or LMS. No PQ signature migration date is published.",
+      "checkedAt": "2026-12-06T02:42:47.223Z",
+      "sources": [
+        "https://github.com/DiviProject/Divi/blob/master/divi/src/key.h",
+        "https://github.com/DiviProject/Divi/tree/master/divi/src/secp256k1",
+        "https://blog.projecteleven.com/posts/why-project-eleven-is-the-leader-in-post-quantum-cryptography-for-blockchains",
+        "https://github.com/RustCrypto/elliptic-curves/blob/master/k256/README.md",
+        "https://raw.githubusercontent.com/DiviProject/docs/master/source/index.html.md",
+        "https://quantum.systems/roadmap"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Mainnet addresses are Base58Check P2PKH (version 30, D...) of secp256k1 pubkey hashes, not post-quantum address types. No migration date announced.",
+      "checkedAt": "2026-12-06T02:42:47.223Z",
+      "sources": [
+        "https://github.com/DiviProject/Divi/blob/master/divi/src/chainparams.cpp",
+        "https://chainz.cryptoid.info/divi/address.dws?D5jiqhyHoR7o2wKq9ServEBH8puA6ms3nn.htm",
+        "https://blog.projecteleven.com/posts/why-project-eleven-is-the-leader-in-post-quantum-cryptography-for-blockchains",
+        "https://github.com/RustCrypto/elliptic-curves/blob/master/k256/README.md",
+        "https://raw.githubusercontent.com/DiviProject/docs/master/source/index.html.md",
+        "https://quantum.systems/roadmap"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "UTXO spends are authorized by secp256k1 ECDSA script signatures. Litepaper vaults/escrow still use those keys; no PQ transaction upgrade is scheduled.",
+      "checkedAt": "2026-12-06T02:42:47.223Z",
+      "sources": [
+        "https://github.com/DiviProject/Divi/blob/master/divi/src/key.h",
+        "https://www.diviproject.org/divi-litepaper-new",
+        "https://blog.projecteleven.com/posts/why-project-eleven-is-the-leader-in-post-quantum-cryptography-for-blockchains",
+        "https://github.com/RustCrypto/elliptic-curves/blob/master/k256/README.md",
+        "https://raw.githubusercontent.com/DiviProject/docs/master/source/index.html.md",
+        "https://quantum.systems/roadmap"
+      ]
     },
     "markets": [
       "nonkyc"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:42:47.223Z"
   },
   {
     "id": 36153,
@@ -46548,21 +47346,45 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "plannedDate": "2027-03-31",
+      "nore": "GIGA is an SPL token with no native signature scheme; spends use Solana Ed25519, which is not post-quantum. Host-chain target is optional Falcon-512, ML-DSA-44, or SLH-DSA-128s recovery keys by 2027-03-31; not in production.",
+      "checkedAt": "2026-12-06T02:43:13.271Z",
+      "sources": [
+        "https://www.coinbase.com/en-ca/price/gigachad-meme",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://blockonomi.com/solana-wallets-could-keep-their-addresses-under-new-post-quantum-backup-key-plan/",
+        "https://www.okx.com/learn/what-is-post-quantum-cryptography",
+        "https://eprint.iacr.org/2025/645",
+        "https://getblock.io/blog/quantum-resistant-blockchains/"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "plannedDate": "2027-03-31",
+      "nore": "GIGA balances sit in Solana accounts whose addresses are Ed25519 public keys, exposed and not post-quantum. No GIGA-specific address migration; Solana’s recovery-key program is only targeted for 2027-03-31.",
+      "checkedAt": "2026-12-06T02:43:13.271Z",
+      "sources": [
+        "https://coinranking.com/coin/zLj2fBVng+gigachad-giga/about",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://blockonomi.com/solana-wallets-could-keep-their-addresses-under-new-post-quantum-backup-key-plan/",
+        "https://www.okx.com/learn/what-is-post-quantum-cryptography",
+        "https://eprint.iacr.org/2025/645",
+        "https://getblock.io/blog/quantum-resistant-blockchains/"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "plannedDate": "2027-03-31",
+      "nore": "GIGA transfers are ordinary Solana transactions authorized by Ed25519, not ML-DSA, SLH-DSA, LMS, or XMSS. PQ signatures exist only in test clusters; mainnet asset protection is targeted for 2027-03-31, consensus later in 2027.",
+      "checkedAt": "2026-12-06T02:43:13.271Z",
+      "sources": [
+        "https://phantom.com/tokens/solana/63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+        "https://getblock.io/blog/quantum-resistant-blockchains/",
+        "https://blockonomi.com/solana-wallets-could-keep-their-addresses-under-new-post-quantum-backup-key-plan/",
+        "https://www.okx.com/learn/what-is-post-quantum-cryptography",
+        "https://eprint.iacr.org/2025/645",
+        "https://dev.to/yourmememachine/building-a-post-quantum-vault-on-solana-today-wots-one-time-signatures-enforced-by-the-program-2ap1"
+      ]
     },
     "markets": [
       "coinbase-exchange",
@@ -46576,7 +47398,7 @@
       "kcex",
       "biconomy"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:43:13.271Z"
   },
   {
     "id": 35319,
@@ -46592,21 +47414,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "ANIME is an ERC-20 on Ethereum and Arbitrum One; production account signatures are secp256k1 ECDSA, not ML-DSA, SLH-DSA, LMS, or XMSS. No Animecoin PQ signature migration is announced.",
+      "checkedAt": "2026-12-06T02:43:46.197Z",
+      "sources": [
+        "https://www.anime.xyz/animechain-faq",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://decrypt.co/301080/anime-azuki-ethereum-token-airdrop-tokenomics",
+        "https://solanahub.de/en/news/anza-quantumglow-post-quantum-alpenglow/",
+        "https://www.lookonchain.com/feeds/1854",
+        "https://github.com/ANIME-AnimeCoin/ANIME-AnimeCoin.github.io"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Holders use standard Ethereum/Arbitrum addresses derived from secp256k1 public keys, not post-quantum address schemes. No PQ address rollout is announced for ANIME.",
+      "checkedAt": "2026-12-06T02:43:46.197Z",
+      "sources": [
+        "https://www.anime.xyz/blueprint",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://www.anime.xyz/animechain-faq",
+        "https://solanahub.de/en/news/anza-quantumglow-post-quantum-alpenglow/",
+        "https://www.lookonchain.com/feeds/1854",
+        "https://github.com/ANIME-AnimeCoin/ANIME-AnimeCoin.github.io"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "ANIME transfers are classical ECDSA transactions on Ethereum and Arbitrum. Animechain is an Arbitrum Orbit L3 on that non-PQ stack and stops on 2027-01-08 without a PQ upgrade.",
+      "checkedAt": "2026-12-06T02:43:46.197Z",
+      "sources": [
+        "https://www.anime.xyz/animechain-faq",
+        "https://www.quanchain.ai/blog/ethereum-l2-quantum-resistance-2026",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://solanahub.de/en/news/anza-quantumglow-post-quantum-alpenglow/",
+        "https://www.lookonchain.com/feeds/1854",
+        "https://github.com/ANIME-AnimeCoin/ANIME-AnimeCoin.github.io"
+      ]
     },
     "markets": [
       "binance",
@@ -46620,7 +47463,7 @@
       "htx",
       "crypto-com-exchange"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:43:46.197Z"
   },
   {
     "id": 37610,
@@ -46635,26 +47478,47 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "TaleX $X is a BEP-20 token on BNB Chain; production authorization is ECDSA/secp256k1. BNB BEP-713 proposes ML-DSA/SLH-DSA verification tools with testnet around Jan 2027, but no mainnet date and no TaleX PQ signature deployment.",
+      "checkedAt": "2026-12-06T02:44:05.769Z",
+      "sources": [
+        "https://docs.talex.world/tokenomics/governance-token-x",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://dev.to/exocognosis/i-built-a-pqc-native-l1-blockchain-from-scratch-in-9-months-550h",
+        "https://coinengineer.net/blog/what-is-talex-x/",
+        "https://eprint.iacr.org/2026/1628.pdf",
+        "https://x.com/NaoXprotocol/status/2126025471523529030"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Addresses are standard 20-byte BNB Chain accounts derived from ECDSA keys, not PQ address formats. BEP-713 Phase 2 would only later allow optional PQ key registration; no activation date.",
+      "checkedAt": "2026-12-06T02:44:05.769Z",
+      "sources": [
+        "https://docs.talex.world/tokenomics/governance-token-x",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://dev.to/exocognosis/i-built-a-pqc-native-l1-blockchain-from-scratch-in-9-months-550h",
+        "https://coinengineer.net/blog/what-is-talex-x/",
+        "https://eprint.iacr.org/2026/1628.pdf",
+        "https://x.com/NaoXprotocol/status/2126025471523529030"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "X transfers are ordinary BNB Chain transactions signed with ECDSA, not ML-DSA, SLH-DSA, LMS, or XMSS. No production PQ transaction path or dated mainnet migration for TaleX.",
+      "checkedAt": "2026-12-06T02:44:05.769Z",
+      "sources": [
+        "https://coinengineer.net/blog/what-is-talex-x/",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://dev.to/exocognosis/i-built-a-pqc-native-l1-blockchain-from-scratch-in-9-months-550h",
+        "https://eprint.iacr.org/2026/1628.pdf",
+        "https://x.com/NaoXprotocol/status/2126025471523529030",
+        "https://www.coinbase.com/en-ca/price/talex"
+      ]
     },
     "markets": [
       "binance-alpha"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:44:05.769Z"
   },
   {
     "id": 7429,
@@ -46670,21 +47534,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Liquity is an immutable Ethereum DeFi protocol; actions are authorized with ECDSA secp256k1, not ML-DSA, SLH-DSA, XMSS, or other PQ signatures. No Liquity PQ migration date is announced.",
+      "checkedAt": "2026-12-06T02:44:55.797Z",
+      "sources": [
+        "https://docs.liquity.org/v2-documentation/risk-disclosure.md",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://silencelaboratories.com/blog/post-quantum-migration-guide",
+        "https://news.bit2me.com/en/ethereum-post-quantum-hash-signatures/",
+        "https://decrypt.co/resources/what-is-lattice-based-cryptography-inside-post-quantum-security",
+        "https://learn.qbc.network/dilithium-blockchain-signatures"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "LQTY and protocol accounts use standard Ethereum addresses derived from secp256k1 public keys, not post-quantum address schemes.",
+      "checkedAt": "2026-12-06T02:44:55.797Z",
+      "sources": [
+        "https://www.liquity.org/blog/liquity-goes-live-on-ethereum-mainnet",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://silencelaboratories.com/blog/post-quantum-migration-guide",
+        "https://news.bit2me.com/en/ethereum-post-quantum-hash-signatures/",
+        "https://decrypt.co/resources/what-is-lattice-based-cryptography-inside-post-quantum-security",
+        "https://learn.qbc.network/dilithium-blockchain-signatures"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "Liquity transactions are ordinary Ethereum (and EVM L2) transactions on quantum-vulnerable chains; no production PQ transaction type exists for the protocol.",
+      "checkedAt": "2026-12-06T02:44:55.797Z",
+      "sources": [
+        "https://docs.liquity.org/v2-documentation/risk-disclosure.md",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://silencelaboratories.com/blog/post-quantum-migration-guide",
+        "https://news.bit2me.com/en/ethereum-post-quantum-hash-signatures/",
+        "https://decrypt.co/resources/what-is-lattice-based-cryptography-inside-post-quantum-security",
+        "https://learn.qbc.network/dilithium-blockchain-signatures"
+      ]
     },
     "markets": [
       "binance",
@@ -46698,7 +47583,7 @@
       "ourbit",
       "bitunix"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:44:55.797Z"
   },
   {
     "id": 4039,
@@ -46757,21 +47642,42 @@
     "priceBaselineDate": "2026-12-03",
     "signatures": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "DESU is a BEP-20 token on BNB Smart Chain; production signatures remain ECDSA/secp256k1. BNB BEP-713 PQ signature tools are not on mainnet and have no activation date.",
+      "checkedAt": "2026-12-06T02:44:26.346Z",
+      "sources": [
+        "https://dexsport.io/academy-articles/desu-lists-on-weex/",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://intel.arkm.com/explorer/address/0x32f1518BaAcE69e85b9E5fF844eBd617c52573ac",
+        "https://getblock.io/blog/quantum-resistant-blockchains/",
+        "https://kannaudits.com/blog/post-quantum-cryptography-web3-security",
+        "https://coinpaper.com/17142/dexsport-review-web3-sportsbook-and-casino-for-crypto-first-players"
+      ]
     },
     "addresses": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "DESU accounts use standard BSC secp256k1/Keccak addresses, not a post-quantum address scheme. No Dexsport PQ address migration date is announced.",
+      "checkedAt": "2026-12-06T02:44:26.346Z",
+      "sources": [
+        "https://skybitcoins.com/token/dexsport",
+        "https://bscscan.com/address/0x32f1518BaAcE69e85b9E5fF844eBd617c52573ac",
+        "https://intel.arkm.com/explorer/address/0x32f1518BaAcE69e85b9E5fF844eBd617c52573ac",
+        "https://getblock.io/blog/quantum-resistant-blockchains/",
+        "https://kannaudits.com/blog/post-quantum-cryptography-web3-security",
+        "https://coinpaper.com/17142/dexsport-review-web3-sportsbook-and-casino-for-crypto-first-players"
+      ]
     },
     "transactions": {
       "status": "no",
-      "nore": "No AI check yet.",
-      "checkedAt": null,
-      "sources": []
+      "nore": "DESU transfers settle as ordinary BSC EVM transactions under ECDSA, not ML-DSA, SLH-DSA, or another PQ scheme. Host-chain PQ work has no mainnet date.",
+      "checkedAt": "2026-12-06T02:44:26.346Z",
+      "sources": [
+        "https://coinranking.com/coin/exNU1uyM9u+dexsport-desu/about",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://intel.arkm.com/explorer/address/0x32f1518BaAcE69e85b9E5fF844eBd617c52573ac",
+        "https://getblock.io/blog/quantum-resistant-blockchains/",
+        "https://kannaudits.com/blog/post-quantum-cryptography-web3-security",
+        "https://coinpaper.com/17142/dexsport-review-web3-sportsbook-and-casino-for-crypto-first-players"
+      ]
     },
     "markets": [
       "mexc",
@@ -46779,7 +47685,7 @@
       "toobit",
       "weex"
     ],
-    "lastCheckedAt": null
+    "lastCheckedAt": "2026-12-06T02:44:26.346Z"
   },
   {
     "id": 34103,

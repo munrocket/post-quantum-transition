@@ -148,7 +148,14 @@
               <strong>once per day</strong>. AI readiness analysis uses rank-based TTL:
               about <strong>weekly</strong> near the top, monthly further down, and no
               age refresh below that. Hover or tap a cell for sources and detail.
-              Press star on GitHub and invest safely.
+              Press star on
+              <a
+                class="methodology-link"
+                href="https://github.com/munrocket/pqcmc"
+                target="_blank"
+                rel="noreferrer noopener"
+              >GitHub</a>
+              and invest safely.
             </p>
           </section>
           <section
@@ -158,12 +165,20 @@
           >
             <h2 id="cap-dist-title" class="cap-dist-title">Capitalization distribution</h2>
             <div class="cap-dist-body">
-              <div
-                id="capPieFooter"
-                class="cap-pie"
-                role="img"
-                aria-label="Market capitalization by readiness"
-              ></div>
+              <div class="cap-pie-interactive" id="capPieFooterWrap">
+                <svg
+                  id="capPieFooter"
+                  class="cap-pie-svg"
+                  viewBox="0 0 100 100"
+                  role="img"
+                  aria-label="Market capitalization by readiness"
+                ></svg>
+                <div class="cap-pie-readout" id="capPieReadout" aria-live="polite">
+                  <span class="cap-pie-readout-swatch" id="capPieReadoutSwatch" aria-hidden="true"></span>
+                  <span class="cap-pie-readout-pct" id="capPieReadoutPct"></span>
+                  <span class="cap-pie-readout-label" id="capPieReadoutLabel"></span>
+                </div>
+              </div>
               <ul id="capPieLegend" class="cap-pie-legend"></ul>
             </div>
           </section>
