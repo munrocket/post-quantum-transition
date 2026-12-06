@@ -70,10 +70,6 @@ Rules:
 - Today is ${todayIso}.
 `.trim();
 
-  if (logExchange) {
-    console.log(`[ai] ask ${coin.symbol}:\n${prompt}\n`);
-  }
-
   const body = await fetchJsonWithRetry(
     XAI_API,
     {
@@ -96,15 +92,6 @@ Rules:
 
   const content = extractOutputText(body);
   const citations = collectCitations(body);
-  if (logExchange) {
-    console.log(`[ai] reply ${coin.symbol} (extracted):\n${content || "(empty)"}\n`);
-    if (citations.length) {
-      console.log(`[ai] citations ${coin.symbol}:\n${citations.map((u) => `- ${u}`).join("\n")}\n`);
-    }
-    console.log(
-      `[ai] raw ${coin.symbol}:\n${JSON.stringify(body, null, 2)}\n`
-    );
-  }
   if (!content) throw new Error("Missing xAI message content");
   let parsed;
   try {
@@ -130,10 +117,15 @@ Rules:
     };
   };
 
-  return {
+  const result = {
     signatures: shape(parsed.signatures),
     addresses: shape(parsed.addresses),
     transactions: shape(parsed.transactions),
     lastCheckedAt: checkedAt,
   };
+  // --check / --force: print only the shaped result (stdout bypasses muted console.log).
+  if (logExchange) {
+    process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+  }
+  return result;
 }

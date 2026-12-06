@@ -470,37 +470,16 @@ async function runCheck(symbol, nameHint) {
     cmcId: typeof known?.id === "number" ? known.id : null,
   };
 
-  console.log(
-    `[check] AI for ${coin.name} (${coin.symbol})` +
-      (known ? " (already listed — result saved to ai.json only)" : " (not in list — will not add to coins.json)")
-  );
-  console.log(
-    `[env] XAI_API_KEY loaded (${XAI_API_KEY.slice(0, 8)}… len=${XAI_API_KEY.length})`
-  );
-
   const todayIso = new Date().toISOString();
+  // Quiet until analyzeCoinWithXai prints the shaped JSON result.
   const statuses = await analyzeCoinWithXai(XAI_API_KEY, coin, todayIso, {
     logExchange: true,
   });
 
-  console.log(
-    `[check] done ` +
-      `${formatStatusLog("sig", statuses.signatures)} ` +
-      `${formatStatusLog("addr", statuses.addresses)} ` +
-      `${formatStatusLog("tx", statuses.transactions)}`
-  );
-  console.log(`[check] result:\n${JSON.stringify(statuses, null, 2)}`);
-
   const ai = await readJson(paths.ai, {});
   ai[sym.toLowerCase()] = statuses;
-  await persistAi(ai, `check ${sym}`);
-
-  if (!known) {
-    console.log(
-      `[check] to show on the site, add to data/coins-forced.json then run a normal update / --force=${sym}`
-    );
-  }
-  console.log(`[done] check ${sym}`);
+  // persist without chatter — result already printed by analyzeCoinWithXai
+  await writeJson(paths.ai, ai);
 }
 
 /** Cap-distribution pie → favicon.svg + favicon.ico */
@@ -852,14 +831,28 @@ async function main() {
     throw new Error("Cannot combine --no-ai with --force");
   }
 
+  const quietAi = Boolean(forceTicker);
+  const log = (...args) => {
+    if (!quietAi) console.log(...args);
+  };
+  /** Mute console.log for --force until the AI result is printed. */
+  const muteLog = () => {
+    if (!quietAi) return () => {};
+    const orig = console.log;
+    console.log = () => {};
+    return () => {
+      console.log = orig;
+    };
+  };
+
   // Favicon refresh runs at the start (forced or once/month by mtime).
   const faviconStale = await faviconNeedsMonthlyRefresh();
   const needFavicon = updateFavicon || faviconStale;
-  if (needFavicon) {
+  if (needFavicon && !quietAi) {
     const reason = updateFavicon ? "--update-favicon" : "mtime older than 30 days";
     await updateFaviconFromStats(await readJson(paths.stats, null), reason);
-  } else {
-    console.log("[favicon] up to date (< 30 days), skip");
+  } else if (!needFavicon) {
+    log("[favicon] up to date (< 30 days), skip");
   }
   // Bare --update-favicon: regenerate icons and exit (no API keys).
   if (updateFavicon && process.argv.slice(2).every((a) => a === "--update-favicon")) {
@@ -896,14 +889,14 @@ async function main() {
     throw new Error("Missing secret: CMC_API_KEY (needed for market-cap fallback)");
   }
   if (XAI_API_KEY) {
-    console.log(
+    log(
       `[env] XAI_API_KEY loaded (${XAI_API_KEY.slice(0, 8)}… len=${XAI_API_KEY.length})`
     );
   }
   if (noAi) {
     console.log("[ai] --no-ai: skipping all AI checks");
   } else if (forceTicker) {
-    console.log(`[force] AI-only recheck for ${forceTicker} (reuse markets.json)`);
+    // Quiet until AI result is printed.
   } else if (skipMarkets) {
     console.log(
       skip > 0
@@ -911,7 +904,7 @@ async function main() {
         : `[skip] --skip=0: reusing markets.json; AI for all due coins`
     );
   }
-  if (!noAi) console.log(`[ai] concurrency=${concurrency}`);
+  if (!noAi) log(`[ai] concurrency=${concurrency}`);
 
   await mkdir(LOGO_DIR, { recursive: true });
 
@@ -922,6 +915,8 @@ async function main() {
 
   let merged;
   let rows;
+  const unmute = muteLog();
+  try {
 
   if (skipMarkets) {
     if (!Array.isArray(previousCoins) || previousCoins.length === 0) {
@@ -1132,12 +1127,14 @@ async function main() {
           });
           applyStatuses(i, key, statuses, true);
           aiDone += 1;
-          console.log(
-            `[ai] ${n} ${coin.symbol} done ` +
-              `${formatStatusLog("sig", statuses.signatures)} ` +
-              `${formatStatusLog("addr", statuses.addresses)} ` +
-              `${formatStatusLog("tx", statuses.transactions)}`
-          );
+          if (!forceTicker) {
+            console.log(
+              `[ai] ${n} ${coin.symbol} done ` +
+                `${formatStatusLog("sig", statuses.signatures)} ` +
+                `${formatStatusLog("addr", statuses.addresses)} ` +
+                `${formatStatusLog("tx", statuses.transactions)}`
+            );
+          }
         } catch (err) {
           console.error(`[ai] ${n} ${coin.symbol} failed: ${err.message}`);
           if (isFatalAiAuthError(err)) {
@@ -1176,32 +1173,47 @@ async function main() {
 
   if (fatalAiError) throw fatalAiError;
 
-  console.log(`[ai] finished: checked=${aiDone} skipped=${aiSkipped} failed=${aiFailed}`);
+  log(`[ai] finished: checked=${aiDone} skipped=${aiSkipped} failed=${aiFailed}`);
   await persistAi(ai, "final");
   await persistMarkets(marketsBySymbol, "final");
   await persistCoins(rows, "final");
   // After market scrape (+ AI), before CoinGecko github backfill.
   const stats = await writeCapitalizationDistribution(rows, ai);
   // Refresh favicon again with fresh stats when this run requested/needed it.
-  if (needFavicon) {
+  if (needFavicon && !quietAi) {
     await updateFaviconFromStats(stats, "fresh stats");
   }
   // Slow CG github last — skip on --force (AI-only).
   if (!forceTicker) {
     await backfillGithubFromCoingecko(rows, forcedBySymbol);
-  } else {
-    console.log(`[force] skipping CoinGecko github backfill`);
   }
-  console.log(`[done] ${rows.length} coins`);
+  log(`[done] ${rows.length} coins`);
+  } finally {
+    unmute();
+  }
 }
 
 main()
   .then(async (result) => {
     if (result?.skipBeforeDeploy) return;
     // Refresh sitemap + IndexNow after every successful update-data run.
+    // Stay quiet on --force (result already printed).
+    const quietForce = process.argv.slice(2).some(
+      (a) => a === "--force" || a.startsWith("--force=")
+    );
     try {
       const { runBeforeDeploy } = await import("./before-deploy.mjs");
-      await runBeforeDeploy();
+      if (quietForce) {
+        const orig = console.log;
+        console.log = () => {};
+        try {
+          await runBeforeDeploy();
+        } finally {
+          console.log = orig;
+        }
+      } else {
+        await runBeforeDeploy();
+      }
     } catch (err) {
       console.warn(`[before-deploy] skipped: ${err.message}`);
     }
