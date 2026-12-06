@@ -1,6 +1,6 @@
 # Post-Quantum Transition Critic
 
-`post-quantum-transition.dev` is a static GitHub Pages website that tracks blockchain post-quantum transition readiness.
+`pqcmc.com` is a static GitHub Pages website that tracks blockchain post-quantum transition readiness.
 
 It shows:
 - CMC top `(800 − nForced + 1)` coins,
@@ -76,7 +76,3 @@ AI runner is token hungry and script time consuming:
 - Do not commit secrets or logs containing credentials.
 - Extend `data/coins-forced.json` for PQ-claim coins outside the CMC listing window.
 - Generated files may change daily; review PRs accordingly.
-
-## 2do
-- fix ai generator batch, it skips 10 with whatever --jobs=n
-- og:image https://keywordseverywhere.com/tools/open-graph-generator/

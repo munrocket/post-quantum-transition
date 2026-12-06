@@ -1,5 +1,5 @@
 const PAGE_SIZE = 100;
-const GITHUB_REPO = "munrocket/post-quantum-transition";
+const GITHUB_REPO = "munrocket/pqcmc";
 const SORT_KEYS = new Set([
   "coin",
   "marketCap",

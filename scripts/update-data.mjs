@@ -913,6 +913,11 @@ async function main() {
     aiSkipped += 1;
     if (skipByFlag) skippedByFlag += 1;
     else skippedFresh += 1;
+    const reason = skipByFlag ? "--skip" : "cache fresh";
+    // Progress every `--jobs` skips (never a hardcoded ×10).
+    if (aiSkipped === 1 || aiSkipped % concurrency === 0) {
+      console.log(`[ai] ${n} ${coin.symbol} skip (${reason})`);
+    }
     const st = statusesOrDefault(cached);
     rows[i] = {
       ...rows[i],
@@ -923,11 +928,11 @@ async function main() {
     };
   }
 
-  const batchSize = concurrency;
+  const batchSize = Math.max(1, concurrency);
   const batchCount = Math.ceil(jobs.length / batchSize) || 0;
   console.log(
     `[ai] skipped=${aiSkipped} (--skip=${skippedByFlag}, cache fresh=${skippedFresh}); ` +
-      `queue=${jobs.length} batchSize=${batchSize} batches=${batchCount}`
+      `queue=${jobs.length} jobs=${batchSize} batches=${batchCount}`
   );
 
   const applyStatuses = (i, key, statuses, saveToCache) => {
