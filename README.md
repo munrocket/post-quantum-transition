@@ -3,7 +3,7 @@
 `pqcmc.com` is a static GitHub Pages website that tracks blockchain post-quantum transition readiness.
 
 It shows:
-- CMC top `(800 − nForced + 1)` coins,
+- CMC top 800 coins,
 - manually curated PQ-claim coins from `data/coins-forced.json`,
 - status columns for `Signatures`, `Addresses`, `Transactions`.
 
@@ -11,7 +11,6 @@ Status rendering:
 - green cell text: `post-quantum`
 - yellow cell text: planned transition date
 - red cell text: `vulnerable`
-- full row light green when all three statuses are post-quantum
 
 ## How updates work
 
@@ -28,9 +27,9 @@ Data pipeline:
 2. Merge forced PQ list from `data/coins-forced.json` (skip if already listed).
 3. Refresh market caps + GitHub links from CoinMarketCap.
 4. Decide which coins need xAI refresh:
-   - newly detected by script diff (not AI),
    - stale cache by rank TTL,
    - planned transitions nearing date,
+   - newly detected by script diff (not AI),
    - forced-list coins on first appearance only (TTL infinity).
 5. Run xAI checks and save cache.
 
@@ -81,14 +80,20 @@ AI runner is token hungry and script time consuming:
 
 ## Search engines
 
-After deploy, submit the sitemap `https://pqcmc.com/sitemap.xml` once per console:
+`scripts/update-data.mjs` auto-runs `scripts/before-deploy.mjs`, which:
+- refreshes `sitemap.xml` (`lastmod` from `data/stats.json`)
+- POSTs changed URLs to [IndexNow](https://www.indexnow.org) (Bing / Yandex / others)
+- pings Google’s sitemap endpoint
 
+IndexNow ownership file: `indexnow.txt` → `https://pqcmc.com/indexnow.txt`.
+Optional override: Actions secret / env `INDEXNOW_KEY`.
+
+One-time console signup (sitemap `https://pqcmc.com/sitemap.xml`):
 - Google: https://search.google.com/search-console
-- Bing / Yahoo / DuckDuckGo: https://www.bing.com/webmasters (Yahoo + DDG use Bing’s index)
+- Bing / Yahoo / DuckDuckGo: https://www.bing.com/webmasters
 - Yandex (ya.ru): https://webmaster.yandex.com
-- IndexNow (optional push): https://www.indexnow.org
 
-Also works: `https://www.google.com/ping?sitemap=https://pqcmc.com/sitemap.xml`
+Manual: `node scripts/before-deploy.mjs` (or `--no-indexnow`)
 
 ## 2do
 - improve coingecko integration 

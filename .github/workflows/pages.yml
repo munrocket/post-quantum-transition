@@ -18,6 +18,8 @@ on:
       - "CNAME"
       - "robots.txt"
       - "sitemap.xml"
+      - "indexnow.txt"
+      - "scripts/before-deploy.mjs"
       - "data/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -60,6 +62,7 @@ jobs:
           cp favicon.ico public/favicon.ico
           cp robots.txt public/robots.txt
           cp sitemap.xml public/sitemap.xml
+          cp indexnow.txt public/indexnow.txt
           # Keep custom domain pinned for GitHub Pages (Actions publish)
           cp CNAME public/CNAME
           # Bust browser/CDN cache for CSS/JS/JSON (data-cache + ?v=) on every deploy

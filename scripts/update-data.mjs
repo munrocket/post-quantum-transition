@@ -1091,7 +1091,17 @@ async function main() {
   console.log(`[done] ${rows.length} coins`);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main()
+  .then(async () => {
+    // Refresh sitemap + IndexNow after every successful update-data run.
+    try {
+      const { runBeforeDeploy } = await import("./before-deploy.mjs");
+      await runBeforeDeploy();
+    } catch (err) {
+      console.warn(`[before-deploy] skipped: ${err.message}`);
+    }
+  })
+  .catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
