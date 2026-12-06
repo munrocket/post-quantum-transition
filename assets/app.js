@@ -665,9 +665,15 @@ function render() {
   window.scrollTo(0, scrollY);
 }
 
-const TIP_SHOW_MS = 80;
+const TIP_SHOW_MS = 220;
+const TIP_MOVE_CANCEL_PX = 12;
 let tipTimer = null;
 let tipAnchor = null;
+let tipFrozen = false;
+let tipPoint = { x: 0, y: 0 };
+let tipPress = null; // { id, el, x, y, detail }
+let tipScrollLocked = false;
+let scrollLockY = 0;
 
 function parseDetail(el) {
   const raw = el?.getAttribute("data-detail");
@@ -679,14 +685,33 @@ function parseDetail(el) {
   }
 }
 
-function hideTip() {
-  clearTimeout(tipTimer);
-  tipTimer = null;
-  tipAnchor = null;
-  const tip = document.getElementById("tip");
-  if (!tip) return;
-  tip.hidden = true;
-  tip.innerHTML = "";
+function isCoarsePointer() {
+  return window.matchMedia("(hover: none), (pointer: coarse)").matches;
+}
+
+function lockScroll() {
+  if (tipScrollLocked) return;
+  tipScrollLocked = true;
+  scrollLockY = window.scrollY;
+  document.documentElement.classList.add("tip-scroll-lock");
+  document.body.classList.add("tip-scroll-lock");
+  document.body.style.top = `-${scrollLockY}px`;
+}
+
+function unlockScroll() {
+  if (!tipScrollLocked) return;
+  tipScrollLocked = false;
+  document.documentElement.classList.remove("tip-scroll-lock");
+  document.body.classList.remove("tip-scroll-lock");
+  document.body.style.top = "";
+  window.scrollTo(0, scrollLockY);
+}
+
+function tipEls() {
+  return {
+    tip: document.getElementById("tip"),
+    backdrop: document.getElementById("tipBackdrop"),
+  };
 }
 
 function placeTip(tip, clientX, clientY) {
@@ -705,8 +730,72 @@ function placeTip(tip, clientX, clientY) {
   tip.style.top = `${Math.max(8, top)}px`;
 }
 
-function preferDialog() {
-  return window.matchMedia("(max-width: 820px), (hover: none)").matches;
+function showFloatingTip(el, detail, clientX, clientY) {
+  const { tip, backdrop } = tipEls();
+  if (!tip || !detail) return;
+  tipAnchor = el;
+  tipPoint = { x: clientX, y: clientY };
+  tipFrozen = false;
+  tip.classList.remove("is-frozen");
+  tip.setAttribute("role", "tooltip");
+  tip.innerHTML = detailHtml(detail);
+  if (backdrop) backdrop.hidden = true;
+  placeTip(tip, clientX, clientY);
+  // Mobile: freeze page scroll under the tip while pressing.
+  if (isCoarsePointer()) lockScroll();
+}
+
+function ensureTipCloseButton(tip) {
+  if (tip.querySelector(".tip-close")) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "tip-close";
+  btn.setAttribute("aria-label", "Close details");
+  btn.textContent = "x";
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    hideTip();
+  });
+  tip.prepend(btn);
+}
+
+function freezeTip(el, detail, clientX, clientY) {
+  const { tip, backdrop } = tipEls();
+  if (!tip || !detail) return;
+  const wasVisible = !tip.hidden && tipAnchor === el;
+  tipAnchor = el;
+  tipFrozen = true;
+  tip.classList.add("is-frozen");
+  tip.setAttribute("role", "dialog");
+  tip.setAttribute("aria-modal", "true");
+  if (!wasVisible) {
+    tip.innerHTML = detailHtml(detail);
+    placeTip(tip, clientX, clientY);
+  }
+  ensureTipCloseButton(tip);
+  if (backdrop) backdrop.hidden = false;
+  tip.hidden = false;
+  lockScroll();
+}
+
+function hideTip() {
+  clearTimeout(tipTimer);
+  tipTimer = null;
+  tipPress = null;
+  const { tip, backdrop } = tipEls();
+  const wasOpen = tip && !tip.hidden;
+  tipAnchor = null;
+  tipFrozen = false;
+  if (backdrop) backdrop.hidden = true;
+  if (tip) {
+    tip.hidden = true;
+    tip.classList.remove("is-frozen");
+    tip.removeAttribute("aria-modal");
+    tip.setAttribute("role", "tooltip");
+    tip.innerHTML = "";
+  }
+  if (wasOpen) unlockScroll();
 }
 
 function openDetailDialog(detail) {
@@ -730,33 +819,50 @@ function closeDetailDialog() {
 
 function bindDetails() {
   const tip = document.getElementById("tip");
+  const backdrop = document.getElementById("tipBackdrop");
   const dialog = document.getElementById("detailDialog");
   const closeBtn = document.getElementById("detailDialogClose");
 
+  // Desktop hover: delay, then floating tip.
   document.addEventListener("pointerover", (e) => {
-    if (preferDialog()) return;
+    if (tipFrozen || isCoarsePointer()) return;
+    if (e.pointerType === "touch" || e.pointerType === "pen") return;
     const el = e.target.closest?.(".detail-trigger");
     if (!el) return;
     const detail = parseDetail(el);
     if (!detail) return;
     tipAnchor = el;
+    tipPoint = { x: e.clientX, y: e.clientY };
     clearTimeout(tipTimer);
     tipTimer = setTimeout(() => {
-      if (!tip || tipAnchor !== el) return;
-      tip.innerHTML = detailHtml(detail);
-      placeTip(tip, e.clientX, e.clientY);
+      if (tipFrozen || tipAnchor !== el) return;
+      showFloatingTip(el, detail, tipPoint.x, tipPoint.y);
     }, TIP_SHOW_MS);
   });
 
   document.addEventListener("pointermove", (e) => {
-    if (preferDialog() || !tip || tip.hidden) return;
+    if (tipFrozen) return;
+    // Mobile press: cancel pending tip if finger drifts (user is scrolling).
+    if (tipPress && e.pointerId === tipPress.id) {
+      const dx = e.clientX - tipPress.x;
+      const dy = e.clientY - tipPress.y;
+      if (Math.hypot(dx, dy) > TIP_MOVE_CANCEL_PX) {
+        clearTimeout(tipTimer);
+        tipTimer = null;
+        tipPress = null;
+        if (tip && !tip.hidden && !tipFrozen) hideTip();
+      }
+      return;
+    }
+    if (isCoarsePointer() || !tip || tip.hidden) return;
     const el = e.target.closest?.(".detail-trigger");
     if (!el || el !== tipAnchor) return;
+    tipPoint = { x: e.clientX, y: e.clientY };
     placeTip(tip, e.clientX, e.clientY);
   });
 
   document.addEventListener("pointerout", (e) => {
-    if (preferDialog()) return;
+    if (tipFrozen || isCoarsePointer()) return;
     const el = e.target.closest?.(".detail-trigger");
     if (!el || el !== tipAnchor) return;
     const next = e.relatedTarget?.closest?.(".detail-trigger");
@@ -764,50 +870,109 @@ function bindDetails() {
     hideTip();
   });
 
-  // Mobile: open details on press (pointerdown), not on release/click.
+  // Mobile: press → sleep → tip; release → freeze as modal. Lock scroll under tip.
   document.addEventListener(
     "pointerdown",
     (e) => {
-      if (!preferDialog()) return;
-      if (e.pointerType && e.pointerType !== "touch" && e.pointerType !== "pen") {
+      if (tipFrozen) return;
+      if (e.pointerType !== "touch" && e.pointerType !== "pen" && !isCoarsePointer()) {
         return;
       }
       const el = e.target.closest?.(".detail-trigger");
       if (!el) return;
-      if (el.classList.contains("market-buy") && el.getAttribute("data-buy-url")) {
+      const detail = parseDetail(el);
+      if (!detail) return;
+      tipPress = {
+        id: e.pointerId,
+        el,
+        x: e.clientX,
+        y: e.clientY,
+        detail,
+      };
+      tipAnchor = el;
+      tipPoint = { x: e.clientX, y: e.clientY };
+      clearTimeout(tipTimer);
+      tipTimer = setTimeout(() => {
+        if (!tipPress || tipPress.el !== el || tipFrozen) return;
+        showFloatingTip(el, detail, tipPress.x, tipPress.y);
+      }, TIP_SHOW_MS);
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "pointerup",
+    (e) => {
+      if (!tipPress || e.pointerId !== tipPress.id) return;
+      const press = tipPress;
+      tipPress = null;
+      clearTimeout(tipTimer);
+      tipTimer = null;
+      freezeTip(press.el, press.detail, press.x, press.y);
+      e.preventDefault();
+    },
+    { passive: false }
+  );
+
+  document.addEventListener("pointercancel", (e) => {
+    if (!tipPress || e.pointerId !== tipPress.id) return;
+    tipPress = null;
+    if (!tipFrozen) hideTip();
+  });
+
+  // Desktop click: freeze tip as modal; do not activate the underlying control.
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (e.target.closest?.("#tip")) return;
+      if (e.target === backdrop) return;
+
+      if (tipFrozen) {
+        if (!e.target.closest?.("#tip")) hideTip();
         return;
       }
-      if (el.tagName === "A" && el.classList.contains("checked-link")) {
+
+      const el = e.target.closest?.(".detail-trigger");
+      if (!el) return;
+      if (isCoarsePointer() || e.pointerType === "touch" || e.pointerType === "pen") {
+        // Mobile click after pointerup freeze — swallow activation.
+        e.preventDefault();
+        e.stopPropagation();
         return;
       }
       const detail = parseDetail(el);
       if (!detail) return;
       e.preventDefault();
-      openDetailDialog(detail);
+      e.stopPropagation();
+      freezeTip(el, detail, tipPoint.x || e.clientX, tipPoint.y || e.clientY);
     },
-    { passive: false }
+    true
   );
 
-  document.addEventListener("click", (e) => {
-    if (!preferDialog()) return;
-    const el = e.target.closest?.(".detail-trigger");
-    if (!el) return;
-    if (el.classList.contains("market-buy") && el.getAttribute("data-buy-url")) {
-      return;
-    }
-    if (el.tagName === "A" && el.classList.contains("checked-link")) {
-      return;
-    }
-    // Suppress click after pointerdown already opened the dialog.
+  backdrop?.addEventListener("click", (e) => {
     e.preventDefault();
-    e.stopPropagation();
+    hideTip();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (tipFrozen || (tip && !tip.hidden)) hideTip();
   });
 
   closeBtn?.addEventListener("click", closeDetailDialog);
   dialog?.addEventListener("click", (e) => {
     if (e.target === dialog) closeDetailDialog();
   });
-  document.addEventListener("scroll", hideTip, true);
+
+  document.addEventListener(
+    "scroll",
+    () => {
+      // Ignore scroll lock bookkeeping; only dismiss free-moving desktop tips.
+      if (tipFrozen || tipScrollLocked) return;
+      if (tip && !tip.hidden) hideTip();
+    },
+    true
+  );
 }
 
 function bindMarketBuyClicks() {

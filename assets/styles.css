@@ -610,6 +610,31 @@ tr:hover td {
   justify-content: center;
 }
 
+html.tip-scroll-lock,
+body.tip-scroll-lock {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+body.tip-scroll-lock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+
+.tip-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.45);
+  cursor: default;
+}
+
 .tip {
   position: fixed;
   z-index: 1000;
@@ -619,10 +644,39 @@ tr:hover td {
   border-radius: 10px;
   background: #161616;
   color: #f2f2f2;
+  font-family: var(--font-body);
   font-size: 0.84rem;
   line-height: 1.4;
   pointer-events: none;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.tip.is-frozen {
+  z-index: 1001;
+  pointer-events: auto;
+  max-height: min(70vh, 28rem);
+  overflow: auto;
+}
+
+.tip-close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.45rem;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a3a3a3;
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+  cursor: inherit;
+}
+
+.tip-close:hover {
+  color: #ffffff;
 }
 
 .tip .detail-kicker,
@@ -1059,10 +1113,6 @@ tr:hover td {
   #coinsTable td.updated-cell {
     padding-left: 0.32rem;
     padding-right: 0.32rem;
-  }
-
-  .tip {
-    display: none !important;
   }
 
   .th-full,

@@ -78,6 +78,5 @@ AI runner is token hungry and script time consuming:
 - Generated files may change daily; review PRs accordingly.
 
 ## 2do
-- fix mobile tap issues
 - fix ai generator batch, it skips 10 with whatever --jobs=n
 - og:image https://keywordseverywhere.com/tools/open-graph-generator/
