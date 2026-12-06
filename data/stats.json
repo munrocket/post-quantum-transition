@@ -1,1 +1,20 @@
+<<<<<<< Updated upstream
 {"generatedAt":"2026-12-06T10:50:16.205Z","title":"Capitalization distribution","totalMarketCapUsd":1698239917820,"coinsWithMarketCap":798,"greenUsd":201242335,"blueUsd":56784893,"yellowUsd":218129225773,"redUsd":1479852664819,"otherUsd":0,"greenPct":0.011850053275059695,"bluePct":0.0033437497496168703,"yellowPct":12.844429310848406,"redPct":87.14037688612692,"otherPct":0}
+=======
+{
+  "generatedAt": "2026-12-06T03:04:54.025Z",
+  "title": "Capitalization distribution",
+  "totalMarketCapUsd": 1642716892509.068,
+  "coinsWithMarketCap": 798,
+  "greenUsd": 200369619.89310434,
+  "blueUsd": 54788610.32957664,
+  "yellowUsd": 206698362800.3212,
+  "redUsd": 1435703693263.9668,
+  "otherUsd": 59678214.55711816,
+  "greenPct": 0.012197452939505719,
+  "bluePct": 0.003335243618630664,
+  "yellowPct": 12.58271365826234,
+  "redPct": 87.39812074806684,
+  "otherPct": 0.00363289711265867
+}
+>>>>>>> Stashed changes

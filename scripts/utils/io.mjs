@@ -10,8 +10,8 @@ export async function readJson(filePath, fallback) {
   }
 }
 
-/** Compact by default (smaller GH Pages payloads). Pass `{ pretty: true }` for diffs. */
-export async function writeJson(filePath, value, { pretty = false } = {}) {
+/** Pretty-printed by default (readable diffs). Pass `{ pretty: false }` to minify. */
+export async function writeJson(filePath, value, { pretty = true } = {}) {
   await mkdir(path.dirname(filePath), { recursive: true });
   const body = pretty ? `${JSON.stringify(value, null, 2)}\n` : `${JSON.stringify(value)}\n`;
   await writeFile(filePath, body, "utf8");

@@ -149,9 +149,23 @@ function defaultStatus() {
   };
 }
 
+/** Lean field: "yes" | "no" | "YYYY-MM-DD" (planned). */
+function statusLean(statusObj) {
+  if (typeof statusObj === "string") {
+    if (statusObj === "yes") return "yes";
+    if (/^\d{4}-\d{2}-\d{2}/.test(statusObj)) return statusObj.slice(0, 10);
+    return "no";
+  }
+  if (statusObj?.status === "yes") return "yes";
+  if (statusObj?.status === "no" && statusObj?.plannedDate) {
+    return dateOnly(statusObj.plannedDate) || "no";
+  }
+  return "no";
+}
+
 function statusYesNo(statusObj) {
-  if (typeof statusObj === "string") return statusObj === "yes" ? "yes" : "no";
-  return statusObj?.status === "yes" ? "yes" : "no";
+  const lean = statusLean(statusObj);
+  return lean === "yes" ? "yes" : "no";
 }
 
 function isUncheckedStatus(s) {
@@ -169,6 +183,17 @@ function fieldKind(statusObj) {
   return "vulnerable";
 }
 
+function leanToStatusObj(value, lastCheckedAt) {
+  const lean = statusLean(value);
+  if (lean === "yes") {
+    return { status: "yes", checkedAt: lastCheckedAt || null };
+  }
+  if (/^\d{4}-\d{2}-\d{2}/.test(lean)) {
+    return { status: "no", plannedDate: lean, checkedAt: lastCheckedAt || null };
+  }
+  return { status: "no", checkedAt: lastCheckedAt || null };
+}
+
 function statusesForRow(row, ai) {
   const key = String(row?.symbol || "").toLowerCase();
   const entry = key ? ai?.[key] : null;
@@ -176,9 +201,9 @@ function statusesForRow(row, ai) {
     return entry;
   }
   return {
-    signatures: { status: statusYesNo(row?.signatures), checkedAt: row?.lastCheckedAt || null },
-    addresses: { status: statusYesNo(row?.addresses), checkedAt: row?.lastCheckedAt || null },
-    transactions: { status: statusYesNo(row?.transactions), checkedAt: row?.lastCheckedAt || null },
+    signatures: leanToStatusObj(row?.signatures, row?.lastCheckedAt),
+    addresses: leanToStatusObj(row?.addresses, row?.lastCheckedAt),
+    transactions: leanToStatusObj(row?.transactions, row?.lastCheckedAt),
     lastCheckedAt: row?.lastCheckedAt || null,
   };
 }
@@ -474,14 +499,14 @@ function buildCoinRow(coin, { statuses = null, marketCapUpdatedAt = null } = {})
     marketCapUpdatedAt,
     priceUsd: coin.priceUsd,
     priceBaselineUsd: coin.priceBaselineUsd,
-    signatures: statusYesNo(st.signatures),
-    addresses: statusYesNo(st.addresses),
-    transactions: statusYesNo(st.transactions),
+    signatures: statusLean(st.signatures),
+    addresses: statusLean(st.addresses),
+    transactions: statusLean(st.transactions),
     lastCheckedAt: st.lastCheckedAt,
   });
 }
 
-/** Lean coin row: statuses are "yes" | "no" only (details live in ai.json). */
+/** Lean coin row: "yes" | "no" | "YYYY-MM-DD" (AI why/sources stay in ai.json). */
 function orderCoinRow(row) {
   const out = {
     id: row.id,
@@ -495,9 +520,9 @@ function orderCoinRow(row) {
   if (price != null) out.priceUsd = price;
   const baseline = roundUsd(row.priceBaselineUsd);
   if (baseline != null) out.priceBaselineUsd = baseline;
-  out.signatures = statusYesNo(row.signatures);
-  out.addresses = statusYesNo(row.addresses);
-  out.transactions = statusYesNo(row.transactions);
+  out.signatures = statusLean(row.signatures);
+  out.addresses = statusLean(row.addresses);
+  out.transactions = statusLean(row.transactions);
   const checked = dateOnly(row.lastCheckedAt);
   out.lastCheckedAt = checked;
   return out;
@@ -956,9 +981,9 @@ async function main() {
     const st = statusesOrDefault(cached);
     rows[i] = {
       ...rows[i],
-      signatures: statusYesNo(st.signatures),
-      addresses: statusYesNo(st.addresses),
-      transactions: statusYesNo(st.transactions),
+      signatures: statusLean(st.signatures),
+      addresses: statusLean(st.addresses),
+      transactions: statusLean(st.transactions),
       lastCheckedAt: st.lastCheckedAt,
     };
   }
@@ -975,9 +1000,9 @@ async function main() {
     const st = statusesOrDefault(statuses);
     rows[i] = {
       ...rows[i],
-      signatures: statusYesNo(st.signatures),
-      addresses: statusYesNo(st.addresses),
-      transactions: statusYesNo(st.transactions),
+      signatures: statusLean(st.signatures),
+      addresses: statusLean(st.addresses),
+      transactions: statusLean(st.transactions),
       lastCheckedAt: st.lastCheckedAt,
     };
   };

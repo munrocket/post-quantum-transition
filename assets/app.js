@@ -285,23 +285,59 @@ function marketsFor(coin) {
   return Array.isArray(list) ? list.filter(Boolean).slice(0, 10) : [];
 }
 
-function statusFromYesNo(value, lastCheckedAt) {
-  const yes = value === "yes" || value?.status === "yes";
+/** Lean coins.json value: "yes" | "no" | "YYYY-MM-DD" (planned). */
+function parseLeanStatus(value, lastCheckedAt) {
+  if (value && typeof value === "object") {
+    const yes = value.status === "yes";
+    return {
+      status: yes ? "yes" : "no",
+      nore: value.nore || (lastCheckedAt ? "" : "No AI check yet."),
+      checkedAt: value.checkedAt || lastCheckedAt || null,
+      sources: Array.isArray(value.sources) ? value.sources : [],
+      plannedDate: value.plannedDate || undefined,
+    };
+  }
+  const raw = String(value || "no");
+  if (raw === "yes") {
+    return {
+      status: "yes",
+      nore: lastCheckedAt ? "" : "No AI check yet.",
+      checkedAt: lastCheckedAt || null,
+      sources: [],
+    };
+  }
+  if (/^\d{4}-\d{2}-\d{2}/.test(raw)) {
+    return {
+      status: "no",
+      plannedDate: raw.slice(0, 10),
+      nore: lastCheckedAt ? "" : "No AI check yet.",
+      checkedAt: lastCheckedAt || null,
+      sources: [],
+    };
+  }
   return {
-    status: yes ? "yes" : "no",
-    nore: value?.nore || (lastCheckedAt ? "" : "No AI check yet."),
-    checkedAt: value?.checkedAt || lastCheckedAt || null,
-    sources: Array.isArray(value?.sources) ? value.sources : [],
-    plannedDate: value?.plannedDate || undefined,
+    status: "no",
+    nore: lastCheckedAt ? "" : "No AI check yet.",
+    checkedAt: lastCheckedAt || null,
+    sources: [],
   };
 }
 
-/** Prefer ai.json detail when loaded; otherwise lean yes/no from coins.json. */
+/**
+ * Table/sort use lean coins.json (instant planned dates).
+ * When ai.json is loaded, merge why/sources for tips — keep lean yes/no/date for display.
+ */
 function coinStatus(coin, field) {
+  const lean = parseLeanStatus(coin?.[field], coin?.lastCheckedAt);
   const key = coinKey(coin);
   const fromAi = state.ai?.[key]?.[field];
-  if (fromAi && typeof fromAi === "object") return fromAi;
-  return statusFromYesNo(coin?.[field], coin?.lastCheckedAt);
+  if (!fromAi || typeof fromAi !== "object") return lean;
+  return {
+    ...fromAi,
+    status: lean.status,
+    plannedDate: lean.plannedDate || fromAi.plannedDate,
+    checkedAt: fromAi.checkedAt || lean.checkedAt,
+  };
 }
 
 function coinLastChecked(coin) {

@@ -1,1 +1,1092 @@
-{"binance":{"shortname":"binance","name":"Binance","url":"https://www.binance.com/"},"coinbase-exchange":{"shortname":"coinbase-exchange","name":"Coinbase Exchange","url":"https://coinbase.com"},"upbit":{"shortname":"upbit","name":"Upbit","url":"https://upbit.com/"},"okx":{"shortname":"okx","name":"OKX","url":"https://www.okx.com/"},"bybit":{"shortname":"bybit","name":"Bybit","url":"http://www.bybit.com/"},"bitget":{"shortname":"bitget","name":"Bitget","url":"https://www.bitget.com"},"gate":{"shortname":"gate","name":"Gate","url":"https://www.gate.com/"},"kucoin":{"shortname":"kucoin","name":"KuCoin","url":"https://www.kucoin.com"},"mexc":{"shortname":"mexc","name":"MEXC","url":"https://www.mexc.com/"},"htx":{"shortname":"htx","name":"HTX","url":"https://www.htx.com/en-us/"},"crypto-com-exchange":{"shortname":"crypto-com-exchange","name":"Crypto.com Exchange","url":"https://crypto.com/exchange"},"bitfinex":{"shortname":"bitfinex","name":"Bitfinex","url":"https://www.bitfinex.com"},"bingx":{"shortname":"bingx","name":"BingX","url":"https://www.bingx.com/"},"kraken":{"shortname":"kraken","name":"Kraken","url":"https://www.kraken.com"},"binance-tr":{"shortname":"binance-tr","name":"Binance TR","url":"https://www.binance.tr/"},"lbank":{"shortname":"lbank","name":"LBank","url":"https://www.lbank.com/"},"bitstamp":{"shortname":"bitstamp","name":"Bitstamp by Robinhood","url":"https://www.bitstamp.net"},"bithumb":{"shortname":"bithumb","name":"Bithumb","url":"https://www.bithumb.com/"},"xt":{"shortname":"xt","name":"XT.COM","url":"https://www.xt.com/"},"tokocrypto":{"shortname":"tokocrypto","name":"Tokocrypto","url":"https://www.tokocrypto.com/"},"bitflyer":{"shortname":"bitflyer","name":"bitFlyer","url":"https://bitflyer.com/en-us/"},"binance-us":{"shortname":"binance-us","name":"Binance.US","url":"https://www.binance.us/"},"gemini":{"shortname":"gemini","name":"Gemini","url":"https://www.gemini.com/"},"toobit":{"shortname":"toobit","name":"Toobit","url":"https://www.toobit.com/"},"ourbit":{"shortname":"ourbit","name":"Ourbit","url":"https://www.ourbit.com/"},"pionex":{"shortname":"pionex","name":"Pionex","url":"https://www.pionex.com/"},"btcc":{"shortname":"btcc","name":"BTCC","url":"https://www.btcc.com/"},"deepcoin":{"shortname":"deepcoin","name":"Deepcoin","url":"https://www.deepcoin.com/cmc"},"deribit":{"shortname":"deribit","name":"Deribit","url":"https://www.deribit.com/"},"binance-th":{"shortname":"binance-th","name":"Binance TH","url":"https://www.binance.th/en/markets"},"coinw":{"shortname":"coinw","name":"CoinW","url":"https://www.coinw.com/"},"whitebit":{"shortname":"whitebit","name":"WhiteBIT","url":"https://whitebit.com"},"biconomy":{"shortname":"biconomy","name":"Biconomy.com","url":"https://www.biconomy.com/"},"kcex":{"shortname":"kcex","name":"KCEX","url":"https://www.kcex.com/"},"hotcoin-global":{"shortname":"hotcoin-global","name":"Hotcoin","url":"https://www.hotcoin.com/"},"weex":{"shortname":"weex","name":"WEEX","url":"http://www.weex.com/"},"bitunix":{"shortname":"bitunix","name":"Bitunix","url":"https://www.bitunix.com"},"mgbx":{"shortname":"mgbx","name":"MGBX","url":"https://mgbx.com/"},"poloniex":{"shortname":"poloniex","name":"Poloniex","url":"https://poloniex.com"},"echobit":{"shortname":"echobit","name":"Echobit","url":"https://www.echobit.com/"},"bigone":{"shortname":"bigone","name":"BigONE","url":"https://big.one/"},"hibt":{"shortname":"hibt","name":"Hibt","url":"https://www.hibt.com/"},"blofin":{"shortname":"blofin","name":"BloFin","url":"https://blofin.com"},"orangex":{"shortname":"orangex","name":"OrangeX","url":"https://www.orangex.com/"},"bitvavo":{"shortname":"bitvavo","name":"Bitvavo","url":"https://bitvavo.com/en"},"bifinance-exchange":{"shortname":"bifinance-exchange","name":"BiFinance","url":"https://www.bifinance.com/quotes"},"btse":{"shortname":"btse","name":"BTSE","url":"https://www.btse.com/en/home"},"coincheck":{"shortname":"coincheck","name":"Coincheck","url":"https://coincheck.com/"},"azbit":{"shortname":"azbit","name":"Azbit","url":"https://azbit.com/exchange"},"tapbit":{"shortname":"tapbit","name":"Tapbit","url":"https://www.tapbit.com/"},"yubit":{"shortname":"yubit","name":"YUBIT","url":"https://www.yubit.com/"},"fameex":{"shortname":"fameex","name":"FameEX","url":"https://www.fameex.com/en-US/"},"phemex":{"shortname":"phemex","name":"Phemex","url":"https://phemex.com/"},"uzx":{"shortname":"uzx","name":"UZX","url":"https://uzx.com/"},"bvox":{"shortname":"bvox","name":"BVOX","url":"https://www.bvox.com/"},"hashkey-global":{"shortname":"hashkey-global","name":"HashKey Global","url":"https://global.hashkey.com/en-US/"},"zaif":{"shortname":"zaif","name":"Zaif","url":"https://zaif.jp"},"bydfi":{"shortname":"bydfi","name":"BYDFi","url":"https://www.bydfi.com/"},"p2b":{"shortname":"p2b","name":"P2B","url":"https://p2pb2b.com/"},"bkg":{"shortname":"bkg","name":"BKG","url":"https://www.bkg.com/"},"omnix":{"shortname":"omnix","name":"OmniX","url":"https://www.omnix.vin/#top"},"bitrue":{"shortname":"bitrue","name":"Bitrue","url":"https://www.bitrue.com/"},"crypfine":{"shortname":"crypfine","name":"CrypFine","url":"https://www.crypfine.com/"},"coinone":{"shortname":"coinone","name":"Coinone","url":"https://coinone.co.kr/"},"bitbase-com":{"shortname":"bitbase-com","name":"Bitbase","url":"https://www.bitbase.com/"},"bitso":{"shortname":"bitso","name":"Bitso","url":"https://bitso.com"},"bitbank":{"shortname":"bitbank","name":"Bitbank","url":"https://bitbank.cc"},"luno":{"shortname":"luno","name":"Luno","url":"https://www.luno.com/en/exchange"},"hashkey-exchange":{"shortname":"hashkey-exchange","name":"HashKey Exchange","url":"https://www.hashkey.com/"},"backpack-exchange":{"shortname":"backpack-exchange","name":"Backpack Exchange","url":"https://backpack.exchange/"},"btcturk-kripto":{"shortname":"btcturk-kripto","name":"BtcTurk | Kripto","url":"https://kripto.btcturk.com/"},"bitkub":{"shortname":"bitkub","name":"Bitkub","url":"https://www.bitkub.com/"},"dex-trade":{"shortname":"dex-trade","name":"Dex-Trade","url":"https://dex-trade.com/"},"coinup-io":{"shortname":"coinup-io","name":"CoinUp.io","url":"https://www.coinup.io/"},"pointpay":{"shortname":"pointpay","name":"PointPay","url":"https://exchange.pointpay.io/"},"bit2me":{"shortname":"bit2me","name":"Bit2Me","url":"https://bit2me.com"},"korbit":{"shortname":"korbit","name":"Digital X","url":"https://digitalx.miraeasset.com/"},"cex-io":{"shortname":"cex-io","name":"CEX.IO","url":"https://cex.io"},"max-exchange":{"shortname":"max-exchange","name":"MAX Exchange","url":"https://max.maicoin.com"},"bitopro":{"shortname":"bitopro","name":"BitoPro","url":"https://www.bitopro.com/"},"indodax":{"shortname":"indodax","name":"Indodax","url":"https://indodax.com/"},"paribu":{"shortname":"paribu","name":"Paribu","url":"https://www.paribu.com/"},"bittrade":{"shortname":"bittrade","name":"BitTrade","url":"https://www.bittrade.co.jp/"},"koinbay":{"shortname":"koinbay","name":"Koinbay","url":"https://www.koinbay.com/"},"zoomex":{"shortname":"zoomex","name":"Zoomex","url":"https://www.zoomex.com/"},"exmo":{"shortname":"exmo","name":"EXMO","url":"https://exmo.com/"},"woox":{"shortname":"woox","name":"WOO X","url":"https://woox.io/"},"coinstore":{"shortname":"coinstore","name":"Coinstore","url":"https://www.coinstore.com/"},"astralx":{"shortname":"astralx","name":"AstralX","url":"https://www.astralx.com/en-us"},"digifinex":{"shortname":"digifinex","name":"DigiFinex","url":"https://www.digifinex.com/"},"bullish":{"shortname":"bullish","name":"Bullish","url":"https://bullish.com"},"rekeningku-com":{"shortname":"rekeningku-com","name":"Reku","url":"https://www.reku.id"},"foxbit":{"shortname":"foxbit","name":"Foxbit","url":"https://foxbit.com.br/grafico-bitcoin/"},"hitbtc":{"shortname":"hitbtc","name":"HitBTC","url":"https://hitbtc.com"},"btc-markets":{"shortname":"btc-markets","name":"BTC Markets","url":"https://btcmarkets.net/"},"independent-reserve":{"shortname":"independent-reserve","name":"Independent Reserve","url":"https://www.independentreserve.com/"},"tothemoon":{"shortname":"tothemoon","name":"Tothemoon","url":"https://tothemoon.com/"},"coinjar":{"shortname":"coinjar","name":"CoinJar","url":"https://www.coinjar.com/"},"indoex":{"shortname":"indoex","name":"IndoEx","url":"https://www.indoex.io/"},"coinmate":{"shortname":"coinmate","name":"Coinmate","url":"https://coinmate.io"},"wisebitcoin":{"shortname":"wisebitcoin","name":"Batonex","url":"https://www.batonex.com/"},"coins-pro":{"shortname":"coins-pro","name":"Coins.ph","url":"https://www.pro.coins.ph/en-ph/trade/BTC/PHP/"},"koinbx":{"shortname":"koinbx","name":"KoinBX","url":"https://www.koinbx.com/"},"bitcoin-com-exchange":{"shortname":"bitcoin-com-exchange","name":"FMFW.io","url":"https://fmfw.io/"},"bitmarkets":{"shortname":"bitmarkets","name":"BITmarkets","url":"https://bitmarkets.com/en"},"bitdelta":{"shortname":"bitdelta","name":"BitDelta","url":"https://bitdelta.com/"},"flipster":{"shortname":"flipster","name":"Flipster","url":"https://flipster.io/"},"lmax-digital":{"shortname":"lmax-digital","name":"LMAX Digital","url":"https://www.lmaxdigital.com/overview/"},"buda":{"shortname":"buda","name":"Buda","url":"https://www.buda.com"},"coinzoom":{"shortname":"coinzoom","name":"CoinZoom","url":"https://www.coinzoom.com"},"bitexen":{"shortname":"bitexen","name":"Bitexen","url":"https://www.bitexen.com/"},"btc-alpha":{"shortname":"btc-alpha","name":"ALP.COM","url":"https://www.alp.com/"},"ripio":{"shortname":"ripio","name":"Ripio","url":"https://ripio.com/"},"nonkyc":{"shortname":"nonkyc","name":"Nonkyc.io Exchange","url":"https://nonkyc.io/"},"icrypex":{"shortname":"icrypex","name":"ICRYPEX","url":"https://www.icrypex.com/en"},"paymium":{"shortname":"paymium","name":"Paymium","url":"https://www.paymium.com/"},"bilaxy":{"shortname":"bilaxy","name":"Bilaxy","url":"https://bilaxy.com/"},"btcbox":{"shortname":"btcbox","name":"BTCBOX","url":"https://www.btcbox.co.jp/"},"bitspay":{"shortname":"bitspay","name":"Bitspay","url":"https://www.bitspay.io/"},"valr":{"shortname":"valr","name":"VALR","url":"https://www.valr.com"},"bitexlive":{"shortname":"bitexlive","name":"BitexLive","url":"https://bitexlive.com/"},"changelly":{"shortname":"changelly","name":"Changelly","url":"https://changelly.com/"},"coindcx":{"shortname":"coindcx","name":"CoinDCX","url":"https://coindcx.com"},"websea":{"shortname":"websea","name":"Websea","url":"https://www.websea.com"},"bitcastle":{"shortname":"bitcastle","name":"Bitcastle","url":"https://bitcastle.io/en"},"digitalexchange-id":{"shortname":"digitalexchange-id","name":"digitalexchange.id","url":"https://digitalexchange.id/market"},"zebpay":{"shortname":"zebpay","name":"ZebPay","url":"https://www.zebpay.com/"},"altcoin-trader":{"shortname":"altcoin-trader","name":"Altcoin Trader","url":"https://www.altcointrader.co.za/"},"superex":{"shortname":"superex","name":"SuperEx","url":"https://www.superex.com/index"},"niza-global":{"shortname":"niza-global","name":"Niza.io","url":"https://niza.io/"},"zke":{"shortname":"zke","name":"ZKE","url":"https://www.zke.com/"},"xex":{"shortname":"xex","name":"BitxEX","url":"https://bitxex.io/"},"swft-octopus-trade":{"shortname":"swft-octopus-trade","name":"SWFT Trade","url":"https://www.swft.pro/#/"},"4e":{"shortname":"4e","name":"4E","url":"https://www.eeee.com/"},"remitano":{"shortname":"remitano","name":"Remitano","url":"https://remitano.com/"},"gleec-btc":{"shortname":"gleec-btc","name":"Gleec BTC","url":"https://exchange.gleec.com/"},"ekbit":{"shortname":"ekbit","name":"BASEKX","url":"https://www.basekx.com/"},"mandala":{"shortname":"mandala","name":"Mandala Exchange","url":"https://mandala.exchange/"},"yobit":{"shortname":"yobit","name":"YoBit","url":"https://yobit.net"},"aia-exchange":{"shortname":"aia-exchange","name":"AIA Exchange","url":"https://aianalysisexchange.com"},"vindax":{"shortname":"vindax","name":"VinDAX","url":"https://vindax.com/"},"bitbabyexchange":{"shortname":"bitbabyexchange","name":"Bitbaby","url":"https://www.bitbaby.com"},"bitbns":{"shortname":"bitbns","name":"Bitbns","url":"https://bitbns.com/"},"catex":{"shortname":"catex","name":"Cat.Ex","url":"https://www.catex.io/"},"bitcoiva":{"shortname":"bitcoiva","name":"Bitcoiva","url":"https://www.bitcoiva.com/markets"},"coincorner":{"shortname":"coincorner","name":"CoinCorner","url":"https://www.coincorner.com/"},"blynex":{"shortname":"blynex","name":"Blynex","url":"https://blynex.com"},"revolut-x":{"shortname":"revolut-x","name":"Revolut (UK)","url":"https://exchange.revolut.com"},"traiex":{"shortname":"traiex","name":"TRAIEX","url":"https://www.traiex.com/"},"bittap":{"shortname":"bittap","name":"BitTap","url":"https://www.bittap.com"},"levex":{"shortname":"levex","name":"LeveX","url":"https://levex.com"},"bybit-eu":{"shortname":"bybit-eu","name":"Bybit EU","url":"https://www.bybit.eu/"},"triv":{"shortname":"triv","name":"TRIV","url":"https://triv.co.id/id/markets/BTC_IDR"},"gate-us":{"shortname":"gate-us","name":"Gate US","url":"https://www.gate.com/en-us/"},"wooxpro":{"shortname":"wooxpro","name":"WOO X Pro","url":"https://coinmarketcap.com/exchanges/wooxpro/"},"aivora-exchange":{"shortname":"aivora-exchange","name":"Aivora Exchange","url":"https://www.aivora.com/en_US/market"},"grovex":{"shortname":"grovex","name":"GroveX","url":"https://www.grovex.io/"},"cointr":{"shortname":"cointr","name":"CoinTR","url":"https://www.cointr.com/"},"young-platform":{"shortname":"young-platform","name":"Young Platform","url":"https://youngplatform.com/"},"onebullex":{"shortname":"onebullex","name":"OneBullEx","url":"https://onebullex.com"},"ibit-global":{"shortname":"ibit-global","name":"IBIT Global","url":"https://www.ibitglobal.ai/"},"bitkan":{"shortname":"bitkan","name":"BitKan","url":"https://www.bitkan.com/"},"idax-exchange":{"shortname":"idax-exchange","name":"idax exchange","url":"https://www.idax.exchange/"},"oneex":{"shortname":"oneex","name":"OneEx","url":"https://www.oneex.vip/"},"xbo-com":{"shortname":"xbo-com","name":"XBO.com","url":"https://www.xbo.com/"},"picol":{"shortname":"picol","name":"Picol","url":"https://www.picol.com"},"gems-trade":{"shortname":"gems-trade","name":"Gems Trade","url":"https://www.gems.trade/advanceTrading/btcusdt"},"dzengi-com":{"shortname":"dzengi-com","name":"Dzengi","url":"https://dzengi.com/"},"bitazza":{"shortname":"bitazza","name":"Bitazza","url":"https://www.bitazza.com/"},"kanga-exchange":{"shortname":"kanga-exchange","name":"Kanga Exchange","url":"https://kanga.exchange"},"gudangkripto":{"shortname":"gudangkripto","name":"GudangKripto","url":"https://market.gudangkripto.id/"},"tebbit":{"shortname":"tebbit","name":"Tebbit","url":"https://tebbit.com/"},"bitlo":{"shortname":"bitlo","name":"Bitlo","url":"https://www.bitlo.com/"},"changenow":{"shortname":"changenow","name":"ChangeNOW","url":"https://changenow.io/currencies"},"easicoin":{"shortname":"easicoin","name":"EasiCoin","url":"https://www.easicoin.io"},"aeget":{"shortname":"aeget","name":"AEGET","url":"https://www.aeget.com/"},"kinesis-money":{"shortname":"kinesis-money","name":"Kinesis Money","url":"https://kinesis.money/"},"astx":{"shortname":"astx","name":"ASTX","url":"https://www.astx.io/"},"cofinex":{"shortname":"cofinex","name":"Cofinex","url":"https://cofinex.io/"},"buzzex":{"shortname":"buzzex","name":"Buzzex","url":"https://buzzex.com/"},"sunx":{"shortname":"sunx","name":"SunX","url":"https://sunx.vip/"},"hedgerx":{"shortname":"hedgerx","name":"HedgerX","url":"https://www.hedgerx.com/en"},"safetrade":{"shortname":"safetrade","name":"SafeTrade","url":"https://safetrade.com/"},"feather-exchange":{"shortname":"feather-exchange","name":"Feather Exchange","url":"https://ftrex.io/en"},"blockfin":{"shortname":"blockfin","name":"BlockFin","url":"https://blockfin.com/"},"ktx":{"shortname":"ktx","name":"KTX","url":"https://www.ktx.com/"},"imbx":{"shortname":"imbx","name":"IMBX","url":"https://www.imbx.io"},"yex":{"shortname":"yex","name":"YEX","url":"https://www.yex.io/"},"metal-x":{"shortname":"metal-x","name":"Metal X","url":"https://app.metalx.com/"},"binibit":{"shortname":"binibit","name":"Binibit","url":"https://binibit.com/en"},"nexchange":{"shortname":"nexchange","name":"NEX Exchange","url":"https://n-exchange.io/"},"criptoswaps":{"shortname":"criptoswaps","name":"CriptoSwaps","url":"https://www.criptoswaps.com/"},"xxkk":{"shortname":"xxkk","name":"XXKK","url":"https://www.xxkk.com"},"koinpark":{"shortname":"koinpark","name":"Koinpark","url":"https://www.koinpark.com"},"bitgw-exchange":{"shortname":"bitgw-exchange","name":"BitGW Exchange","url":"https://www.bitgw.com"},"bitonic":{"shortname":"bitonic","name":"Bitonic","url":"https://bitonic.nl"},"tokpie":{"shortname":"tokpie","name":"Tokpie","url":"https://tokpie.io/"},"bit-team":{"shortname":"bit-team","name":"BIT.TEAM","url":"https://bit.team/"},"unocoin":{"shortname":"unocoin","name":"Unocoin","url":"https://www.unocoin.com/"},"coinut":{"shortname":"coinut","name":"Coinut","url":"https://coinut.com/"},"ulink":{"shortname":"ulink","name":"Ulink","url":"https://ulinkex.com/"},"ceex-exchange":{"shortname":"ceex-exchange","name":"CEEX exchange","url":"https://www.ceex.com/en-us/"},"idcm":{"shortname":"idcm","name":"KlicklX","url":"https://www.klicklx.com/"},"ndax":{"shortname":"ndax","name":"Ndax","url":"https://ndax.io/"},"bluebit":{"shortname":"bluebit","name":"BlueBit","url":"https://bluebit.io/"},"coinlion":{"shortname":"coinlion","name":"CoinLion","url":"https://www.coinlion.com/crypto-markets/"},"b2z-exchange":{"shortname":"b2z-exchange","name":"B2Z Exchange","url":"https://www.b2z.exchange/"},"figure-markets":{"shortname":"figure-markets","name":"Figure Markets","url":"https://www.figuremarkets.com/exchange/"},"bcex-korea":{"shortname":"bcex-korea","name":"BCEX Korea","url":"https://www.bcex.kr"},"listadao":{"shortname":"listadao","name":"ListaDao","url":"https://lista.org/"},"bittylicious":{"shortname":"bittylicious","name":"Bittylicious","url":"https://bittylicious.com"},"freiexchange":{"shortname":"freiexchange","name":"FreiExchange","url":"https://freiexchange.com/"},"foblgate":{"shortname":"foblgate","name":"FOBLGATE","url":"https://www.foblgate.com/"},"wazirx":{"shortname":"wazirx","name":"WazirX","url":"https://wazirx.com/"},"fixt":{"shortname":"fixt","name":"FIXT","url":"https://fixt.io/"},"rudex":{"shortname":"rudex","name":"RuDEX","url":"https://rudex.org/"},"crypton-exchange":{"shortname":"crypton-exchange","name":"Crypton Exchange","url":"https://crp.is/"},"globe-derivative-exchange":{"shortname":"globe-derivative-exchange","name":"Globe Derivative Exchange","url":"https://globe.exchange/"}}
+{
+  "binance": {
+    "shortname": "binance",
+    "name": "Binance",
+    "url": "https://www.binance.com/"
+  },
+  "coinbase-exchange": {
+    "shortname": "coinbase-exchange",
+    "name": "Coinbase Exchange",
+    "url": "https://coinbase.com"
+  },
+  "upbit": {
+    "shortname": "upbit",
+    "name": "Upbit",
+    "url": "https://upbit.com/"
+  },
+  "okx": {
+    "shortname": "okx",
+    "name": "OKX",
+    "url": "https://www.okx.com/"
+  },
+  "bybit": {
+    "shortname": "bybit",
+    "name": "Bybit",
+    "url": "http://www.bybit.com/"
+  },
+  "bitget": {
+    "shortname": "bitget",
+    "name": "Bitget",
+    "url": "https://www.bitget.com"
+  },
+  "gate": {
+    "shortname": "gate",
+    "name": "Gate",
+    "url": "https://www.gate.com/"
+  },
+  "kucoin": {
+    "shortname": "kucoin",
+    "name": "KuCoin",
+    "url": "https://www.kucoin.com"
+  },
+  "mexc": {
+    "shortname": "mexc",
+    "name": "MEXC",
+    "url": "https://www.mexc.com/"
+  },
+  "htx": {
+    "shortname": "htx",
+    "name": "HTX",
+    "url": "https://www.htx.com/en-us/"
+  },
+  "crypto-com-exchange": {
+    "shortname": "crypto-com-exchange",
+    "name": "Crypto.com Exchange",
+    "url": "https://crypto.com/exchange"
+  },
+  "bitfinex": {
+    "shortname": "bitfinex",
+    "name": "Bitfinex",
+    "url": "https://www.bitfinex.com"
+  },
+  "bingx": {
+    "shortname": "bingx",
+    "name": "BingX",
+    "url": "https://www.bingx.com/"
+  },
+  "kraken": {
+    "shortname": "kraken",
+    "name": "Kraken",
+    "url": "https://www.kraken.com"
+  },
+  "binance-tr": {
+    "shortname": "binance-tr",
+    "name": "Binance TR",
+    "url": "https://www.binance.tr/"
+  },
+  "lbank": {
+    "shortname": "lbank",
+    "name": "LBank",
+    "url": "https://www.lbank.com/"
+  },
+  "bitstamp": {
+    "shortname": "bitstamp",
+    "name": "Bitstamp by Robinhood",
+    "url": "https://www.bitstamp.net"
+  },
+  "bithumb": {
+    "shortname": "bithumb",
+    "name": "Bithumb",
+    "url": "https://www.bithumb.com/"
+  },
+  "xt": {
+    "shortname": "xt",
+    "name": "XT.COM",
+    "url": "https://www.xt.com/"
+  },
+  "tokocrypto": {
+    "shortname": "tokocrypto",
+    "name": "Tokocrypto",
+    "url": "https://www.tokocrypto.com/"
+  },
+  "bitflyer": {
+    "shortname": "bitflyer",
+    "name": "bitFlyer",
+    "url": "https://bitflyer.com/en-us/"
+  },
+  "binance-us": {
+    "shortname": "binance-us",
+    "name": "Binance.US",
+    "url": "https://www.binance.us/"
+  },
+  "gemini": {
+    "shortname": "gemini",
+    "name": "Gemini",
+    "url": "https://www.gemini.com/"
+  },
+  "toobit": {
+    "shortname": "toobit",
+    "name": "Toobit",
+    "url": "https://www.toobit.com/"
+  },
+  "ourbit": {
+    "shortname": "ourbit",
+    "name": "Ourbit",
+    "url": "https://www.ourbit.com/"
+  },
+  "pionex": {
+    "shortname": "pionex",
+    "name": "Pionex",
+    "url": "https://www.pionex.com/"
+  },
+  "btcc": {
+    "shortname": "btcc",
+    "name": "BTCC",
+    "url": "https://www.btcc.com/"
+  },
+  "deepcoin": {
+    "shortname": "deepcoin",
+    "name": "Deepcoin",
+    "url": "https://www.deepcoin.com/cmc"
+  },
+  "deribit": {
+    "shortname": "deribit",
+    "name": "Deribit",
+    "url": "https://www.deribit.com/"
+  },
+  "binance-th": {
+    "shortname": "binance-th",
+    "name": "Binance TH",
+    "url": "https://www.binance.th/en/markets"
+  },
+  "coinw": {
+    "shortname": "coinw",
+    "name": "CoinW",
+    "url": "https://www.coinw.com/"
+  },
+  "whitebit": {
+    "shortname": "whitebit",
+    "name": "WhiteBIT",
+    "url": "https://whitebit.com"
+  },
+  "biconomy": {
+    "shortname": "biconomy",
+    "name": "Biconomy.com",
+    "url": "https://www.biconomy.com/"
+  },
+  "kcex": {
+    "shortname": "kcex",
+    "name": "KCEX",
+    "url": "https://www.kcex.com/"
+  },
+  "hotcoin-global": {
+    "shortname": "hotcoin-global",
+    "name": "Hotcoin",
+    "url": "https://www.hotcoin.com/"
+  },
+  "weex": {
+    "shortname": "weex",
+    "name": "WEEX",
+    "url": "http://www.weex.com/"
+  },
+  "bitunix": {
+    "shortname": "bitunix",
+    "name": "Bitunix",
+    "url": "https://www.bitunix.com"
+  },
+  "mgbx": {
+    "shortname": "mgbx",
+    "name": "MGBX",
+    "url": "https://mgbx.com/"
+  },
+  "poloniex": {
+    "shortname": "poloniex",
+    "name": "Poloniex",
+    "url": "https://poloniex.com"
+  },
+  "echobit": {
+    "shortname": "echobit",
+    "name": "Echobit",
+    "url": "https://www.echobit.com/"
+  },
+  "bigone": {
+    "shortname": "bigone",
+    "name": "BigONE",
+    "url": "https://big.one/"
+  },
+  "hibt": {
+    "shortname": "hibt",
+    "name": "Hibt",
+    "url": "https://www.hibt.com/"
+  },
+  "blofin": {
+    "shortname": "blofin",
+    "name": "BloFin",
+    "url": "https://blofin.com"
+  },
+  "orangex": {
+    "shortname": "orangex",
+    "name": "OrangeX",
+    "url": "https://www.orangex.com/"
+  },
+  "bitvavo": {
+    "shortname": "bitvavo",
+    "name": "Bitvavo",
+    "url": "https://bitvavo.com/en"
+  },
+  "bifinance-exchange": {
+    "shortname": "bifinance-exchange",
+    "name": "BiFinance",
+    "url": "https://www.bifinance.com/quotes"
+  },
+  "btse": {
+    "shortname": "btse",
+    "name": "BTSE",
+    "url": "https://www.btse.com/en/home"
+  },
+  "coincheck": {
+    "shortname": "coincheck",
+    "name": "Coincheck",
+    "url": "https://coincheck.com/"
+  },
+  "azbit": {
+    "shortname": "azbit",
+    "name": "Azbit",
+    "url": "https://azbit.com/exchange"
+  },
+  "tapbit": {
+    "shortname": "tapbit",
+    "name": "Tapbit",
+    "url": "https://www.tapbit.com/"
+  },
+  "yubit": {
+    "shortname": "yubit",
+    "name": "YUBIT",
+    "url": "https://www.yubit.com/"
+  },
+  "fameex": {
+    "shortname": "fameex",
+    "name": "FameEX",
+    "url": "https://www.fameex.com/en-US/"
+  },
+  "phemex": {
+    "shortname": "phemex",
+    "name": "Phemex",
+    "url": "https://phemex.com/"
+  },
+  "uzx": {
+    "shortname": "uzx",
+    "name": "UZX",
+    "url": "https://uzx.com/"
+  },
+  "bvox": {
+    "shortname": "bvox",
+    "name": "BVOX",
+    "url": "https://www.bvox.com/"
+  },
+  "hashkey-global": {
+    "shortname": "hashkey-global",
+    "name": "HashKey Global",
+    "url": "https://global.hashkey.com/en-US/"
+  },
+  "zaif": {
+    "shortname": "zaif",
+    "name": "Zaif",
+    "url": "https://zaif.jp"
+  },
+  "bydfi": {
+    "shortname": "bydfi",
+    "name": "BYDFi",
+    "url": "https://www.bydfi.com/"
+  },
+  "p2b": {
+    "shortname": "p2b",
+    "name": "P2B",
+    "url": "https://p2pb2b.com/"
+  },
+  "bkg": {
+    "shortname": "bkg",
+    "name": "BKG",
+    "url": "https://www.bkg.com/"
+  },
+  "omnix": {
+    "shortname": "omnix",
+    "name": "OmniX",
+    "url": "https://www.omnix.vin/#top"
+  },
+  "bitrue": {
+    "shortname": "bitrue",
+    "name": "Bitrue",
+    "url": "https://www.bitrue.com/"
+  },
+  "crypfine": {
+    "shortname": "crypfine",
+    "name": "CrypFine",
+    "url": "https://www.crypfine.com/"
+  },
+  "coinone": {
+    "shortname": "coinone",
+    "name": "Coinone",
+    "url": "https://coinone.co.kr/"
+  },
+  "bitbase-com": {
+    "shortname": "bitbase-com",
+    "name": "Bitbase",
+    "url": "https://www.bitbase.com/"
+  },
+  "bitso": {
+    "shortname": "bitso",
+    "name": "Bitso",
+    "url": "https://bitso.com"
+  },
+  "bitbank": {
+    "shortname": "bitbank",
+    "name": "Bitbank",
+    "url": "https://bitbank.cc"
+  },
+  "luno": {
+    "shortname": "luno",
+    "name": "Luno",
+    "url": "https://www.luno.com/en/exchange"
+  },
+  "hashkey-exchange": {
+    "shortname": "hashkey-exchange",
+    "name": "HashKey Exchange",
+    "url": "https://www.hashkey.com/"
+  },
+  "backpack-exchange": {
+    "shortname": "backpack-exchange",
+    "name": "Backpack Exchange",
+    "url": "https://backpack.exchange/"
+  },
+  "btcturk-kripto": {
+    "shortname": "btcturk-kripto",
+    "name": "BtcTurk | Kripto",
+    "url": "https://kripto.btcturk.com/"
+  },
+  "bitkub": {
+    "shortname": "bitkub",
+    "name": "Bitkub",
+    "url": "https://www.bitkub.com/"
+  },
+  "dex-trade": {
+    "shortname": "dex-trade",
+    "name": "Dex-Trade",
+    "url": "https://dex-trade.com/"
+  },
+  "coinup-io": {
+    "shortname": "coinup-io",
+    "name": "CoinUp.io",
+    "url": "https://www.coinup.io/"
+  },
+  "pointpay": {
+    "shortname": "pointpay",
+    "name": "PointPay",
+    "url": "https://exchange.pointpay.io/"
+  },
+  "bit2me": {
+    "shortname": "bit2me",
+    "name": "Bit2Me",
+    "url": "https://bit2me.com"
+  },
+  "korbit": {
+    "shortname": "korbit",
+    "name": "Digital X",
+    "url": "https://digitalx.miraeasset.com/"
+  },
+  "cex-io": {
+    "shortname": "cex-io",
+    "name": "CEX.IO",
+    "url": "https://cex.io"
+  },
+  "max-exchange": {
+    "shortname": "max-exchange",
+    "name": "MAX Exchange",
+    "url": "https://max.maicoin.com"
+  },
+  "bitopro": {
+    "shortname": "bitopro",
+    "name": "BitoPro",
+    "url": "https://www.bitopro.com/"
+  },
+  "indodax": {
+    "shortname": "indodax",
+    "name": "Indodax",
+    "url": "https://indodax.com/"
+  },
+  "paribu": {
+    "shortname": "paribu",
+    "name": "Paribu",
+    "url": "https://www.paribu.com/"
+  },
+  "bittrade": {
+    "shortname": "bittrade",
+    "name": "BitTrade",
+    "url": "https://www.bittrade.co.jp/"
+  },
+  "koinbay": {
+    "shortname": "koinbay",
+    "name": "Koinbay",
+    "url": "https://www.koinbay.com/"
+  },
+  "zoomex": {
+    "shortname": "zoomex",
+    "name": "Zoomex",
+    "url": "https://www.zoomex.com/"
+  },
+  "exmo": {
+    "shortname": "exmo",
+    "name": "EXMO",
+    "url": "https://exmo.com/"
+  },
+  "woox": {
+    "shortname": "woox",
+    "name": "WOO X",
+    "url": "https://woox.io/"
+  },
+  "coinstore": {
+    "shortname": "coinstore",
+    "name": "Coinstore",
+    "url": "https://www.coinstore.com/"
+  },
+  "astralx": {
+    "shortname": "astralx",
+    "name": "AstralX",
+    "url": "https://www.astralx.com/en-us"
+  },
+  "digifinex": {
+    "shortname": "digifinex",
+    "name": "DigiFinex",
+    "url": "https://www.digifinex.com/"
+  },
+  "bullish": {
+    "shortname": "bullish",
+    "name": "Bullish",
+    "url": "https://bullish.com"
+  },
+  "rekeningku-com": {
+    "shortname": "rekeningku-com",
+    "name": "Reku",
+    "url": "https://www.reku.id"
+  },
+  "foxbit": {
+    "shortname": "foxbit",
+    "name": "Foxbit",
+    "url": "https://foxbit.com.br/grafico-bitcoin/"
+  },
+  "hitbtc": {
+    "shortname": "hitbtc",
+    "name": "HitBTC",
+    "url": "https://hitbtc.com"
+  },
+  "btc-markets": {
+    "shortname": "btc-markets",
+    "name": "BTC Markets",
+    "url": "https://btcmarkets.net/"
+  },
+  "independent-reserve": {
+    "shortname": "independent-reserve",
+    "name": "Independent Reserve",
+    "url": "https://www.independentreserve.com/"
+  },
+  "tothemoon": {
+    "shortname": "tothemoon",
+    "name": "Tothemoon",
+    "url": "https://tothemoon.com/"
+  },
+  "coinjar": {
+    "shortname": "coinjar",
+    "name": "CoinJar",
+    "url": "https://www.coinjar.com/"
+  },
+  "indoex": {
+    "shortname": "indoex",
+    "name": "IndoEx",
+    "url": "https://www.indoex.io/"
+  },
+  "coinmate": {
+    "shortname": "coinmate",
+    "name": "Coinmate",
+    "url": "https://coinmate.io"
+  },
+  "wisebitcoin": {
+    "shortname": "wisebitcoin",
+    "name": "Batonex",
+    "url": "https://www.batonex.com/"
+  },
+  "coins-pro": {
+    "shortname": "coins-pro",
+    "name": "Coins.ph",
+    "url": "https://www.pro.coins.ph/en-ph/trade/BTC/PHP/"
+  },
+  "koinbx": {
+    "shortname": "koinbx",
+    "name": "KoinBX",
+    "url": "https://www.koinbx.com/"
+  },
+  "bitcoin-com-exchange": {
+    "shortname": "bitcoin-com-exchange",
+    "name": "FMFW.io",
+    "url": "https://fmfw.io/"
+  },
+  "bitmarkets": {
+    "shortname": "bitmarkets",
+    "name": "BITmarkets",
+    "url": "https://bitmarkets.com/en"
+  },
+  "bitdelta": {
+    "shortname": "bitdelta",
+    "name": "BitDelta",
+    "url": "https://bitdelta.com/"
+  },
+  "flipster": {
+    "shortname": "flipster",
+    "name": "Flipster",
+    "url": "https://flipster.io/"
+  },
+  "lmax-digital": {
+    "shortname": "lmax-digital",
+    "name": "LMAX Digital",
+    "url": "https://www.lmaxdigital.com/overview/"
+  },
+  "buda": {
+    "shortname": "buda",
+    "name": "Buda",
+    "url": "https://www.buda.com"
+  },
+  "coinzoom": {
+    "shortname": "coinzoom",
+    "name": "CoinZoom",
+    "url": "https://www.coinzoom.com"
+  },
+  "bitexen": {
+    "shortname": "bitexen",
+    "name": "Bitexen",
+    "url": "https://www.bitexen.com/"
+  },
+  "btc-alpha": {
+    "shortname": "btc-alpha",
+    "name": "ALP.COM",
+    "url": "https://www.alp.com/"
+  },
+  "ripio": {
+    "shortname": "ripio",
+    "name": "Ripio",
+    "url": "https://ripio.com/"
+  },
+  "nonkyc": {
+    "shortname": "nonkyc",
+    "name": "Nonkyc.io Exchange",
+    "url": "https://nonkyc.io/"
+  },
+  "icrypex": {
+    "shortname": "icrypex",
+    "name": "ICRYPEX",
+    "url": "https://www.icrypex.com/en"
+  },
+  "paymium": {
+    "shortname": "paymium",
+    "name": "Paymium",
+    "url": "https://www.paymium.com/"
+  },
+  "bilaxy": {
+    "shortname": "bilaxy",
+    "name": "Bilaxy",
+    "url": "https://bilaxy.com/"
+  },
+  "btcbox": {
+    "shortname": "btcbox",
+    "name": "BTCBOX",
+    "url": "https://www.btcbox.co.jp/"
+  },
+  "bitspay": {
+    "shortname": "bitspay",
+    "name": "Bitspay",
+    "url": "https://www.bitspay.io/"
+  },
+  "valr": {
+    "shortname": "valr",
+    "name": "VALR",
+    "url": "https://www.valr.com"
+  },
+  "bitexlive": {
+    "shortname": "bitexlive",
+    "name": "BitexLive",
+    "url": "https://bitexlive.com/"
+  },
+  "changelly": {
+    "shortname": "changelly",
+    "name": "Changelly",
+    "url": "https://changelly.com/"
+  },
+  "coindcx": {
+    "shortname": "coindcx",
+    "name": "CoinDCX",
+    "url": "https://coindcx.com"
+  },
+  "websea": {
+    "shortname": "websea",
+    "name": "Websea",
+    "url": "https://www.websea.com"
+  },
+  "bitcastle": {
+    "shortname": "bitcastle",
+    "name": "Bitcastle",
+    "url": "https://bitcastle.io/en"
+  },
+  "digitalexchange-id": {
+    "shortname": "digitalexchange-id",
+    "name": "digitalexchange.id",
+    "url": "https://digitalexchange.id/market"
+  },
+  "zebpay": {
+    "shortname": "zebpay",
+    "name": "ZebPay",
+    "url": "https://www.zebpay.com/"
+  },
+  "altcoin-trader": {
+    "shortname": "altcoin-trader",
+    "name": "Altcoin Trader",
+    "url": "https://www.altcointrader.co.za/"
+  },
+  "superex": {
+    "shortname": "superex",
+    "name": "SuperEx",
+    "url": "https://www.superex.com/index"
+  },
+  "niza-global": {
+    "shortname": "niza-global",
+    "name": "Niza.io",
+    "url": "https://niza.io/"
+  },
+  "zke": {
+    "shortname": "zke",
+    "name": "ZKE",
+    "url": "https://www.zke.com/"
+  },
+  "xex": {
+    "shortname": "xex",
+    "name": "BitxEX",
+    "url": "https://bitxex.io/"
+  },
+  "swft-octopus-trade": {
+    "shortname": "swft-octopus-trade",
+    "name": "SWFT Trade",
+    "url": "https://www.swft.pro/#/"
+  },
+  "4e": {
+    "shortname": "4e",
+    "name": "4E",
+    "url": "https://www.eeee.com/"
+  },
+  "remitano": {
+    "shortname": "remitano",
+    "name": "Remitano",
+    "url": "https://remitano.com/"
+  },
+  "gleec-btc": {
+    "shortname": "gleec-btc",
+    "name": "Gleec BTC",
+    "url": "https://exchange.gleec.com/"
+  },
+  "ekbit": {
+    "shortname": "ekbit",
+    "name": "BASEKX",
+    "url": "https://www.basekx.com/"
+  },
+  "mandala": {
+    "shortname": "mandala",
+    "name": "Mandala Exchange",
+    "url": "https://mandala.exchange/"
+  },
+  "yobit": {
+    "shortname": "yobit",
+    "name": "YoBit",
+    "url": "https://yobit.net"
+  },
+  "aia-exchange": {
+    "shortname": "aia-exchange",
+    "name": "AIA Exchange",
+    "url": "https://aianalysisexchange.com"
+  },
+  "vindax": {
+    "shortname": "vindax",
+    "name": "VinDAX",
+    "url": "https://vindax.com/"
+  },
+  "bitbabyexchange": {
+    "shortname": "bitbabyexchange",
+    "name": "Bitbaby",
+    "url": "https://www.bitbaby.com"
+  },
+  "bitbns": {
+    "shortname": "bitbns",
+    "name": "Bitbns",
+    "url": "https://bitbns.com/"
+  },
+  "catex": {
+    "shortname": "catex",
+    "name": "Cat.Ex",
+    "url": "https://www.catex.io/"
+  },
+  "bitcoiva": {
+    "shortname": "bitcoiva",
+    "name": "Bitcoiva",
+    "url": "https://www.bitcoiva.com/markets"
+  },
+  "coincorner": {
+    "shortname": "coincorner",
+    "name": "CoinCorner",
+    "url": "https://www.coincorner.com/"
+  },
+  "blynex": {
+    "shortname": "blynex",
+    "name": "Blynex",
+    "url": "https://blynex.com"
+  },
+  "revolut-x": {
+    "shortname": "revolut-x",
+    "name": "Revolut (UK)",
+    "url": "https://exchange.revolut.com"
+  },
+  "traiex": {
+    "shortname": "traiex",
+    "name": "TRAIEX",
+    "url": "https://www.traiex.com/"
+  },
+  "bittap": {
+    "shortname": "bittap",
+    "name": "BitTap",
+    "url": "https://www.bittap.com"
+  },
+  "levex": {
+    "shortname": "levex",
+    "name": "LeveX",
+    "url": "https://levex.com"
+  },
+  "bybit-eu": {
+    "shortname": "bybit-eu",
+    "name": "Bybit EU",
+    "url": "https://www.bybit.eu/"
+  },
+  "triv": {
+    "shortname": "triv",
+    "name": "TRIV",
+    "url": "https://triv.co.id/id/markets/BTC_IDR"
+  },
+  "gate-us": {
+    "shortname": "gate-us",
+    "name": "Gate US",
+    "url": "https://www.gate.com/en-us/"
+  },
+  "wooxpro": {
+    "shortname": "wooxpro",
+    "name": "WOO X Pro",
+    "url": "https://coinmarketcap.com/exchanges/wooxpro/"
+  },
+  "aivora-exchange": {
+    "shortname": "aivora-exchange",
+    "name": "Aivora Exchange",
+    "url": "https://www.aivora.com/en_US/market"
+  },
+  "grovex": {
+    "shortname": "grovex",
+    "name": "GroveX",
+    "url": "https://www.grovex.io/"
+  },
+  "cointr": {
+    "shortname": "cointr",
+    "name": "CoinTR",
+    "url": "https://www.cointr.com/"
+  },
+  "young-platform": {
+    "shortname": "young-platform",
+    "name": "Young Platform",
+    "url": "https://youngplatform.com/"
+  },
+  "onebullex": {
+    "shortname": "onebullex",
+    "name": "OneBullEx",
+    "url": "https://onebullex.com"
+  },
+  "ibit-global": {
+    "shortname": "ibit-global",
+    "name": "IBIT Global",
+    "url": "https://www.ibitglobal.ai/"
+  },
+  "bitkan": {
+    "shortname": "bitkan",
+    "name": "BitKan",
+    "url": "https://www.bitkan.com/"
+  },
+  "idax-exchange": {
+    "shortname": "idax-exchange",
+    "name": "idax exchange",
+    "url": "https://www.idax.exchange/"
+  },
+  "oneex": {
+    "shortname": "oneex",
+    "name": "OneEx",
+    "url": "https://www.oneex.vip/"
+  },
+  "xbo-com": {
+    "shortname": "xbo-com",
+    "name": "XBO.com",
+    "url": "https://www.xbo.com/"
+  },
+  "picol": {
+    "shortname": "picol",
+    "name": "Picol",
+    "url": "https://www.picol.com"
+  },
+  "gems-trade": {
+    "shortname": "gems-trade",
+    "name": "Gems Trade",
+    "url": "https://www.gems.trade/advanceTrading/btcusdt"
+  },
+  "dzengi-com": {
+    "shortname": "dzengi-com",
+    "name": "Dzengi",
+    "url": "https://dzengi.com/"
+  },
+  "bitazza": {
+    "shortname": "bitazza",
+    "name": "Bitazza",
+    "url": "https://www.bitazza.com/"
+  },
+  "kanga-exchange": {
+    "shortname": "kanga-exchange",
+    "name": "Kanga Exchange",
+    "url": "https://kanga.exchange"
+  },
+  "gudangkripto": {
+    "shortname": "gudangkripto",
+    "name": "GudangKripto",
+    "url": "https://market.gudangkripto.id/"
+  },
+  "tebbit": {
+    "shortname": "tebbit",
+    "name": "Tebbit",
+    "url": "https://tebbit.com/"
+  },
+  "bitlo": {
+    "shortname": "bitlo",
+    "name": "Bitlo",
+    "url": "https://www.bitlo.com/"
+  },
+  "changenow": {
+    "shortname": "changenow",
+    "name": "ChangeNOW",
+    "url": "https://changenow.io/currencies"
+  },
+  "easicoin": {
+    "shortname": "easicoin",
+    "name": "EasiCoin",
+    "url": "https://www.easicoin.io"
+  },
+  "aeget": {
+    "shortname": "aeget",
+    "name": "AEGET",
+    "url": "https://www.aeget.com/"
+  },
+  "kinesis-money": {
+    "shortname": "kinesis-money",
+    "name": "Kinesis Money",
+    "url": "https://kinesis.money/"
+  },
+  "astx": {
+    "shortname": "astx",
+    "name": "ASTX",
+    "url": "https://www.astx.io/"
+  },
+  "cofinex": {
+    "shortname": "cofinex",
+    "name": "Cofinex",
+    "url": "https://cofinex.io/"
+  },
+  "buzzex": {
+    "shortname": "buzzex",
+    "name": "Buzzex",
+    "url": "https://buzzex.com/"
+  },
+  "sunx": {
+    "shortname": "sunx",
+    "name": "SunX",
+    "url": "https://sunx.vip/"
+  },
+  "hedgerx": {
+    "shortname": "hedgerx",
+    "name": "HedgerX",
+    "url": "https://www.hedgerx.com/en"
+  },
+  "safetrade": {
+    "shortname": "safetrade",
+    "name": "SafeTrade",
+    "url": "https://safetrade.com/"
+  },
+  "feather-exchange": {
+    "shortname": "feather-exchange",
+    "name": "Feather Exchange",
+    "url": "https://ftrex.io/en"
+  },
+  "blockfin": {
+    "shortname": "blockfin",
+    "name": "BlockFin",
+    "url": "https://blockfin.com/"
+  },
+  "ktx": {
+    "shortname": "ktx",
+    "name": "KTX",
+    "url": "https://www.ktx.com/"
+  },
+  "imbx": {
+    "shortname": "imbx",
+    "name": "IMBX",
+    "url": "https://www.imbx.io"
+  },
+  "yex": {
+    "shortname": "yex",
+    "name": "YEX",
+    "url": "https://www.yex.io/"
+  },
+  "metal-x": {
+    "shortname": "metal-x",
+    "name": "Metal X",
+    "url": "https://app.metalx.com/"
+  },
+  "binibit": {
+    "shortname": "binibit",
+    "name": "Binibit",
+    "url": "https://binibit.com/en"
+  },
+  "nexchange": {
+    "shortname": "nexchange",
+    "name": "NEX Exchange",
+    "url": "https://n-exchange.io/"
+  },
+  "criptoswaps": {
+    "shortname": "criptoswaps",
+    "name": "CriptoSwaps",
+    "url": "https://www.criptoswaps.com/"
+  },
+  "xxkk": {
+    "shortname": "xxkk",
+    "name": "XXKK",
+    "url": "https://www.xxkk.com"
+  },
+  "koinpark": {
+    "shortname": "koinpark",
+    "name": "Koinpark",
+    "url": "https://www.koinpark.com"
+  },
+  "bitgw-exchange": {
+    "shortname": "bitgw-exchange",
+    "name": "BitGW Exchange",
+    "url": "https://www.bitgw.com"
+  },
+  "bitonic": {
+    "shortname": "bitonic",
+    "name": "Bitonic",
+    "url": "https://bitonic.nl"
+  },
+  "tokpie": {
+    "shortname": "tokpie",
+    "name": "Tokpie",
+    "url": "https://tokpie.io/"
+  },
+  "bit-team": {
+    "shortname": "bit-team",
+    "name": "BIT.TEAM",
+    "url": "https://bit.team/"
+  },
+  "unocoin": {
+    "shortname": "unocoin",
+    "name": "Unocoin",
+    "url": "https://www.unocoin.com/"
+  },
+  "coinut": {
+    "shortname": "coinut",
+    "name": "Coinut",
+    "url": "https://coinut.com/"
+  },
+  "ulink": {
+    "shortname": "ulink",
+    "name": "Ulink",
+    "url": "https://ulinkex.com/"
+  },
+  "ceex-exchange": {
+    "shortname": "ceex-exchange",
+    "name": "CEEX exchange",
+    "url": "https://www.ceex.com/en-us/"
+  },
+  "idcm": {
+    "shortname": "idcm",
+    "name": "KlicklX",
+    "url": "https://www.klicklx.com/"
+  },
+  "ndax": {
+    "shortname": "ndax",
+    "name": "Ndax",
+    "url": "https://ndax.io/"
+  },
+  "bluebit": {
+    "shortname": "bluebit",
+    "name": "BlueBit",
+    "url": "https://bluebit.io/"
+  },
+  "coinlion": {
+    "shortname": "coinlion",
+    "name": "CoinLion",
+    "url": "https://www.coinlion.com/crypto-markets/"
+  },
+  "b2z-exchange": {
+    "shortname": "b2z-exchange",
+    "name": "B2Z Exchange",
+    "url": "https://www.b2z.exchange/"
+  },
+  "figure-markets": {
+    "shortname": "figure-markets",
+    "name": "Figure Markets",
+    "url": "https://www.figuremarkets.com/exchange/"
+  },
+  "bcex-korea": {
+    "shortname": "bcex-korea",
+    "name": "BCEX Korea",
+    "url": "https://www.bcex.kr"
+  },
+  "listadao": {
+    "shortname": "listadao",
+    "name": "ListaDao",
+    "url": "https://lista.org/"
+  },
+  "bittylicious": {
+    "shortname": "bittylicious",
+    "name": "Bittylicious",
+    "url": "https://bittylicious.com"
+  },
+  "freiexchange": {
+    "shortname": "freiexchange",
+    "name": "FreiExchange",
+    "url": "https://freiexchange.com/"
+  },
+  "foblgate": {
+    "shortname": "foblgate",
+    "name": "FOBLGATE",
+    "url": "https://www.foblgate.com/"
+  },
+  "wazirx": {
+    "shortname": "wazirx",
+    "name": "WazirX",
+    "url": "https://wazirx.com/"
+  },
+  "fixt": {
+    "shortname": "fixt",
+    "name": "FIXT",
+    "url": "https://fixt.io/"
+  },
+  "rudex": {
+    "shortname": "rudex",
+    "name": "RuDEX",
+    "url": "https://rudex.org/"
+  },
+  "crypton-exchange": {
+    "shortname": "crypton-exchange",
+    "name": "Crypton Exchange",
+    "url": "https://crp.is/"
+  },
+  "globe-derivative-exchange": {
+    "shortname": "globe-derivative-exchange",
+    "name": "Globe Derivative Exchange",
+    "url": "https://globe.exchange/"
+  }
+}
