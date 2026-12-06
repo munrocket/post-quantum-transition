@@ -32881,5 +32881,602 @@
       ]
     },
     "lastCheckedAt": "2026-12-06T02:44:55.797Z"
+  },
+  "arpa": {
+    "signatures": {
+      "status": "no",
+      "nore": "Production signatures are threshold BLS on pairing curve BLS12-381 plus ECDSA node accounts; no ML-DSA, SLH-DSA, Falcon, LMS, or XMSS and no public migration date.",
+      "checkedAt": "2026-12-06T02:45:29.967Z",
+      "sources": [
+        "https://www.arpanetwork.io/en-US/tech/tss",
+        "https://docs.arpanetwork.io/",
+        "https://github.com/ARPA-Network/BLS-TSS-Network/blob/main/docs/eigenlayer-onboarding.md",
+        "https://arpa.medium.com/behind-the-arpa-network-a-threshold-signature-system-putting-tss-bls-to-work-ab20d61f6a34",
+        "https://blog.bitjson.com/quantumroot/?x=1",
+        "https://github.com/Fiyiware/quantum-resistance-blockchain"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "Accounts are standard EVM 0x addresses (keccak of secp256k1 keys) on Ethereum, BSC, Polygon, and the Caldera ARPA Chain; not post-quantum address schemes.",
+      "checkedAt": "2026-12-06T02:45:29.967Z",
+      "sources": [
+        "https://docs.arpanetwork.io/randcast/supported-networks-and-parameters",
+        "https://etherscan.io/token/0xba50933c268f567bdc86e1ac131be072c6b0b71a",
+        "https://arpa.medium.com/behind-the-arpa-network-a-threshold-signature-system-putting-tss-bls-to-work-ab20d61f6a34",
+        "https://blog.bitjson.com/quantumroot/?x=1",
+        "https://github.com/Fiyiware/quantum-resistance-blockchain",
+        "https://ar5iv.labs.arxiv.org/html/1812.05820"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "nore": "Token and protocol transactions are classical EVM ECDSA transactions on Ethereum and other non-PQ chains; BLS outputs are also pairing-based, not PQ-signed production transactions.",
+      "checkedAt": "2026-12-06T02:45:29.967Z",
+      "sources": [
+        "https://docs.arpanetwork.io/",
+        "https://www.arpanetwork.io/en-US/tech/tss",
+        "https://etherscan.io/token/0xba50933c268f567bdc86e1ac131be072c6b0b71a",
+        "https://arpa.medium.com/behind-the-arpa-network-a-threshold-signature-system-putting-tss-bls-to-work-ab20d61f6a34",
+        "https://blog.bitjson.com/quantumroot/?x=1",
+        "https://github.com/Fiyiware/quantum-resistance-blockchain"
+      ]
+    },
+    "lastCheckedAt": "2026-12-06T02:45:29.967Z"
+  },
+  "axis": {
+    "signatures": {
+      "status": "no",
+      "nore": "AXIS is an ERC-20 on Base; production auth is ECDSA secp256k1, not ML-DSA/SLH-DSA/Falcon. Base only targets PQ signature verification in Q1 2027 (not a fixed date).",
+      "checkedAt": "2026-12-06T02:46:04.146Z",
+      "sources": [
+        "https://docs.axisrobotics.ai/economics-and-provenance/tokenomics",
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://blog.cloudflare.com/ml-dsa-will-have-to-do/",
+        "https://docs.axisrobotics.ai/resources/whitepaper",
+        "https://www.tokenpost.com/news/technology/68053",
+        "https://blockchainreporter.net/ethereum-post-quantum-plan-three-deadlines/"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "Addresses are standard Base/Ethereum 20-byte keccak256(secp256k1) accounts, not PQ key-derived. Base account migration is a Q1 2027 target, not live.",
+      "checkedAt": "2026-12-06T02:46:04.146Z",
+      "sources": [
+        "https://docs.axisrobotics.ai/economics-and-provenance/tokenomics",
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://blog.cloudflare.com/ml-dsa-will-have-to-do/",
+        "https://docs.axisrobotics.ai/resources/whitepaper",
+        "https://www.tokenpost.com/news/technology/68053",
+        "https://blockchainreporter.net/ethereum-post-quantum-plan-three-deadlines/"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "nore": "Transfers are classical ECDSA-signed Base L2 transactions settling to Ethereum. Base full signing/protocol PQ upgrade is an H1 2027 target, not in production.",
+      "checkedAt": "2026-12-06T02:46:04.146Z",
+      "sources": [
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://coinmarketcap.com/currencies/axis-robotics/",
+        "https://blog.cloudflare.com/ml-dsa-will-have-to-do/",
+        "https://docs.axisrobotics.ai/resources/whitepaper",
+        "https://www.tokenpost.com/news/technology/68053",
+        "https://blockchainreporter.net/ethereum-post-quantum-plan-three-deadlines/"
+      ]
+    },
+    "lastCheckedAt": "2026-12-06T02:46:04.146Z"
+  },
+  "lucic": {
+    "signatures": {
+      "status": "no",
+      "nore": "LUCIC is a BEP-20 token on BNB Smart Chain; transfers are authorized by ECDSA (secp256k1), not ML-DSA, SLH-DSA, or other PQ signatures. BEP-713 only proposes PQ verification, with no mainnet date.",
+      "checkedAt": "2026-12-06T02:46:21.866Z",
+      "sources": [
+        "https://coinranking.com/coin/-Rmicq5f9+lucidumcoin-lucic/about",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://www.gate.com/price/lucidum-coin-lucic",
+        "https://stg-www.weex.tech/learn/articles/what-is-lucidum-lucic-10956",
+        "https://icoholder.com/bn/whitepaper/lucidum-coin-1097840",
+        "https://learn.qbc.network/dilithium-blockchain-signatures"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "LUCIC uses standard BSC addresses from secp256k1 keys or contract deployment, not PQ address schemes. Optional PQ key registration is a future BEP-713 phase without a production date.",
+      "checkedAt": "2026-12-06T02:46:21.866Z",
+      "sources": [
+        "https://www.btcc.com/de-DE/price/lucic",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://www.gate.com/price/lucidum-coin-lucic",
+        "https://stg-www.weex.tech/learn/articles/what-is-lucidum-lucic-10956",
+        "https://icoholder.com/bn/whitepaper/lucidum-coin-1097840",
+        "https://learn.qbc.network/dilithium-blockchain-signatures"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "nore": "LUCIC transfers are ordinary BSC transactions signed with ECDSA on a non-PQ chain. BEP-713 targets a PQ verification testnet around January 2027 but has not set a mainnet migration date.",
+      "checkedAt": "2026-12-06T02:46:21.866Z",
+      "sources": [
+        "https://coinranking.com/coin/-Rmicq5f9+lucidumcoin-lucic/about",
+        "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report",
+        "https://www.gate.com/price/lucidum-coin-lucic",
+        "https://stg-www.weex.tech/learn/articles/what-is-lucidum-lucic-10956",
+        "https://icoholder.com/bn/whitepaper/lucidum-coin-1097840",
+        "https://learn.qbc.network/dilithium-blockchain-signatures"
+      ]
+    },
+    "lastCheckedAt": "2026-12-06T02:46:21.866Z"
+  },
+  "mob": {
+    "signatures": {
+      "status": "no",
+      "nore": "Production signatures are Schnorr MLSAG ring signatures on Ristretto/Ed25519 plus Ed25519 block and mint signatures; no ML-DSA, SLH-DSA, LMS, or XMSS and no announced migration date.",
+      "checkedAt": "2026-12-06T02:46:39.046Z",
+      "sources": [
+        "https://en.wikipedia.org/wiki/MobileCoin",
+        "https://raw.githubusercontent.com/UkoeHB/Mechanics-of-MobileCoin/master/Mechanics-of-MobileCoin-v1-0-0.pdf",
+        "https://pq-migration.symbolic.software/static/pdf/playbook.pdf",
+        "https://blog.blockstream.com/lattice-signatures-for-bitcoin/",
+        "https://hardyindex.com/",
+        "https://hardyindex.com/commitments"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "Addresses are CryptoNote one-time Ristretto points derived via ECDH, not lattice or hash-based post-quantum keys; no public PQ address migration date.",
+      "checkedAt": "2026-12-06T02:46:39.046Z",
+      "sources": [
+        "https://cdn.prod.website-files.com/654151be5c8f07ebc15119fb/65de65639faa4449d5a9d5c8_MobileCoin-Whitepaper-2023-08-03.pdf",
+        "https://www.sentz.com/learn/network",
+        "https://pq-migration.symbolic.software/static/pdf/playbook.pdf",
+        "https://blog.blockstream.com/lattice-signatures-for-bitcoin/",
+        "https://hardyindex.com/",
+        "https://hardyindex.com/commitments"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "nore": "Transactions use RingCT, Pedersen commitments, Bulletproofs, and ECDH amount encryption on Ed25519/Ristretto; not post-quantum in production and no dated PQ upgrade.",
+      "checkedAt": "2026-12-06T02:46:39.046Z",
+      "sources": [
+        "https://github.com/mobilecoinfoundation/mobilecoin",
+        "https://deepwiki.com/mobilecoinfoundation/mobilecoin/9-light-client",
+        "https://pq-migration.symbolic.software/static/pdf/playbook.pdf",
+        "https://blog.blockstream.com/lattice-signatures-for-bitcoin/",
+        "https://hardyindex.com/",
+        "https://hardyindex.com/commitments"
+      ]
+    },
+    "lastCheckedAt": "2026-12-06T02:46:39.046Z"
+  },
+  "aixbt": {
+    "signatures": {
+      "status": "no",
+      "nore": "AIXBT is an ERC-20 on Base; spends use secp256k1 ECDSA, not ML-DSA/SLH-DSA. Base targets PQ signature verification in Q1 2027, not live.",
+      "checkedAt": "2026-12-06T02:47:17.891Z",
+      "sources": [
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://docs.base.org/specifications/base-protocol/consensus/p2p",
+        "https://aixbt.tech/topics/topic_79af3c6b35bc2544d782",
+        "https://coinmerce.io/en/aixbt/information/",
+        "https://x.com/infosec/status/2099823642712457464",
+        "https://x.com/aixbt_agent/status/2005843627541684679"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "Accounts are 20-byte keccak256(secp256k1) addresses on Base/Ethereum, or Ed25519 on the Solana bridge. Not PQ-derived. Base account migration is targeted for Q1 2027.",
+      "checkedAt": "2026-12-06T02:47:17.891Z",
+      "sources": [
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://solanacompass.com/projects/aixbt",
+        "https://aixbt.tech/topics/topic_79af3c6b35bc2544d782",
+        "https://coinmerce.io/en/aixbt/information/",
+        "https://x.com/infosec/status/2099823642712457464",
+        "https://x.com/aixbt_agent/status/2005843627541684679"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "nore": "Transfers are classical EVM transactions authorized by ECDSA. Base plans PQ transaction verification in Q1 2027; not in production as of Dec 2026.",
+      "checkedAt": "2026-12-06T02:47:17.891Z",
+      "sources": [
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://thedefiant.io/news/blockchains/base-targets-q1-2027-for-quantum-resistant-signatures",
+        "https://aixbt.tech/topics/topic_79af3c6b35bc2544d782",
+        "https://coinmerce.io/en/aixbt/information/",
+        "https://x.com/infosec/status/2099823642712457464",
+        "https://x.com/aixbt_agent/status/2005843627541684679"
+      ]
+    },
+    "lastCheckedAt": "2026-12-06T02:47:17.891Z"
+  },
+  "fida": {
+    "signatures": {
+      "status": "no",
+      "plannedDate": "2027-03-31",
+      "nore": "FIDA is an SPL token on Solana. Production account signatures are Ed25519, and consensus uses BLS12-381; neither is post-quantum. Solana’s 3 Dec 2026 plan targets opt-in PQ recovery keys (FN-DSA/Falcon-512, ML-DSA-44, SLH-DSA) for assets by 2027-03-31; hash-based Quantumglow consensus is targeted for end of 2027. Not live on mainnet.",
+      "checkedAt": "2026-12-06T02:47:57.907Z",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+        "https://www.coinw.com/academy/articles/what-is-bonfida-fida-solana-name-service/587",
+        "https://www.helius.dev/blog/solana-post-quantum-cryptography",
+        "https://coinmarketcap.com/cmc-ai/bonfida-sns/what-is/",
+        "https://qdaycountdown.com/crypto/is-solana-quantum-safe/"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "Solana addresses are Ed25519 public keys. The announced PQ key registry links backup PQ keys to existing Ed25519 addresses and keeps those addresses; no date was set to replace them with PQ-derived addresses. FIDA accounts use this format.",
+      "checkedAt": "2026-12-06T02:47:57.907Z",
+      "sources": [
+        "https://www.tokenpost.com/news/technology/67744",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://cdn.21mgroup.com/docs/mica-individual-public/FIDA_MiCA_Whitepaper.pdf",
+        "https://www.helius.dev/blog/solana-post-quantum-cryptography",
+        "https://coinmarketcap.com/cmc-ai/bonfida-sns/what-is/",
+        "https://qdaycountdown.com/crypto/is-solana-quantum-safe/"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "plannedDate": "2027-03-31",
+      "nore": "FIDA transfers are Solana transactions authorized by Ed25519, not ML-DSA, SLH-DSA, LMS, or XMSS. Transaction v1 only raised payload size; PQ-signed transactions are test-cluster only. Mainnet asset PQ security is targeted for 2027-03-31 and is not in production.",
+      "checkedAt": "2026-12-06T02:47:57.907Z",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://unchainedcrypto.com/solana-puts-a-date-on-quantum-defense-aiming-for-recovery-keys-on-mainnet-by-march-2027/",
+        "https://www.coinw.com/academy/articles/what-is-bonfida-fida-solana-name-service/587",
+        "https://www.helius.dev/blog/solana-post-quantum-cryptography",
+        "https://coinmarketcap.com/cmc-ai/bonfida-sns/what-is/",
+        "https://qdaycountdown.com/crypto/is-solana-quantum-safe/"
+      ]
+    },
+    "lastCheckedAt": "2026-12-06T02:47:57.907Z"
+  },
+  "firo": {
+    "signatures": {
+      "status": "no",
+      "nore": "Mainnet spends use secp256k1 ECDSA and Spark discrete-log proofs, not ML-DSA, SLH-DSA, LMS, or XMSS. A hybrid ML-DSA design exists only as an unscheduled contingency; Nov 2026 project note says nothing quantum-specific is live and there is no launch date.",
+      "checkedAt": "2026-12-06T02:48:12.458Z",
+      "sources": [
+        "https://gist.github.com/reubenyap/624add34b87ab75a7e5f08382e672702",
+        "https://gist.github.com/reubenyap/361e60853ce997f87f9b9d7d7c76e4af",
+        "https://firo.org/about/roadmap/",
+        "https://zyberum.com/insights/post-quantum-cryptography-migration-guide",
+        "https://www.firo.org/about/research/",
+        "https://www.theqrl.org/blog/the-core-problem-with-migrating-classical-blockchains-to-postquantum-cryptography/"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "Production addresses are classical transparent secp256k1 and Spark addresses. Project comparison (Nov 2026) lists quantum-safe public addresses as not yet; PQOutputV1 is a draft, not deployed.",
+      "checkedAt": "2026-12-06T02:48:12.458Z",
+      "sources": [
+        "https://gist.github.com/reubenyap/624add34b87ab75a7e5f08382e672702",
+        "https://gist.github.com/reubenyap/361e60853ce997f87f9b9d7d7c76e4af",
+        "https://firo.org/2024/01/18/spark-is-live.html",
+        "https://zyberum.com/insights/post-quantum-cryptography-migration-guide",
+        "https://www.firo.org/about/research/",
+        "https://www.theqrl.org/blog/the-core-problem-with-migrating-classical-blockchains-to-postquantum-cryptography/"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "nore": "Transparent and Spark transactions rely on elliptic-curve and discrete-log assumptions. Payload encryption is not post-quantum; linkable BLOOM successor research is ongoing with no scheduled mainnet migration.",
+      "checkedAt": "2026-12-06T02:48:12.458Z",
+      "sources": [
+        "https://gist.github.com/reubenyap/624add34b87ab75a7e5f08382e672702",
+        "https://forum.firo.org/t/firo-post-quantum/2935",
+        "https://firo.org/about/roadmap/",
+        "https://zyberum.com/insights/post-quantum-cryptography-migration-guide",
+        "https://www.firo.org/about/research/",
+        "https://www.theqrl.org/blog/the-core-problem-with-migrating-classical-blockchains-to-postquantum-cryptography/"
+      ]
+    },
+    "lastCheckedAt": "2026-12-06T02:48:12.458Z"
+  },
+  "ads": {
+    "signatures": {
+      "status": "no",
+      "nore": "Production signatures are Ed25519 (libsodium/ed25519), including account and node keys. No ML-DSA, SLH-DSA, Falcon, LMS, or XMSS deployment or dated migration is public.",
+      "checkedAt": "2026-12-06T02:48:43.047Z",
+      "sources": [
+        "https://docs.adshares.net/protocol/authentication/index.html",
+        "https://github.com/adshares/ads",
+        "https://docs.adshares.net/ads/setting-up-a-local-test-net.html",
+        "https://www.kucoin.com/news/flash/blockstream-report-compares-3-lattice-based-signature-schemes-for-bitcoin-s-quantum-resistance",
+        "https://www.panews.io/articles/01a1a992-fe0f-7538-beeb-4de3c165d379",
+        "https://eprint.iacr.org/2025/1368"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "Addresses are node-id/user-id/CRC (NNNN-UUUUUUUU-CCCC), not PQ key hashes. Accounts store on-chain Ed25519 public keys. No PQ address scheme or migration date is announced.",
+      "checkedAt": "2026-12-06T02:48:43.047Z",
+      "sources": [
+        "https://docs.adshares.net/ads/ads-api.html",
+        "https://github.com/adshares/ads/blob/f7d9a66d/src/common/command/createaccount.cpp",
+        "https://deepwiki.com/adshares/ads",
+        "https://www.kucoin.com/news/flash/blockstream-report-compares-3-lattice-based-signature-schemes-for-bitcoin-s-quantum-resistance",
+        "https://www.panews.io/articles/01a1a992-fe0f-7538-beeb-4de3c165d379",
+        "https://eprint.iacr.org/2025/1368"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "nore": "Transfers and other transactions are authorized with 64-byte Ed25519 signatures over SHA-256 data. SHA-256 hashing is not a post-quantum signature. No PQ transaction path or planned date is public.",
+      "checkedAt": "2026-12-06T02:48:43.047Z",
+      "sources": [
+        "https://docs.adshares.net/ads/how-to-generate-transactions-offline-with-json-rpc.html",
+        "https://github.com/adshares/ads/blob/f7d9a66d/src/common/command/createaccount.cpp",
+        "https://deepwiki.com/adshares/ads",
+        "https://www.kucoin.com/news/flash/blockstream-report-compares-3-lattice-based-signature-schemes-for-bitcoin-s-quantum-resistance",
+        "https://www.panews.io/articles/01a1a992-fe0f-7538-beeb-4de3c165d379",
+        "https://eprint.iacr.org/2025/1368"
+      ]
+    },
+    "lastCheckedAt": "2026-12-06T02:48:43.047Z"
+  },
+  "gldx": {
+    "signatures": {
+      "status": "no",
+      "nore": "GLDX is a standard SPL Token-2022 and ERC-20; transfers are authorized with Solana Ed25519 or EVM ECDSA secp256k1, not ML-DSA/SLH-DSA/XMSS. Host-chain PQ work (Solana recovery keys targeted 2027-03-31; Ethereum ~2028–2029) is not live and is not an xStocks cutover.",
+      "checkedAt": "2026-12-06T02:49:25.542Z",
+      "sources": [
+        "https://assets.backed.fi/products/gold-xstock",
+        "https://docs.xstocks.fi/docs/frequently-asked-questions",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://blog.ethereum.org/2026/11/23/pqai-0",
+        "https://app.rwa.xyz/assets/GLDx",
+        "https://x.com/QuantumStocks12"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "Holder addresses are classical: Solana Ed25519 public keys and EVM 20-byte keccak-256(secp256k1) addresses. No PQ address scheme is in production for GLDX on Solana, Ethereum, Arbitrum, or BNB Chain.",
+      "checkedAt": "2026-12-06T02:49:25.542Z",
+      "sources": [
+        "https://docs.xstocks.fi/docs/frequently-asked-questions",
+        "https://www.coinbase.com/en-ca/price/gold-xstock",
+        "https://ethereum.org/roadmap/security/",
+        "https://app.rwa.xyz/assets/GLDx",
+        "https://x.com/QuantumStocks12",
+        "https://quantum.systems/roadmap"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "nore": "GLDX moves as ordinary SPL/ERC-20 transfers on non-PQ L1s/L2s. Solana, Ethereum, Arbitrum, and BNB have PQ roadmaps only; none has replaced production transaction signatures as of 2026-12-06.",
+      "checkedAt": "2026-12-06T02:49:25.542Z",
+      "sources": [
+        "https://assets.backed.fi/products/gold-xstock",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://app.rwa.xyz/assets/GLDx",
+        "https://x.com/QuantumStocks12",
+        "https://quantum.systems/roadmap"
+      ]
+    },
+    "lastCheckedAt": "2026-12-06T02:49:25.542Z"
+  },
+  "dogs": {
+    "signatures": {
+      "status": "no",
+      "nore": "DOGS spends are authorized by TON wallet Ed25519 signatures. TON Core is only evaluating PQ algorithms; no scheme or date is set.",
+      "checkedAt": "2026-12-06T02:49:48.868Z",
+      "sources": [
+        "https://docs.ton.org/contracts/techniques/signing",
+        "https://x.com/anatoly_makosov/status/2128450112527503639",
+        "https://www.certik.com/post-quantum/migration",
+        "https://appliedpqc.io/book-blockchains.html",
+        "https://www.certik.com/resources/blog/formal-verification-of-ton-master-chain-contracts",
+        "https://www.certik.com/post-quantum"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "DOGS uses TON addresses: 256-bit hashes of contract StateInit, not ML-DSA/SLH-DSA or other PQ keys. No PQ address migration date.",
+      "checkedAt": "2026-12-06T02:49:48.868Z",
+      "sources": [
+        "https://docs.ton.org/contracts/techniques/signing",
+        "https://docs.ton.org/v3/documentation/smart-contracts/addresses/address-formats",
+        "https://coinmarketcap.com/cmc-ai/dogs/what-is/",
+        "https://appliedpqc.io/book-blockchains.html",
+        "https://www.certik.com/resources/blog/formal-verification-of-ton-master-chain-contracts",
+        "https://www.certik.com/post-quantum"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "nore": "DOGS is a TON Jetton; transfers execute only after classical Ed25519 wallet checks. No production PQ transaction path or activation date.",
+      "checkedAt": "2026-12-06T02:49:48.868Z",
+      "sources": [
+        "https://docs.ton.org/contracts/techniques/signing",
+        "https://www.tokenpost.com/news/technology/69365",
+        "https://phemex.com/blogs/what-is-dogs-dogs-telegram-meme-explained",
+        "https://appliedpqc.io/book-blockchains.html",
+        "https://www.certik.com/resources/blog/formal-verification-of-ton-master-chain-contracts",
+        "https://www.certik.com/post-quantum"
+      ]
+    },
+    "lastCheckedAt": "2026-12-06T02:49:48.868Z"
+  },
+  "amznx": {
+    "signatures": {
+      "status": "no",
+      "plannedDate": "2027-03-31",
+      "nore": "AMZNX is an SPL/ERC-20/BEP-20 token, not its own chain. Production authorization is Ed25519 on Solana and ECDSA secp256k1 on Ethereum and other EVM chains. Solana targets optional Falcon-512, ML-DSA-44, and SLH-DSA recovery-key registration by 2027-03-31; that is not live and is not a forced cutover. Ethereum user-account PQ signatures are not in production (aspirational Dec 2028 / EF target Dec 2029).",
+      "checkedAt": "2026-12-06T02:50:26.164Z",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://defillama.com/rwa/asset/AMZNx",
+        "https://blog.ethereum.org/2026/11/23/pqai-0",
+        "https://www.livetradingnews.com/tokenisation-and-rwa-with-kxco-ml-dsa-87-on-chain-verifiable-by-anyone",
+        "https://www.fxstreet.com/cryptocurrencies/news/bnb-chain-solana-zcash-advance-post-quantum-security-plans-202612040014",
+        "https://stocknas.com/en/stock/AMZN"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "Holder addresses stay classical: Solana addresses are Ed25519 public keys; Ethereum/BSC/Arbitrum addresses are ECDSA-derived. Solana’s PQ plan keeps those addresses and only links backup PQ keys. No PQ address format is in production for AMZNX on any deployment chain.",
+      "checkedAt": "2026-12-06T02:50:26.164Z",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+        "https://markets.bitcoin.com/crypto/amazon-xstock",
+        "https://www.livetradingnews.com/tokenisation-and-rwa-with-kxco-ml-dsa-87-on-chain-verifiable-by-anyone",
+        "https://www.fxstreet.com/cryptocurrencies/news/bnb-chain-solana-zcash-advance-post-quantum-security-plans-202612040014",
+        "https://stocknas.com/en/stock/AMZN"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "plannedDate": "2027-03-31",
+      "nore": "AMZNX transfers are signed with Ed25519 (Solana) or ECDSA (EVM/BSC), not ML-DSA, SLH-DSA, LMS, or XMSS. Solana transaction v1 only raised payload size; PQ-signed user transactions are not in production. Optional PQ asset authorization is targeted for 2027-03-31 and hash-based consensus (Quantumglow) for end of 2027. BNB Chain has no mainnet PQ transaction date.",
+      "checkedAt": "2026-12-06T02:50:26.164Z",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://www.livetradingnews.com/tokenisation-and-rwa-with-kxco-ml-dsa-87-on-chain-verifiable-by-anyone",
+        "https://www.fxstreet.com/cryptocurrencies/news/bnb-chain-solana-zcash-advance-post-quantum-security-plans-202612040014",
+        "https://stocknas.com/en/stock/AMZN"
+      ]
+    },
+    "lastCheckedAt": "2026-12-06T02:50:26.164Z"
+  },
+  "gldon": {
+    "signatures": {
+      "status": "no",
+      "nore": "GLDon transfers are authorized by host-chain secp256k1 ECDSA (Ethereum, BNB Chain, Hyperliquid L1) or Ed25519 (Solana), not ML-DSA, SLH-DSA, LMS, or XMSS. No Ondo production PQ signature scheme.",
+      "checkedAt": "2026-12-06T02:51:14.027Z",
+      "sources": [
+        "https://docs.ondo.finance/partner-docs/tokens",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://www.cropty.io/wallets/news/hyperliquid-makes-post-quantum-cryptography-a-top-priority-as-fears-grow-over-ai-threats-cp-33815131",
+        "https://ar5iv.labs.arxiv.org/html/2610.02435",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "Holder and token addresses are classical: 20-byte keccak256(secp256k1) on EVM chains and raw Ed25519 public keys on Solana. Not PQ address formats from issuance.",
+      "checkedAt": "2026-12-06T02:51:14.027Z",
+      "sources": [
+        "https://docs.ondo.finance/partner-docs/tokens",
+        "https://defillama.com/rwa/asset/gldon",
+        "https://www.cropty.io/wallets/news/hyperliquid-makes-post-quantum-cryptography-a-top-priority-as-fears-grow-over-ai-threats-cp-33815131",
+        "https://ar5iv.labs.arxiv.org/html/2610.02435",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://www.certik.com/post-quantum/changelog"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "nore": "ERC-20/SPL contract on non-PQ L1s; txs use classical signatures. Host plans are not live (ETH goals ~2027-2029, Solana asset keys targeted 2027-03-31, BNB testnet ~2027-01, Hyperliquid proposal Q1 2027).",
+      "checkedAt": "2026-12-06T02:51:14.027Z",
+      "sources": [
+        "https://blog.ethereum.org/2026/11/23/pqai-0",
+        "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security",
+        "https://x.com/HyperliquidX/status/2128757622732197970",
+        "https://www.cropty.io/wallets/news/hyperliquid-makes-post-quantum-cryptography-a-top-priority-as-fears-grow-over-ai-threats-cp-33815131",
+        "https://ar5iv.labs.arxiv.org/html/2610.02435",
+        "https://www.certik.com/post-quantum/changelog"
+      ]
+    },
+    "lastCheckedAt": "2026-12-06T02:51:14.027Z"
+  },
+  "slx": {
+    "signatures": {
+      "status": "no",
+      "plannedDate": "2027-03-31",
+      "nore": "SLX is a Solana SPL token; production spend signatures are Ed25519, not ML-DSA, Falcon, or SLH-DSA. Solana targets optional PQ recovery keys by 2027-03-31; Solstice has no own signature plan.",
+      "checkedAt": "2026-12-06T02:52:06.986Z",
+      "sources": [
+        "https://qrindex.org/projects/usx/",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://www.odaily.news/en/post/5214253",
+        "https://coincub.com/blog/solstice-season-2/",
+        "https://jumpcrypto.com/resources/quantum-migration-paths-for-solana",
+        "https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "plannedDate": "2027-03-31",
+      "nore": "Holder addresses are exposed Solana Ed25519 public keys. PQ account recovery-key registration is targeted for 2027-03-31; addresses are not PQ in production.",
+      "checkedAt": "2026-12-06T02:52:06.986Z",
+      "sources": [
+        "https://qrindex.org/projects/usx/",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://www.odaily.news/en/post/5214253",
+        "https://coincub.com/blog/solstice-season-2/",
+        "https://jumpcrypto.com/resources/quantum-migration-paths-for-solana",
+        "https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "plannedDate": "2027-03-31",
+      "nore": "SLX transfers are standard Solana transactions authorized by Ed25519. Mainnet is not PQ; asset-security target is 2027-03-31, with consensus PQ only aimed for end of 2027.",
+      "checkedAt": "2026-12-06T02:52:06.986Z",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://solanacompass.com/news/solstice-finances-slx-token-gets-canonical-solana-listing-via-sunrise-trades-live-on-jupiter",
+        "https://www.odaily.news/en/post/5214253",
+        "https://coincub.com/blog/solstice-season-2/",
+        "https://jumpcrypto.com/resources/quantum-migration-paths-for-solana",
+        "https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707"
+      ]
+    },
+    "lastCheckedAt": "2026-12-06T02:52:06.986Z"
+  },
+  "fartboy": {
+    "signatures": {
+      "status": "no",
+      "plannedDate": "2027-03-31",
+      "nore": "FARTBOY is a Solana SPL meme token; production authorization is Ed25519. Solana targets mainnet PQ asset recovery keys (Falcon-512, ML-DSA-44, SLH-DSA-128s) by 2027-03-31; not live yet.",
+      "checkedAt": "2026-12-06T02:53:14.268Z",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+        "https://www.btcc.com/en-AU/price/fartboy",
+        "https://mlq.ai/news/solana-sets-march-31-target-to-secure-wallets-with-post-quantum-keys/",
+        "https://cryptobriefing.com/fireblocks-post-quantum-bitcoin-format/",
+        "https://qlabs.tech/blog/is-solana-quantum-safe-where-sol-and-its-accounts-stand"
+      ]
+    },
+    "addresses": {
+      "status": "no",
+      "nore": "FARTBOY accounts use Solana addresses, which are Ed25519 public keys. The PQ key registry keeps those addresses and does not migrate them to a post-quantum address format.",
+      "checkedAt": "2026-12-06T02:53:14.268Z",
+      "sources": [
+        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://coinmarketcap.com/currencies/fartboy/",
+        "https://mlq.ai/news/solana-sets-march-31-target-to-secure-wallets-with-post-quantum-keys/",
+        "https://cryptobriefing.com/fireblocks-post-quantum-bitcoin-format/",
+        "https://qlabs.tech/blog/is-solana-quantum-safe-where-sol-and-its-accounts-stand"
+      ]
+    },
+    "transactions": {
+      "status": "no",
+      "plannedDate": "2027-03-31",
+      "nore": "Transfers are ordinary Solana transactions signed with Ed25519. Falcon-signed transactions exist only on a test cluster; mainnet PQ asset-security target is 2027-03-31.",
+      "checkedAt": "2026-12-06T02:53:14.268Z",
+      "sources": [
+        "https://solana.com/news/solana-is-going-post-quantum",
+        "https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era",
+        "https://messari.io/project/fartboy",
+        "https://mlq.ai/news/solana-sets-march-31-target-to-secure-wallets-with-post-quantum-keys/",
+        "https://cryptobriefing.com/fireblocks-post-quantum-bitcoin-format/",
+        "https://qlabs.tech/blog/is-solana-quantum-safe-where-sol-and-its-accounts-stand"
+      ]
+    },
+    "lastCheckedAt": "2026-12-06T02:53:14.268Z"
   }
 }
