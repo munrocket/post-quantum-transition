@@ -1,5 +1,11 @@
 const PAGE_SIZE = 100;
 const GITHUB_REPO = "munrocket/pqcmc";
+const CACHE_V = document.documentElement.dataset.cache || "0";
+
+function assetUrl(path) {
+  const join = path.includes("?") ? "&" : "?";
+  return `${path}${join}v=${encodeURIComponent(CACHE_V)}`;
+}
 const SORT_KEYS = new Set([
   "coin",
   "marketCap",
@@ -33,12 +39,74 @@ const DEFAULT_PAGE = 1;
 const state = {
   coins: [],
   exchanges: {},
+  ai: null,
+  markets: null,
   search: "",
   filter: "all",
   sortKey: DEFAULT_SORT_KEY,
   sortDir: DEFAULT_SORT_DIR,
   page: DEFAULT_PAGE,
 };
+
+let aiLoad = null;
+let marketsLoad = null;
+
+function maybeRerenderAfterData() {
+  const tip = document.getElementById("tip");
+  if (tipFrozen || (tip && !tip.hidden)) return;
+  render();
+}
+
+async function ensureAi() {
+  if (state.ai) return state.ai;
+  if (!aiLoad) {
+    aiLoad = fetch(assetUrl("data/ai.json"))
+      .then(async (res) => {
+        state.ai = res.ok ? await res.json() : {};
+        maybeRerenderAfterData();
+        return state.ai;
+      })
+      .catch(() => {
+        state.ai = {};
+        return state.ai;
+      });
+  }
+  return aiLoad;
+}
+
+async function ensureMarkets() {
+  if (state.markets) return state.markets;
+  if (!marketsLoad) {
+    marketsLoad = fetch(assetUrl("data/markets.json"))
+      .then(async (res) => {
+        state.markets = res.ok ? await res.json() : {};
+        maybeRerenderAfterData();
+        return state.markets;
+      })
+      .catch(() => {
+        state.markets = {};
+        return state.markets;
+      });
+  }
+  return marketsLoad;
+}
+
+function coinLogoPath(coin) {
+  const sym = String(coin?.symbol || "").toLowerCase();
+  return sym ? `assets/logos/coins/${sym}.png` : "assets/logo.svg";
+}
+
+function coinKey(coinOrSymbol) {
+  if (coinOrSymbol && typeof coinOrSymbol === "object") {
+    return String(coinOrSymbol.symbol || "").toLowerCase();
+  }
+  return String(coinOrSymbol || "").toLowerCase();
+}
+
+function findCoin(symbol) {
+  const key = coinKey(symbol);
+  return state.coins.find((c) => coinKey(c) === key) || null;
+}
 
 function pageRangeLabel(page) {
   const start = (page - 1) * PAGE_SIZE + 1;
@@ -212,7 +280,33 @@ function formatCap(value) {
 }
 
 function marketsFor(coin) {
-  return Array.isArray(coin?.markets) ? coin.markets.filter(Boolean).slice(0, 10) : [];
+  const key = coinKey(coin);
+  const list = state.markets?.[key];
+  return Array.isArray(list) ? list.filter(Boolean).slice(0, 10) : [];
+}
+
+function statusFromYesNo(value, lastCheckedAt) {
+  const yes = value === "yes" || value?.status === "yes";
+  return {
+    status: yes ? "yes" : "no",
+    nore: value?.nore || (lastCheckedAt ? "" : "No AI check yet."),
+    checkedAt: value?.checkedAt || lastCheckedAt || null,
+    sources: Array.isArray(value?.sources) ? value.sources : [],
+    plannedDate: value?.plannedDate || undefined,
+  };
+}
+
+/** Prefer ai.json detail when loaded; otherwise lean yes/no from coins.json. */
+function coinStatus(coin, field) {
+  const key = coinKey(coin);
+  const fromAi = state.ai?.[key]?.[field];
+  if (fromAi && typeof fromAi === "object") return fromAi;
+  return statusFromYesNo(coin?.[field], coin?.lastCheckedAt);
+}
+
+function coinLastChecked(coin) {
+  const key = coinKey(coin);
+  return state.ai?.[key]?.lastCheckedAt || coin?.lastCheckedAt || null;
 }
 
 function exchangeLabel(shortname) {
@@ -254,6 +348,15 @@ function coinNameDetail(coin) {
 }
 
 function marketsDetail(coin) {
+  if (!state.markets) {
+    return {
+      title: "Markets",
+      result: "Loading exchanges…",
+      why: "",
+      sources: [],
+      checked: "",
+    };
+  }
   const list = marketsFor(coin);
   if (!list.length) {
     return {
@@ -446,8 +549,8 @@ function detailHtml(detail) {
 }
 
 function fieldKinds(coin) {
-  return [coin.signatures, coin.addresses, coin.transactions].map(
-    (s) => statusVisual(s).kind
+  return ["signatures", "addresses", "transactions"].map(
+    (field) => statusVisual(coinStatus(coin, field)).kind
   );
 }
 
@@ -505,7 +608,7 @@ function compareCoins(a, b, sortKey, sortDir) {
     const aFull = isFullyGreen(a) ? 0 : 1;
     const bFull = isFullyGreen(b) ? 0 : 1;
     if (aFull !== bFull) cmp = aFull - bFull;
-    else cmp = (statusRank(a[sortKey]) - statusRank(b[sortKey])) * dir;
+    else cmp = (statusRank(coinStatus(a, sortKey)) - statusRank(coinStatus(b, sortKey))) * dir;
   } else if (sortKey === "coin") {
     cmp =
       String(a.name || "").localeCompare(String(b.name || ""), undefined, {
@@ -526,8 +629,8 @@ function compareCoins(a, b, sortKey, sortDir) {
     if (aFull !== bFull) cmp = aFull - bFull;
     else cmp = ((a.githubUrl ? 1 : 0) - (b.githubUrl ? 1 : 0)) * dir;
   } else if (sortKey === "lastChecked") {
-    const at = a.lastCheckedAt ? Date.parse(a.lastCheckedAt) : 0;
-    const bt = b.lastCheckedAt ? Date.parse(b.lastCheckedAt) : 0;
+    const at = coinLastChecked(a) ? Date.parse(coinLastChecked(a)) : 0;
+    const bt = coinLastChecked(b) ? Date.parse(coinLastChecked(b)) : 0;
     cmp = (at - bt) * dir;
   }
 
@@ -653,9 +756,12 @@ function render() {
 
   for (const coin of pageCoins) {
     const tr = document.createElement("tr");
-    const sig = statusVisual(coin.signatures);
-    const addr = statusVisual(coin.addresses);
-    const tx = statusVisual(coin.transactions);
+    const sigStatus = coinStatus(coin, "signatures");
+    const addrStatus = coinStatus(coin, "addresses");
+    const txStatus = coinStatus(coin, "transactions");
+    const sig = statusVisual(sigStatus);
+    const addr = statusVisual(addrStatus);
+    const tx = statusVisual(txStatus);
     // Fully PQ: green cells (not blue); no special row background.
     if (isFullyGreen(coin)) {
       for (const cell of [sig, addr, tx]) {
@@ -663,7 +769,7 @@ function render() {
       }
     }
 
-    const logo = coin.logoPath || "assets/logo.svg";
+    const logo = coinLogoPath(coin);
     const gh = coin.githubUrl;
     const ghCell = gh
       ? `<a class="repo-star" href="${escapeAttr(gh)}" target="_blank" rel="noreferrer noopener" aria-label="GitHub repository for ${escapeAttr(coin.name)} (opens in a new tab)">★</a>`
@@ -671,19 +777,17 @@ function render() {
     const buyMarkets = marketsFor(coin);
     const firstBuyUrl = buyMarkets.length ? exchangeUrl(buyMarkets[0]) : null;
     const nameDetail = coinNameDetail(coin);
-    const marketDetail = marketsDetail(coin);
-    const nameAttrs = ` class="coin-name detail-trigger" data-detail='${escapeAttr(JSON.stringify(nameDetail))}' tabindex="0" aria-label="${escapeAttr(`${nameDetail.result}. ${nameDetail.why}`)}"`;
-    const buyCls = buyMarkets.length ? "detail-trigger market-buy" : "detail-trigger";
-    const buyAttrs = firstBuyUrl
-      ? ` data-buy-url="${escapeAttr(firstBuyUrl)}" data-detail='${escapeAttr(JSON.stringify(marketDetail))}' role="link" tabindex="0" aria-label="${escapeAttr(`${coin.name} market cap. ${marketDetail.result}`)}"`
-      : ` data-detail='${escapeAttr(JSON.stringify(marketDetail))}' tabindex="0" aria-label="${escapeAttr(`${coin.name}. ${marketDetail.result}`)}"`;
     const sym = String(coin.symbol || "").toUpperCase();
-    const checkedFull = formatDate(coin.lastCheckedAt);
-    const checkedShort = formatDateShort(coin.lastCheckedAt);
+    const symKey = coinKey(coin);
+    const nameAttrs = ` class="coin-name detail-trigger" data-detail='${escapeAttr(JSON.stringify(nameDetail))}' tabindex="0" aria-label="${escapeAttr(`${nameDetail.result}. ${nameDetail.why}`)}"`;
+    const buyCls = "detail-trigger market-buy";
+    const buyAttrs = firstBuyUrl
+      ? ` data-buy-url="${escapeAttr(firstBuyUrl)}" data-detail-kind="markets" data-symbol="${escapeAttr(symKey)}" role="link" tabindex="0" aria-label="${escapeAttr(`${coin.name} market cap`)}"`
+      : ` data-detail-kind="markets" data-symbol="${escapeAttr(symKey)}" tabindex="0" aria-label="${escapeAttr(`${coin.name} market cap`)}"`;
+    const checkedAt = coinLastChecked(coin);
+    const checkedFull = formatDate(checkedAt);
+    const checkedShort = formatDateShort(checkedAt);
     const force = forceDetail(coin);
-    const sigDetail = statusDetail("Signatures", coin.signatures);
-    const addrDetail = statusDetail("Addresses", coin.addresses);
-    const txDetail = statusDetail("Transactions", coin.transactions);
     const capText = formatCap(coin.marketCapUsd);
     const capCell =
       capText === "—"
@@ -696,14 +800,14 @@ function render() {
     tr.innerHTML = `
       <td>
         <span class="coin-cell">
-          <img class="logo" src="${logo}" alt="" loading="lazy">
+          <img class="logo" src="${escapeAttr(logo)}" alt="" width="24" height="24" loading="lazy" decoding="async">
           <span${nameAttrs}>${dualText(coin.name, sym)}</span>
         </span>
       </td>
       <td>${capCell}</td>
-      <td><button type="button" class="status detail-trigger ${sig.cls}" data-detail='${escapeAttr(JSON.stringify(sigDetail))}' aria-label="${escapeAttr(statusAriaLabel("Signatures", coin.signatures))}">${dualText(sig.text, sig.short)}</button></td>
-      <td><button type="button" class="status detail-trigger ${addr.cls}" data-detail='${escapeAttr(JSON.stringify(addrDetail))}' aria-label="${escapeAttr(statusAriaLabel("Addresses", coin.addresses))}">${dualText(addr.text, addr.short)}</button></td>
-      <td><button type="button" class="status detail-trigger ${tx.cls}" data-detail='${escapeAttr(JSON.stringify(txDetail))}' aria-label="${escapeAttr(statusAriaLabel("Transactions", coin.transactions))}">${dualText(tx.text, tx.short)}</button></td>
+      <td><button type="button" class="status detail-trigger ${sig.cls}" data-detail-kind="status" data-symbol="${escapeAttr(symKey)}" data-field="signatures" aria-label="${escapeAttr(statusAriaLabel("Signatures", sigStatus))}">${dualText(sig.text, sig.short)}</button></td>
+      <td><button type="button" class="status detail-trigger ${addr.cls}" data-detail-kind="status" data-symbol="${escapeAttr(symKey)}" data-field="addresses" aria-label="${escapeAttr(statusAriaLabel("Addresses", addrStatus))}">${dualText(addr.text, addr.short)}</button></td>
+      <td><button type="button" class="status detail-trigger ${tx.cls}" data-detail-kind="status" data-symbol="${escapeAttr(symKey)}" data-field="transactions" aria-label="${escapeAttr(statusAriaLabel("Transactions", txStatus))}">${dualText(tx.text, tx.short)}</button></td>
       <td class="trend-cell">${(() => {
         const t = priceTrend(coin);
         const detail = priceTrendDetail(coin);
@@ -736,6 +840,33 @@ function parseDetail(el) {
   } catch {
     return null;
   }
+}
+
+const STATUS_FIELD_LABEL = {
+  signatures: "Signatures",
+  addresses: "Addresses",
+  transactions: "Transactions",
+};
+
+async function resolveDetail(el) {
+  if (!el) return null;
+  const kind = el.getAttribute("data-detail-kind");
+  const symbol = el.getAttribute("data-symbol");
+  if (kind === "status") {
+    await ensureAi();
+    const coin = findCoin(symbol);
+    if (!coin) return null;
+    const field = el.getAttribute("data-field");
+    const label = STATUS_FIELD_LABEL[field] || field || "Status";
+    return statusDetail(label, coinStatus(coin, field));
+  }
+  if (kind === "markets") {
+    await ensureMarkets();
+    const coin = findCoin(symbol);
+    if (!coin) return null;
+    return marketsDetail(coin);
+  }
+  return parseDetail(el);
 }
 
 function isCoarsePointer() {
@@ -878,17 +1009,20 @@ function bindDetails() {
 
   // Desktop hover: delay, then floating tip.
   document.addEventListener("pointerover", (e) => {
+    // Pull markets on first market-cap hover (buy links after load).
+    if (e.target.closest?.('[data-detail-kind="markets"]')) ensureMarkets();
     if (tipFrozen || isCoarsePointer()) return;
     if (e.pointerType === "touch" || e.pointerType === "pen") return;
     const el = e.target.closest?.(".detail-trigger");
     if (!el) return;
-    const detail = parseDetail(el);
-    if (!detail) return;
     tipAnchor = el;
     tipPoint = { x: e.clientX, y: e.clientY };
     clearTimeout(tipTimer);
-    tipTimer = setTimeout(() => {
+    const detailPromise = resolveDetail(el);
+    tipTimer = setTimeout(async () => {
       if (tipFrozen || tipAnchor !== el) return;
+      const detail = await detailPromise;
+      if (!detail || tipFrozen || tipAnchor !== el) return;
       showFloatingTip(el, detail, tipPoint.x, tipPoint.y);
     }, TIP_SHOW_MS);
   });
@@ -933,20 +1067,22 @@ function bindDetails() {
       }
       const el = e.target.closest?.(".detail-trigger");
       if (!el) return;
-      const detail = parseDetail(el);
-      if (!detail) return;
+      const detailPromise = resolveDetail(el);
       tipPress = {
         id: e.pointerId,
         el,
         x: e.clientX,
         y: e.clientY,
-        detail,
+        detailPromise,
       };
       tipAnchor = el;
       tipPoint = { x: e.clientX, y: e.clientY };
       clearTimeout(tipTimer);
-      tipTimer = setTimeout(() => {
+      tipTimer = setTimeout(async () => {
         if (!tipPress || tipPress.el !== el || tipFrozen) return;
+        const detail = await detailPromise;
+        if (!detail || !tipPress || tipPress.el !== el || tipFrozen) return;
+        tipPress.detail = detail;
         showFloatingTip(el, detail, tipPress.x, tipPress.y);
       }, TIP_SHOW_MS);
     },
@@ -955,13 +1091,15 @@ function bindDetails() {
 
   document.addEventListener(
     "pointerup",
-    (e) => {
+    async (e) => {
       if (!tipPress || e.pointerId !== tipPress.id) return;
       const press = tipPress;
       tipPress = null;
       clearTimeout(tipTimer);
       tipTimer = null;
-      freezeTip(press.el, press.detail, press.x, press.y);
+      const detail = press.detail || (await press.detailPromise);
+      if (!detail) return;
+      freezeTip(press.el, detail, press.x, press.y);
       e.preventDefault();
     },
     { passive: false }
@@ -993,11 +1131,12 @@ function bindDetails() {
         e.stopPropagation();
         return;
       }
-      const detail = parseDetail(el);
-      if (!detail) return;
       e.preventDefault();
       e.stopPropagation();
-      freezeTip(el, detail, tipPoint.x || e.clientX, tipPoint.y || e.clientY);
+      resolveDetail(el).then((detail) => {
+        if (!detail) return;
+        freezeTip(el, detail, tipPoint.x || e.clientX, tipPoint.y || e.clientY);
+      });
     },
     true
   );
@@ -1246,22 +1385,23 @@ function renderCapDistribution(stats) {
 async function main() {
   readUrlState();
 
-  const coinsRes = await fetch("data/coins.json", { cache: "no-store" });
+  const [coinsRes, exRes, statsRes] = await Promise.all([
+    fetch(assetUrl("data/coins.json")),
+    fetch(assetUrl("data/exchanges.json")),
+    fetch(assetUrl("data/stats.json")),
+  ]);
   if (!coinsRes.ok) throw new Error(`HTTP ${coinsRes.status} for data/coins.json`);
-  state.coins = await coinsRes.json();
 
-  try {
-    const exRes = await fetch("data/exchanges.json", { cache: "no-store" });
-    if (exRes.ok) state.exchanges = await exRes.json();
-  } catch {
-    state.exchanges = {};
-  }
+  const coins = await coinsRes.json();
+  state.exchanges = exRes.ok ? await exRes.json() : {};
+  state.coins = Array.isArray(coins) ? coins : [];
 
-  try {
-    const statsRes = await fetch("data/stats.json", { cache: "no-store" });
-    if (statsRes.ok) renderCapDistribution(await statsRes.json());
-  } catch {
-    /* optional */
+  if (statsRes.ok) {
+    try {
+      renderCapDistribution(await statsRes.json());
+    } catch {
+      /* optional */
+    }
   }
 
   const searchInput = document.getElementById("searchInput");

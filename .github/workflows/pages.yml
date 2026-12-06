@@ -58,7 +58,7 @@ jobs:
           cp favicon.ico public/favicon.ico
           # Keep custom domain pinned for GitHub Pages (Actions publish)
           cp CNAME public/CNAME
-          # Bust browser/CDN cache for CSS/JS on every deploy
+          # Bust browser/CDN cache for CSS/JS/JSON (data-cache + ?v=) on every deploy
           SHORT_SHA="${GITHUB_SHA:0:7}"
           if [ "${{ github.event_name }}" = "workflow_run" ]; then
             SHORT_SHA="$(git rev-parse --short HEAD)"

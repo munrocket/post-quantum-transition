@@ -402,13 +402,15 @@ export async function fillBaselinePricesFromCmcChart(
 }
 
 /**
- * Mutates coin rows in place: set `markets: ['binance', …]` when missing.
- * Append-only — coins that already have a non-empty markets array are skipped.
+ * Fill `marketsBySymbol[symbol] = ['binance', …]` when missing.
+ * Append-only — symbols that already have a non-empty array are skipped.
  */
-export async function fillMissingCoinMarkets(coins) {
+export async function fillMissingCoinMarkets(coins, marketsBySymbol = {}) {
   const todo = coins.filter((c) => {
     if (!c?.symbol) return false;
-    return !Array.isArray(c.markets) || c.markets.length === 0;
+    const key = String(c.symbol).toLowerCase();
+    const list = marketsBySymbol[key];
+    return !Array.isArray(list) || list.length === 0;
   });
   if (todo.length === 0) {
     console.log("[cmc-web] coin markets: nothing new to fill");
@@ -420,6 +422,7 @@ export async function fillMissingCoinMarkets(coins) {
   let empty = 0;
   for (let i = 0; i < todo.length; i += 1) {
     const coin = todo[i];
+    const key = String(coin.symbol).toLowerCase();
     const sym = String(coin.symbol).toUpperCase();
     const n = `${i + 1}/${todo.length}`;
     if (i > 0) await sleep(MARKET_GAP_MS);
@@ -441,7 +444,7 @@ export async function fillMissingCoinMarkets(coins) {
         console.log(`[cmc-web] markets ${n} ${sym} none`);
         continue;
       }
-      coin.markets = markets;
+      marketsBySymbol[key] = markets;
       filled += 1;
       console.log(
         `[cmc-web] markets ${n} ${sym} → [${markets.join(", ")}]`

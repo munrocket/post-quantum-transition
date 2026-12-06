@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-cache="CACHE_BUST">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -46,15 +46,27 @@
     <meta name="twitter:image" content="https://pqcmc.com/assets/og.png" />
     <meta name="twitter:image:alt" content="Post-Quantum Coin Market Cap — readiness table preview" />
 
-    <link rel="icon" href="assets/favicon.svg?v=202612052333" type="image/svg+xml" />
-    <link rel="icon" href="favicon.ico?v=202612052333" sizes="any" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="icon" href="assets/favicon.svg?v=CACHE_BUST" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico?v=CACHE_BUST" sizes="any" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Syne:wght@800&display=swap"
     />
-    <link rel="stylesheet" href="assets/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Syne:wght@800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Syne:wght@800&display=swap"
+      />
+    </noscript>
+    <link rel="stylesheet" href="assets/styles.css?v=CACHE_BUST" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -209,6 +221,6 @@
       </div>
       <div id="detailDialogBody" class="detail-dialog-body"></div>
     </dialog>
-    <script type="module" src="assets/app.js"></script>
+    <script type="module" src="assets/app.js?v=CACHE_BUST"></script>
   </body>
 </html>

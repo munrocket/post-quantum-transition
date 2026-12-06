@@ -16,10 +16,12 @@ Status rendering:
 ## How updates work
 
 A daily GitHub Action runs `scripts/update-data.mjs` and updates generated artifacts:
-- `data/coins.json`
-- `data/ai-cache.json`
+- `data/coins.json` — lean listing (`signatures` / `addresses` / `transactions` as `yes`|`no`)
+- `data/ai.json` — AI detail keyed by symbol (why, sources, planned dates; loaded on tip open)
+- `data/markets.json` — exchange shortnames keyed by symbol (loaded on market-cap interaction)
+- `data/exchanges.json` — exchange metadata
 - `data/sources.json`
-- `assets/logos/coins/*` (only missing logos are downloaded)
+- `assets/logos/coins/*` (only missing logos are downloaded; lazy on the page)
 
 Data pipeline:
 1. Fetch top `(800 − nForced + 1)` from CoinMarketCap API.
@@ -76,3 +78,7 @@ AI runner is token hungry and script time consuming:
 - Do not commit secrets or logs containing credentials.
 - Extend `data/coins-forced.json` for PQ-claim coins outside the CMC listing window.
 - Generated files may change daily; review PRs accordingly.
+
+## 2do
+- improve coingecko integration 
+- improve button on markets/names
