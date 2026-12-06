@@ -119,16 +119,6 @@ async function submitIndexNow(key) {
   );
 }
 
-async function pingGoogleSitemap() {
-  const ping = `https://www.google.com/ping?sitemap=${encodeURIComponent(`${SITE_ORIGIN}/sitemap.xml`)}`;
-  try {
-    const res = await fetch(ping);
-    console.log(`[before-deploy] Google sitemap ping HTTP ${res.status}`);
-  } catch (err) {
-    console.warn(`[before-deploy] Google sitemap ping failed: ${err.message}`);
-  }
-}
-
 export async function runBeforeDeploy({ noIndexNow = false } = {}) {
   const stats = (await fileExists(STATS_PATH))
     ? await readJson(STATS_PATH, null)
@@ -148,7 +138,6 @@ export async function runBeforeDeploy({ noIndexNow = false } = {}) {
     // Key file may not be live on the CDN yet on first run — don't fail the data update.
     console.warn(`[before-deploy] IndexNow warn: ${err.message}`);
   }
-  await pingGoogleSitemap();
   return { lastmod, indexNow: true, key };
 }
 

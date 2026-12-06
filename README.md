@@ -78,23 +78,6 @@ AI runner is token hungry and script time consuming:
 - Extend `data/coins-forced.json` for PQ-claim coins outside the CMC listing window.
 - Generated files may change daily; review PRs accordingly.
 
-## Search engines
-
-`scripts/update-data.mjs` auto-runs `scripts/before-deploy.mjs`, which:
-- refreshes `sitemap.xml` (`lastmod` from `data/stats.json`)
-- POSTs changed URLs to [IndexNow](https://www.indexnow.org) (Bing / Yandex / others)
-- pings Google’s sitemap endpoint
-
-IndexNow ownership file: `indexnow.txt` → `https://pqcmc.com/indexnow.txt`.
-Optional override: Actions secret / env `INDEXNOW_KEY`.
-
-One-time console signup (sitemap `https://pqcmc.com/sitemap.xml`):
-- Google: https://search.google.com/search-console
-- Bing / Yahoo / DuckDuckGo: https://www.bing.com/webmasters
-- Yandex (ya.ru): https://webmaster.yandex.com
-
-Manual: `node scripts/before-deploy.mjs` (or `--no-indexnow`)
-
 ## 2do
 - improve coingecko integration 
 - improve button on markets/names
