@@ -43,7 +43,8 @@ AI runner is token hungry and script time consuming:
 - check script on one coin befor full update
 
 ## Flags update-data.mjs
-* --force=TICKER, force only one ticker
+* --force=TICKER, force only one ticker (must already be in coins.json / coins-forced.json)
+* --check=TICKER [--name="Full Name"], one-off AI check for any project (prints result, writes `data/ai.json` only; does not add to the site list)
 * --no-ai, for development update witout ai
 * --skip=n, skip n tickers
 * --jobs=k, write concurrently with buckets in k tikers

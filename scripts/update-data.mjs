@@ -324,6 +324,8 @@ function parseCliArgs(argv) {
   let skip = 0;
   let skipMarkets = false;
   let forceTicker = null;
+  let checkTicker = null;
+  let checkName = null;
   let noAi = false;
   let onlyCoingecko = false;
   let updateFavicon = false;
@@ -340,6 +342,36 @@ function parseCliArgs(argv) {
     }
     if (arg === "--no-ai") {
       noAi = true;
+      continue;
+    }
+    if (arg === "--check") {
+      const raw = unwrapArgValue(argv[i + 1]);
+      if (!raw || String(raw).startsWith("-")) {
+        throw new Error("Invalid --check value: (empty)");
+      }
+      checkTicker = raw.toUpperCase();
+      i += 1;
+      continue;
+    }
+    if (arg.startsWith("--check=")) {
+      const raw = unwrapArgValue(arg.slice("--check=".length));
+      if (!raw) throw new Error(`Invalid ${arg}`);
+      checkTicker = raw.toUpperCase();
+      continue;
+    }
+    if (arg === "--name") {
+      const raw = unwrapArgValue(argv[i + 1]);
+      if (!raw || String(raw).startsWith("-")) {
+        throw new Error("Invalid --name value: (empty)");
+      }
+      checkName = raw;
+      i += 1;
+      continue;
+    }
+    if (arg.startsWith("--name=")) {
+      const raw = unwrapArgValue(arg.slice("--name=".length));
+      if (!raw) throw new Error(`Invalid ${arg}`);
+      checkName = raw;
       continue;
     }
     if (arg === "--skip") {
@@ -404,11 +436,71 @@ function parseCliArgs(argv) {
     skip,
     skipMarkets,
     forceTicker,
+    checkTicker,
+    checkName,
     noAi,
     onlyCoingecko,
     updateFavicon,
     concurrency,
   };
+}
+
+/**
+ * One-off AI check for any project (need not be in top-800 / forced list).
+ * Prints the xAI result and saves under data/ai.json[symbol]; does not edit coins.json.
+ */
+async function runCheck(symbol, nameHint) {
+  const XAI_API_KEY = process.env.XAI_API_KEY;
+  if (!XAI_API_KEY) throw new Error("Missing secret: XAI_API_KEY");
+
+  const sym = String(symbol || "").toUpperCase();
+  if (!sym) throw new Error("--check requires a ticker symbol");
+
+  const previousCoins = await readJson(paths.coins, []);
+  const forcedList = await readJson(paths.forced, { coins: [] });
+  const known =
+    previousCoins.find((c) => String(c.symbol || "").toUpperCase() === sym) ||
+    (forcedList.coins || []).find((c) => String(c.symbol || "").toUpperCase() === sym);
+
+  const coin = {
+    symbol: sym,
+    name: nameHint || known?.name || sym,
+    source: known?.source || "check",
+    rank: known?.rank ?? null,
+    cmcId: typeof known?.id === "number" ? known.id : null,
+  };
+
+  console.log(
+    `[check] AI for ${coin.name} (${coin.symbol})` +
+      (known ? " (already listed — result saved to ai.json only)" : " (not in list — will not add to coins.json)")
+  );
+  console.log(
+    `[env] XAI_API_KEY loaded (${XAI_API_KEY.slice(0, 8)}… len=${XAI_API_KEY.length})`
+  );
+
+  const todayIso = new Date().toISOString();
+  const statuses = await analyzeCoinWithXai(XAI_API_KEY, coin, todayIso, {
+    logExchange: true,
+  });
+
+  console.log(
+    `[check] done ` +
+      `${formatStatusLog("sig", statuses.signatures)} ` +
+      `${formatStatusLog("addr", statuses.addresses)} ` +
+      `${formatStatusLog("tx", statuses.transactions)}`
+  );
+  console.log(`[check] result:\n${JSON.stringify(statuses, null, 2)}`);
+
+  const ai = await readJson(paths.ai, {});
+  ai[sym.toLowerCase()] = statuses;
+  await persistAi(ai, `check ${sym}`);
+
+  if (!known) {
+    console.log(
+      `[check] to show on the site, add to data/coins-forced.json then run a normal update / --force=${sym}`
+    );
+  }
+  console.log(`[done] check ${sym}`);
 }
 
 /** Cap-distribution pie → favicon.svg + favicon.ico */
@@ -736,11 +828,23 @@ async function main() {
     skip,
     skipMarkets,
     forceTicker,
+    checkTicker,
+    checkName,
     noAi,
     onlyCoingecko,
     updateFavicon,
     concurrency,
   } = parseCliArgs(process.argv.slice(2));
+  if (checkTicker) {
+    if (forceTicker || skipMarkets || noAi || onlyCoingecko || updateFavicon) {
+      throw new Error("Cannot combine --check with --force / --skip / --no-ai / --only-coingecko / --update-favicon");
+    }
+    await runCheck(checkTicker, checkName);
+    return { skipBeforeDeploy: true };
+  }
+  if (checkName && !checkTicker) {
+    throw new Error("--name requires --check=TICKER");
+  }
   if (onlyCoingecko && (forceTicker || skipMarkets || noAi)) {
     throw new Error("Cannot combine --only-coingecko with --force / --skip / --no-ai");
   }
@@ -760,7 +864,7 @@ async function main() {
   // Bare --update-favicon: regenerate icons and exit (no API keys).
   if (updateFavicon && process.argv.slice(2).every((a) => a === "--update-favicon")) {
     console.log("[done] favicon only");
-    return;
+    return { skipBeforeDeploy: true };
   }
 
   const forcedList = await readJson(paths.forced, { coins: [] });
@@ -1092,7 +1196,8 @@ async function main() {
 }
 
 main()
-  .then(async () => {
+  .then(async (result) => {
+    if (result?.skipBeforeDeploy) return;
     // Refresh sitemap + IndexNow after every successful update-data run.
     try {
       const { runBeforeDeploy } = await import("./before-deploy.mjs");
